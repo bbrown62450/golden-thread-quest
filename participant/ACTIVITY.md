@@ -530,3 +530,8 @@ Every change this application made to your files, newest last.
 - `2026-11-28T14:20:25Z` trello-add-checklist-item: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-28T14:20:25Z` Submitted trello-add-checklist-item for review as submission-20261128142025-53c57f.
 - `2026-11-28T14:25:02Z` Review of trello-add-checklist-item: approved by Claude (automated reviewer).
+- `2026-11-28T15:13:08Z` Started trello-add-comment as attempt trello-attempt-010.
+- `2026-11-28T16:57:43Z` trello-add-comment: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-28T16:58:27Z` trello-add-comment: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-28T16:59:11Z` trello-add-comment: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-28T16:59:11Z` Submitted trello-add-comment for review as submission-20261128165911-605af2.
