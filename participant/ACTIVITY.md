@@ -524,3 +524,8 @@ Every change this application made to your files, newest last.
 - `2026-11-28T01:09:17Z` jira-transition-status: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-28T01:09:17Z` Submitted jira-transition-status for review as submission-20261128010917-d32ad4.
 - `2026-11-28T01:20:52Z` Review of jira-transition-status: approved by Claude (automated reviewer).
+- `2026-11-28T13:19:58Z` Started trello-add-checklist-item as attempt trello-attempt-009.
+- `2026-11-28T14:18:44Z` trello-add-checklist-item: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-28T14:19:31Z` trello-add-checklist-item: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-28T14:20:25Z` trello-add-checklist-item: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-28T14:20:25Z` Submitted trello-add-checklist-item for review as submission-20261128142025-53c57f.
