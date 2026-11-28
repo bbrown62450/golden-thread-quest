@@ -798,9 +798,10 @@ attempts:
   quest_id: trello-add-checklist-item
   quest_version: 1
   content_hash: sha256:a615987ba94ad48121bf7588c7d1d791d19cda556eaa6a4eb6789861bf20233c
-  state: submitted
+  state: verified
   started_at: '2026-11-28T13:19:58Z'
-  updated_at: '2026-11-28T14:20:25Z'
+  updated_at: '2026-11-28T14:25:02Z'
   evidence_path: participant/evidence/trello-add-checklist-item/trello-attempt-009
   submission_id: submission-20261128142025-53c57f
-updated_at: '2026-11-28T14:20:25Z'
+  review_id: review-20261128142502-6d348e
+updated_at: '2026-11-28T14:25:02Z'
