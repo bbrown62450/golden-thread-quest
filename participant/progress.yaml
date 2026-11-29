@@ -848,9 +848,10 @@ attempts:
   quest_id: github-query-issues
   quest_version: 1
   content_hash: sha256:66824930793706aba57cd09d4ed8be571b130e363b106432eaa2009151f723b4
-  state: submitted
+  state: verified
   started_at: '2026-11-29T20:50:55Z'
-  updated_at: '2026-11-29T21:59:30Z'
+  updated_at: '2026-11-29T22:33:56Z'
   evidence_path: participant/evidence/github-query-issues/github-attempt-012
   submission_id: submission-20261129215930-e275f1
-updated_at: '2026-11-29T21:59:30Z'
+  review_id: review-20261129223356-aca86d
+updated_at: '2026-11-29T22:33:56Z'
