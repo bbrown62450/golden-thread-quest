@@ -548,3 +548,8 @@ Every change this application made to your files, newest last.
 - `2026-11-29T19:18:52Z` github-add-comment: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-29T19:18:52Z` Submitted github-add-comment for review as submission-20261129191852-0b1ce2.
 - `2026-11-29T19:23:02Z` Review of github-add-comment: approved by Claude (automated reviewer).
+- `2026-11-29T19:31:57Z` Started trello-move-card as attempt trello-attempt-012.
+- `2026-11-29T20:33:26Z` trello-move-card: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-29T20:35:19Z` trello-move-card: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-29T20:36:56Z` trello-move-card: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-29T20:36:56Z` Submitted trello-move-card for review as submission-20261129203656-0e82ca.
