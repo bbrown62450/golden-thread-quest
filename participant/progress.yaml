@@ -828,9 +828,10 @@ attempts:
   quest_id: github-add-comment
   quest_version: 1
   content_hash: sha256:44f03d8b40f923c6a993a7b5c3a8dd4c6c80fbf52c619350d368d9f46e8c3651
-  state: submitted
+  state: verified
   started_at: '2026-11-29T12:59:33Z'
-  updated_at: '2026-11-29T19:18:52Z'
+  updated_at: '2026-11-29T19:23:02Z'
   evidence_path: participant/evidence/github-add-comment/github-attempt-011
   submission_id: submission-20261129191852-0b1ce2
-updated_at: '2026-11-29T19:18:52Z'
+  review_id: review-20261129192302-d75c61
+updated_at: '2026-11-29T19:23:02Z'
