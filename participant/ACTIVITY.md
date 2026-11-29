@@ -536,3 +536,8 @@ Every change this application made to your files, newest last.
 - `2026-11-28T16:59:11Z` trello-add-comment: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-28T16:59:11Z` Submitted trello-add-comment for review as submission-20261128165911-605af2.
 - `2026-11-28T17:03:01Z` Review of trello-add-comment: approved by Claude (automated reviewer).
+- `2026-11-29T00:13:42Z` Started trello-idempotent-write as attempt trello-attempt-011.
+- `2026-11-29T01:28:48Z` trello-idempotent-write: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-29T01:29:37Z` trello-idempotent-write: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-29T01:30:22Z` trello-idempotent-write: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-29T01:30:22Z` Submitted trello-idempotent-write for review as submission-20261129013022-14c18a.
