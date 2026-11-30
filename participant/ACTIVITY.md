@@ -566,3 +566,8 @@ Every change this application made to your files, newest last.
 - `2026-11-30T01:25:55Z` trello-next-work: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-30T01:25:55Z` Submitted trello-next-work for review as submission-20261130012555-6320b8.
 - `2026-11-30T01:52:50Z` Review of trello-next-work: approved by Claude (automated reviewer).
+- `2026-11-30T12:49:07Z` Started trello-read-attachment-metadata as attempt trello-attempt-014.
+- `2026-11-30T16:03:06Z` trello-read-attachment-metadata: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T16:12:36Z` trello-read-attachment-metadata: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T16:15:34Z` trello-read-attachment-metadata: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T16:15:34Z` Submitted trello-read-attachment-metadata for review as submission-20261130161534-3200e8.
