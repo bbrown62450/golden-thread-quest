@@ -898,9 +898,10 @@ attempts:
   quest_id: scrum-refinement-agenda
   quest_version: 1
   content_hash: sha256:9438572ef86031ca7c51e67da88573449b9813f71253859e56a7cdd0131b86fc
-  state: submitted
+  state: verified
   started_at: '2026-11-30T19:07:48Z'
-  updated_at: '2026-11-30T19:39:49Z'
+  updated_at: '2026-11-30T20:01:47Z'
   evidence_path: participant/evidence/scrum-refinement-agenda/scrum-attempt-004
   submission_id: submission-20261130193949-0ca63b
-updated_at: '2026-11-30T19:39:49Z'
+  review_id: review-20261130200147-e9733b
+updated_at: '2026-11-30T20:01:47Z'
