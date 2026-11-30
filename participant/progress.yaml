@@ -858,9 +858,10 @@ attempts:
   quest_id: trello-next-work
   quest_version: 1
   content_hash: sha256:6b6d62d2550d7b78ef9f17375f05eae55ead838054322fd755fac6228d15cc9c
-  state: submitted
+  state: verified
   started_at: '2026-11-29T22:41:47Z'
-  updated_at: '2026-11-30T01:25:55Z'
+  updated_at: '2026-11-30T01:52:50Z'
   evidence_path: participant/evidence/trello-next-work/trello-attempt-013
   submission_id: submission-20261130012555-6320b8
-updated_at: '2026-11-30T01:25:55Z'
+  review_id: review-20261130015250-6f0aa5
+updated_at: '2026-11-30T01:52:50Z'
