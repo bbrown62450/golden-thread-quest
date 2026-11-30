@@ -578,3 +578,8 @@ Every change this application made to your files, newest last.
 - `2026-11-30T17:40:27Z` trello-reconciliation-report: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-30T17:40:27Z` Submitted trello-reconciliation-report for review as submission-20261130174027-0a4465.
 - `2026-11-30T17:46:03Z` Review of trello-reconciliation-report: approved by Claude (automated reviewer).
+- `2026-11-30T18:02:32Z` Started ba-open-questions as attempt ba-attempt-009.
+- `2026-11-30T18:48:33Z` ba-open-questions: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T18:55:33Z` ba-open-questions: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T18:56:21Z` ba-open-questions: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T18:56:21Z` Submitted ba-open-questions for review as submission-20261130185621-883c1d.
