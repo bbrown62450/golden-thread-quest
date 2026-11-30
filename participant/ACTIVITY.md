@@ -584,3 +584,8 @@ Every change this application made to your files, newest last.
 - `2026-11-30T18:56:21Z` ba-open-questions: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-30T18:56:21Z` Submitted ba-open-questions for review as submission-20261130185621-883c1d.
 - `2026-11-30T19:01:08Z` Review of ba-open-questions: approved by Claude (automated reviewer).
+- `2026-11-30T19:07:48Z` Started scrum-refinement-agenda as attempt scrum-attempt-004.
+- `2026-11-30T19:36:40Z` scrum-refinement-agenda: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T19:38:55Z` scrum-refinement-agenda: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T19:39:49Z` scrum-refinement-agenda: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T19:39:49Z` Submitted scrum-refinement-agenda for review as submission-20261130193949-0ca63b.
