@@ -560,3 +560,8 @@ Every change this application made to your files, newest last.
 - `2026-11-29T21:59:30Z` github-query-issues: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-29T21:59:30Z` Submitted github-query-issues for review as submission-20261129215930-e275f1.
 - `2026-11-29T22:33:56Z` Review of github-query-issues: approved by Claude (automated reviewer).
+- `2026-11-29T22:41:47Z` Started trello-next-work as attempt trello-attempt-013.
+- `2026-11-30T01:07:25Z` trello-next-work: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T01:12:01Z` trello-next-work: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T01:25:55Z` trello-next-work: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T01:25:55Z` Submitted trello-next-work for review as submission-20261130012555-6320b8.
