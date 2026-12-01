@@ -11,8 +11,11 @@ after any change.
 
 An AI assistant (Claude) suggested those options, and wrote the criteria, the eighteen ideas and their facts, the
 decisions, the check and this file. Eight further AI sessions read the work: six decided the ideas blind, two tried
-to break it. No person other than the participant has read any of it, and no person has decided the ideas a
-second time.
+to break it.
+
+After a first review asked for a second person, **the participant decided the eighteen ideas**, without having read
+the decisions file. No colleague was available. The participant did it by interview: the assistant read out each
+idea's facts and the participant answered. No person other than the participant has read any of it.
 
 ## The short version
 
@@ -24,7 +27,8 @@ second time.
 - **Six blind AI readers, in three rounds, each reached the same decision as the file on 18 of 18 ideas.** That
   includes the first round, whose rule was wrong. So the match shows the rule can be followed. It does not show the
   rule is right.
-- **No second person did this.** The quest asks for one.
+- **A person then decided all eighteen: the participant, by interview, not a colleague.** The same decision as the
+  file on 17 of 18. The one difference is C-16. It is told in full below, with what weakens it.
 - **The shop and every fact about it are invented,** by the same assistant that made the decisions.
 
 ## The acceptance criteria
@@ -36,8 +40,48 @@ second time.
 | 3 | Every decision names at least one criterion | The `Criteria` line of each idea. Part 2 of the log |
 | 4 | At least three ideas are not automated | Eleven are not: part 2 of the log lists them |
 | 5 | A manual decision says how it will be checked instead | The `Instead` line of C-05, C-07, C-09, C-14 and C-15: who, when, how, and what happens if it fails. The check tests the form, not that it could be done |
-| 6 | A reviewer reapplying the criteria reaches the same decision for at least three of every four ideas | Part 4 of the log: in round 3, two readers, 18 of 18 each. **They are AI sessions, not a reviewer and not people** |
+| 6 | A reviewer reapplying the criteria reaches the same decision for at least three of every four ideas | Part 4 of the log, round 4: **a person, the participant, 17 of 18 (94%)**, by interview. Rounds 1 to 3: six AI sessions, 18 of 18 each. The person is not a colleague and not the reviewer |
 | 7 | No decision relies only on how easy it is to automate | Part 3 of the log. No idea names C alone, and the rule never automates on cost. **Two steps keep tests manual partly for ease of upkeep or of access, and say so**: see below |
+
+## The second person
+
+The first review found that no person had decided the ideas a second time. That was true.
+
+**Who.** The participant: the product owner of this made-up shop, who had chosen how the work would be done and had
+not made the eighteen decisions. An AI assistant made those. No colleague was available to do it. So the second
+decider is a person, and is not independent of the work in the way a colleague would be.
+
+**How.** By interview, in the chat. The participant did not want to open the files. The assistant read out each
+idea's facts from the packet, one question at a time, in the order of the rule, and stopped when the rule decided.
+So not every level was asked. The assistant wrote the answers down and worked out the step. The whole record, with
+the participant's own words, is in `logs/second-decisions/round-4-reader-1.txt`.
+
+**The result.** The same decision as the file on **17 of 18** ideas, 94%. Leaving out the three ideas whose outcome
+the participant already knew (C-05, C-09, C-18), it is **14 of 15**, 93%.
+
+**The one difference is C-16.** The file drops it as wholly covered by C-02. The participant judged that C-02 would
+not catch every fault C-16 would, and so the rule automates it. The participant gave no reason. The file's decision
+has not been changed to agree: the round is kept as it fell.
+
+**Where the participant read a level differently, with the same decision:** C-07, C-14 and C-15, each time taking
+the question to be partly for a person where the file has it wholly for a person or wholly exact.
+
+**What weakens this as evidence, and it is a good deal:**
+
+- **The one who asked the questions is the one who had decided before.** It did not say what the file's decisions
+  were. But it chose which facts to read out and how to put each question.
+- **It had to explain some questions in its own words,** because the criteria's wording was not clear to someone
+  outside testing. On two "is it covered" questions (C-01 and C-03) the participant's first answer was "I think so"
+  or "not sure", and became "no" after the assistant restated the question. That restating may have led.
+- **The assistant made slips.** Describing C-05 it added that a person would do the check, which is the earlier
+  decision and not a fact. It withdrew that. It also added four words of its own to its description of C-04.
+- **The participant asked for the three-way question about stability to be made simpler,** and it was asked as yes
+  or no from then on.
+
+**What it showed that the AI readers did not.** A person without the jargon got stuck on the wording: "the figure
+shown against each label", "how it is called", whether "the demo" meant the shop. Six AI readers never did. So the
+criteria can be followed by a reader like their author, and less easily by a person. That is a fault in the
+criteria as written, and it has not been repaired.
 
 ## The decision I was least sure of
 
@@ -71,12 +115,18 @@ In each, what is given up is the automation, not the check.
 - The criteria: `participant/context/playwright/automation-criteria.md`
 - The decisions: `participant/context/playwright/candidate-decisions.md`
 - The check: `participant/tests/playwright/tools/automation-candidates-check.ts`
-- The check's output: `participant/evidence/playwright-automation-candidates/attempt-001/logs/decision-check.txt`
-- In `participant/evidence/playwright-automation-candidates/playwright-attempt-011/logs/`:
-  - `second-decisions/`: for each of three rounds, the packet the readers were given, the criteria at the time, the
-    file's decisions at the time, and each reader's answers
-  - `round-1-result.txt`, `round-2-result.txt`: what the check said of the earlier rounds when they were made
-  - `independent-read.txt`: what all eight readers found, what was changed, and what was not
+- Everything else is in `participant/evidence/playwright-automation-candidates/attempt-001/`, the folder the quest
+  names. The check writes there:
+  - `logs/decision-check.txt`: the check's output
+  - `logs/second-decisions/`: for each of four rounds, the packet the deciders were given and each one's answers,
+    and for the earlier rounds the criteria and the file's decisions at the time
+  - `logs/round-1-result.txt`, `logs/round-2-result.txt`: what the check said of those rounds when they were made
+  - `logs/independent-read.txt`: what the readers found, what was changed, and what was not
+  - `for-the-second-person/`: the hand-out prepared for a colleague. It was not handed to anyone. Its packet is the
+    one the interview was read from
+- `participant/evidence/playwright-automation-candidates/playwright-attempt-011/` holds two copies, kept where the
+  application looks for them: `PROOF.md`, a copy of this file, and `logs/decision-check.txt`, which the check writes
+  there byte for byte as it writes it in `attempt-001`.
 
 ## Stretch goals
 
@@ -96,7 +146,8 @@ node tools/automation-candidates-check.ts
 node tools/automation-candidates-check.ts --packet SOME-EMPTY-FOLDER
 ```
 
-The first rewrites `logs/decision-check.txt` in the attempt folder. The second writes the file a second decider is
+The first rewrites `logs/decision-check.txt` in `attempt-001`, and its copy in `playwright-attempt-011`. The second
+writes the file a second decider is
 given. To decide the ideas again, give that file alone to someone who has not seen the decisions.
 
 ## What was tested or validated
@@ -105,12 +156,20 @@ given. To decide the ideas again, give that file alone to someone who has not se
   report it. They show the check can fail. They are not checks of the decisions.
 - **It was attacked twice.** The first adversarial reader made 69 spoiled copies and the second 75, of which 23
   got through. The check was changed after each. Nobody independent has read it as it is now.
-- **Round 3 is tied to the documents as they are:** its packet is, byte for byte, what the check makes from them now.
+- **Round 4 is tied to the documents as they are:** its packet is, byte for byte, what the check makes from them
+  now, and is the packet of round 3. Nothing in the criteria, the facts or the decisions was changed for round 4.
+- **After the first review** the check was changed in three ways: it writes to `attempt-001`, with a copy where the
+  application looks; a level a decider was
+  not asked for may be written `-`; and a row that does not follow the rule no longer fails the round, it is
+  reported and the decision given is the one counted. Nobody independent has read those changes.
 - **The secret scanner** found nothing in the files handed in.
 
 ## Remaining limitations
 
-- **No person decided the ideas a second time.** Criterion 6 is shown with AI sessions of the same make.
+- **The second person was the participant, by interview, and not a colleague.** The assistant that had made the
+  decisions asked the questions. A colleague working alone from the packet would be better evidence.
+- **The criteria's wording is hard for a person outside testing.** Round 4 showed it, and it is not repaired.
+- **C-16 is in dispute.** The one person who decided it disagreed with the file.
 - **The facts carry the judgment.** Whether a page is settled, or a miss is an annoyance, is decided when the fact
   is written. The readers were given the facts.
 - **A 100% match is weak evidence here.** It was 100% when the rule was wrong. Seven ideas share the same levels.

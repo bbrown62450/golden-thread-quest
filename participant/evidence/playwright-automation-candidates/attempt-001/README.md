@@ -1,10 +1,5 @@
 # attempt-001
 
-The quest names its required files under `attempt-001`. The work was done as `playwright-attempt-011`, which is
-where the application keeps it. The files here are byte-for-byte copies of the ones there:
-
-- `PROOF.md`
-- `logs/decision-check.txt`
-
-Everything else (the three rounds of second decisions, and the account of what the readers found) is in
-`../playwright-attempt-011/logs/`.
+This is the folder the quest names, and all of this attempt's evidence is here. The application calls the attempt
+`playwright-attempt-011` and looks in a folder of that name for `PROOF.md` and `logs/decision-check.txt`. Those two
+files there are byte-for-byte copies of the ones here. The check writes the log to both places.

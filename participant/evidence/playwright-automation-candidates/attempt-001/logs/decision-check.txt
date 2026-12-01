@@ -1,5 +1,5 @@
 The check of the automation decisions
-playwright-automation-candidates, attempt playwright-attempt-011. Written by tests/playwright/tools/automation-candidates-check.ts.
+playwright-automation-candidates, attempt playwright-attempt-011, whose evidence is in the folder attempt-001 that the quest names. Written by tests/playwright/tools/automation-candidates-check.ts.
 It starts no application and no browser, and contacts nothing. The shop and its facts are made up.
 
 ==============================================================================
@@ -7,7 +7,7 @@ PART 1. WHAT WAS READ
   the criteria: participant/context/playwright/automation-criteria.md, sha256 77500feae5eda72f
   the decisions: participant/context/playwright/candidate-decisions.md, sha256 4d830ee243229b51
   the requirements: participant/context/playwright/requirements.md, sha256 17ed28bec34be971
-  this program: participant/tests/playwright/tools/automation-candidates-check.ts, sha256 c683d2e4cd7c9516
+  this program: participant/tests/playwright/tools/automation-candidates-check.ts, sha256 2ff05ec11a4d8792
 
 ==============================================================================
 PART 2. THE TWO DOCUMENTS (criteria 1, 2, 3, 4 and 5)
@@ -38,18 +38,21 @@ It does keep tests MANUAL because of them, in steps 4 and 5, and names V beside 
 
 ==============================================================================
 PART 4. THE SECOND DECIDERS (criterion 6)
-The assistant that built this says: each second decider was a fresh AI session, given one file, the round's packet (the criteria and each idea's eight facts), and told to open nothing else.
-THEY ARE AI SESSIONS, NOT PEOPLE. THIS PROGRAM CANNOT TELL who wrote a file, nor that it was written without sight of the decisions. It reads the files.
+Each second decider was given one file, the round's packet: the criteria and each idea's eight facts, with no level, cover, step, decision, reason, score or gut.
+WHO EACH ONE WAS is said in the first line of its file, which this program prints and cannot check: an AI session, or a person. THIS PROGRAM CANNOT TELL who wrote a file, nor that it was written without sight of the decisions.
+The quest asks for a second PERSON. Only a round whose file says it is a person's answers that. Read the first line of each file of the last round.
 A round is one set of deciders. Every round found is shown. The criterion is judged on the LAST round, against the decisions file as it is now.
-  ok   [second decisions] the folder holds only rounds' files, and the rounds are numbered 1 to 3 with none missing
+  ok   [second decisions] the folder holds only rounds' files, and the rounds are numbered 1 to 4 with none missing
 
   ROUND 1, an earlier round, kept as it fell. Its packet: sha256 269fbd4b510b5882. Readers: 2.
     Compared with the decisions file's own decisions as they were then, which the assistant saved as round-1-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
     round-1-reader-1.txt, sha256 f50647942841f34e: decided 18 of the 18 ideas.
+      Its first line: Round 1, reader 1. An AI session, not a person. It was given packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 16 of 18.
       Same decision, other levels: C-07. The file: F2 S1 V2 J1 C2, step 3. The reader: F2 S1 V2 J1 C1, step 3.
       Same decision, other levels: C-08. The file: F2 S2 V3 J3 C2, step 6. The reader: F2 S2 V2 J3 C2, step 6.
     round-1-reader-2.txt, sha256 0bcd884c9a6faa03: decided 18 of the 18 ideas.
+      Its first line: Round 1, reader 2. An AI session, not a person. It was given packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 15 of 18.
       Same decision, other levels: C-07. The file: F2 S1 V2 J1 C2, step 3. The reader: F2 S1 V2 J1 C1, step 3.
       Same decision, other levels: C-08. The file: F2 S2 V3 J3 C2, step 6. The reader: F2 S2 V2 J3 C2, step 6.
@@ -58,24 +61,37 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
   ROUND 2, an earlier round, kept as it fell. Its packet: sha256 12177a523f9a0b8c. Readers: 2.
     Compared with the decisions file's own decisions as they were then, which the assistant saved as round-2-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
     round-2-reader-1.txt, sha256 a6718f2a7d750f7b: decided 18 of the 18 ideas.
+      Its first line: Round 2, reader 1. An AI session, not a person. It was given round-2-packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 17 of 18.
       Same decision, other levels: C-16. The file: F3 S1 V3 J3 C2, step 2. The reader: F3 S1 V2 J3 C2, step 2.
     round-2-reader-2.txt, sha256 a88f3f3616740729: decided 18 of the 18 ideas.
+      Its first line: Round 2, reader 2. An AI session, not a person. It was given round-2-packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 16 of 18.
       Same decision, other levels: C-13. The file: F1 S2 V1 J3 C2, step 1. The reader: F1 S1 V1 J3 C2, step 1.
       Same decision, other levels: C-16. The file: F3 S1 V3 J3 C2, step 2. The reader: F3 S1 V2 J3 C2, step 2.
 
-  ROUND 3, THE LAST. Its packet: sha256 5ae1df1ce55dff83. Readers: 2.
-    Its packet is, byte for byte, the packet this program makes from the two documents as they are now: yes.
+  ROUND 3, an earlier round, kept as it fell. Its packet: sha256 5ae1df1ce55dff83. Readers: 2.
+    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-3-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
     round-3-reader-1.txt, sha256 7ca5e108278b5012: decided 18 of the 18 ideas.
+      Its first line: Round 3, reader 1. An AI session, not a person. It was given round-3-packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 18 of 18.
-      Rows that do not follow this program's rule from the reader's own levels: 0. (A row with step 2 is taken as the reader judging the idea covered.)
     round-3-reader-2.txt, sha256 e306924866b40516: decided 18 of the 18 ideas.
+      Its first line: Round 3, reader 2. An AI session, not a person. It was given round-3-packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 18 of 18.
-      Rows that do not follow this program's rule from the reader's own levels: 0. (A row with step 2 is taken as the reader judging the idea covered.)
 
-  ok   [second decisions] the last round (3) can be relied on as far as a program can tell: its packet is the packet of the documents as they are now, each reader's file names that packet, can be read, decides every idea, and follows the rule from its own levels; and every earlier round is whole
-  ok   [second decisions] criterion 6: the last round can be relied on as the line above says, and in it every reader reached the file's decision for at least three of every four of ALL the ideas: 100% and 100%
+  ROUND 4, THE LAST. Its packet: sha256 5ae1df1ce55dff83. Readers: 1.
+    Its packet is, byte for byte, the packet this program makes from the two documents as they are now: yes.
+    round-4-reader-1.txt, sha256 7d4f550593bce69a: decided 18 of the 18 ideas.
+      Its first line: Round 4, reader 1. A PERSON, not an AI: the participant. Decided by interview, in the chat, on 2026-12-01. Not a colleague: none was available.
+      The same decision: 17 of 18 ideas, a share of 94%. An idea not decided counts as not the same. NOT EVERY LEVEL WAS ASKED OF THIS DECIDER: of the 42 levels given, 39 are the file's.
+      DIFFERENT DECISION: C-16. The file: F3 S3 V3 J3 C3, step 2, drop. The reader: F3 S- V3 J3 C-, step 6, automate.
+      Same decision, other levels: C-07. The file: F3 S1 V2 J1 C1, step 3. The reader: F- S- V2 J2 C-, step 3.
+      Same decision, other levels: C-14. The file: F2 S2 V3 J3 C1, step 5. The reader: F- S- V3 J2 C-, step 3.
+      Same decision, other levels: C-15. The file: F1 S3 V3 J1 C1, step 3. The reader: F- S- V3 J2 C-, step 3.
+      Rows that do not follow this program's rule from the reader's own levels: 0. (A row with step 2 is taken as the reader judging the idea covered. A row with a level not asked cannot be tried against the rule: 18 such.)
+
+  ok   [second decisions] the last round (4) can be relied on as far as a program can tell: its packet is the packet of the documents as they are now, each reader's file names that packet, can be read, and decides every idea; and every earlier round is whole
+  ok   [second decisions] criterion 6: the last round can be relied on as the line above says, and in it every reader reached the file's decision for at least three of every four of ALL the ideas: 94%
 
 ==============================================================================
 PART 5. THE SCORE AND THE GUT, BESIDE THE RULE (the first stretch goal)
@@ -176,6 +192,6 @@ That a level is right for its idea, or that a fact in an idea is true: the shop 
 That a reason is good, or that a person could do a manual check from its line. That "Covered: all" is right.
 That the second deciders are people: they are not. That they decided without sight of the decisions. That they would agree on ideas whose facts were written by someone else.
 That the rule in the criteria file and the rule in this program mean the same: the rows are compared letter for letter, and their meaning is read by a person.
-The program writes one file, this log, and the packet when asked. So the documents were not changed by it. That is read from the code, not tested.
+The program writes this log, in attempt-001 and as a copy in playwright-attempt-011, and the packet when asked. So the documents were not changed by it. That is read from the code, not tested.
 
 RESULT: ALL CHECKS PASSED. 72 checks.

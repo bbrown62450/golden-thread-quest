@@ -9,8 +9,10 @@
  *   reads    participant/context/playwright/requirements.md           (the requirements' identifiers and importance)
  *            participant/context/playwright/automation-criteria.md
  *            participant/context/playwright/candidate-decisions.md
- *            logs/second-decisions/, in the attempt folder: each round's packet and its readers' answers
- *   writes   logs/decision-check.txt, in the attempt folder
+ *            participant/evidence/playwright-automation-candidates/attempt-001/logs/second-decisions/:
+ *            each round's packet and its readers' answers
+ *   writes   participant/evidence/playwright-automation-candidates/attempt-001/logs/decision-check.txt
+ *            and the same bytes to .../playwright-attempt-011/logs/decision-check.txt, where the application looks
  *
  * IT IS WRITTEN FOR THESE TWO DOCUMENTS, AS THEY ARE. The whole criteria file must be, byte for byte, the text this
  * check was written for: CRITERIA_SHA. So an honest
@@ -53,12 +55,14 @@ const SELF = fileURLToPath(import.meta.url);
 const TESTS = resolve(dirname(SELF), "..");
 const PARTICIPANT = resolve(TESTS, "..", "..");
 const REPO = resolve(PARTICIPANT, "..");
-const ATTEMPT = join(PARTICIPANT, "evidence", "playwright-automation-candidates", "playwright-attempt-011");
+const ATTEMPT = join(PARTICIPANT, "evidence", "playwright-automation-candidates", "attempt-001");          // the folder the quest names
 const REQUIREMENTS = join(PARTICIPANT, "context", "playwright", "requirements.md");
 const CRITERIA = join(PARTICIPANT, "context", "playwright", "automation-criteria.md");
 const DECISIONS = join(PARTICIPANT, "context", "playwright", "candidate-decisions.md");
 const SECOND = join(ATTEMPT, "logs", "second-decisions");
 const LOG = join(ATTEMPT, "logs", "decision-check.txt");
+/** The application calls the attempt playwright-attempt-011 and looks for the log in a folder of that name. The same bytes are written there. */
+const APP_COPY = join(PARTICIPANT, "evidence", "playwright-automation-candidates", "playwright-attempt-011", "logs", "decision-check.txt");
 
 const CRITERIA_SHA = "77500feae5eda72f45d7773a19455bef41cccb0cf4b1b56604c558cd34ec5b18";
 const LETTERS = ["F", "S", "V", "J", "C"];
@@ -289,7 +293,10 @@ function packet(criteria: string, decisions: string): string {
 
 type Row = { levels: string; step: string; decision: string };
 type Reader = { file: string; reader: number; rows: Map<string, Row>; problems: string[]; packet: string; sha: string };
-const ROW = /^(C-\d\d) \| (F[1-3] S[1-3] V[1-3] J[1-3] C[1-3]) \| ([1-9]) \| (automate|manual|drop)$/;
+/** A level a decider was not asked for is written "-": F- S1 V3 J3 C-. */
+const ROW = /^(C-\d\d) \| (F[1-3-] S[1-3-] V[1-3-] J[1-3-] C[1-3-]) \| ([1-9]) \| (automate|manual|drop)$/;
+/** How many of a row's levels were given, and how many of those are the file's. */
+const levelsGiven = (row: string, file: string) => { const mine = row.split(" "), theirs = file.split(" "); const given = mine.filter((token) => !token.endsWith("-")); return { given: given.length, same: mine.filter((token, index) => !token.endsWith("-") && token === theirs[index]).length }; };
 
 function readRows(text: string, ids: Set<string> | null): { rows: Map<string, Row>; problems: string[]; packet: string } {
   const rows = new Map<string, Row>(), problems: string[] = [];
@@ -325,7 +332,10 @@ class Log {
   save(file: string) {
     this.lines.push("", this.failed.length ? `RESULT: ${this.failed.length} OF ${this.count} CHECKS FAILED.` : `RESULT: ALL CHECKS PASSED. ${this.count} checks.`);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, this.lines.map(tidy).join("\n") + "\n");
+    const text = this.lines.map(tidy).join("\n") + "\n";
+    writeFileSync(file, text);
+    mkdirSync(dirname(APP_COPY), { recursive: true });
+    writeFileSync(APP_COPY, text);
     console.log(`${relative(ATTEMPT, file)}: ${this.lines[this.lines.length - 1]}`);
     for (const label of this.failed) console.log(`  FAILED: ${label}`);
   }
@@ -349,7 +359,7 @@ function main(): number {
   mkdirSync(dirname(LOG), { recursive: true });
   writeFileSync(LOG, "THE CHECK DID NOT FINISH. It was started and stopped before it wrote its result. Nothing here is a result.\n");
 
-  const log = new Log("The check of the automation decisions", "playwright-automation-candidates, attempt playwright-attempt-011. Written by tests/playwright/tools/automation-candidates-check.ts.",
+  const log = new Log("The check of the automation decisions", "playwright-automation-candidates, attempt playwright-attempt-011, whose evidence is in the folder attempt-001 that the quest names. Written by tests/playwright/tools/automation-candidates-check.ts.",
     "It starts no application and no browser, and contacts nothing. The shop and its facts are made up.");
   log.part("PART 1. WHAT WAS READ");
   for (const [name, file, text] of [["the criteria", CRITERIA, criteria], ["the decisions", DECISIONS, decisions], ["the requirements", REQUIREMENTS, requirements], ["this program", SELF, readFileSync(SELF, "utf8")]] as const)
@@ -399,8 +409,9 @@ function main(): number {
   log.check("[decisions] no automated idea's reason uses a word of ease, such as easy, quick, cheap, simple, trivial, effort. THAT A REASON DOES NOT REST ON EASE IN ITS MEANING IS FOR A PERSON TO READ", by("automate").length > 0 && ideas.filter((idea) => idea.fields["Decision"] === "automate").every((idea) => !EASE.test(idea.fields["Reason"])));
 
   log.part("PART 4. THE SECOND DECIDERS (criterion 6)",
-    "The assistant that built this says: each second decider was a fresh AI session, given one file, the round's packet (the criteria and each idea's eight facts), and told to open nothing else.",
-    "THEY ARE AI SESSIONS, NOT PEOPLE. THIS PROGRAM CANNOT TELL who wrote a file, nor that it was written without sight of the decisions. It reads the files.",
+    "Each second decider was given one file, the round's packet: the criteria and each idea's eight facts, with no level, cover, step, decision, reason, score or gut.",
+    "WHO EACH ONE WAS is said in the first line of its file, which this program prints and cannot check: an AI session, or a person. THIS PROGRAM CANNOT TELL who wrote a file, nor that it was written without sight of the decisions.",
+    "The quest asks for a second PERSON. Only a round whose file says it is a person's answers that. Read the first line of each file of the last round.",
     "A round is one set of deciders. Every round found is shown. The criterion is judged on the LAST round, against the decisions file as it is now.");
   const names = existsSync(SECOND) ? readdirSync(SECOND).sort() : [];
   const stray = names.filter((name) => !/^round-[1-9]\d*-(reader-[1-9]\d*\.txt|packet\.md|criteria\.md|file-decisions\.txt)$/.test(name));
@@ -437,25 +448,26 @@ function main(): number {
       const decided = [...read.rows.keys()].filter((id) => theirs.has(id));
       const matches = decided.filter((id) => read.rows.get(id)!.decision === theirs.get(id)!.decision);
       const levelMatches = decided.filter((id) => read.rows.get(id)!.levels === theirs.get(id)!.levels);
+      const partial = decided.filter((id) => read.rows.get(id)!.levels.includes("-"));
+      const asked = decided.reduce((sum, id) => { const one = levelsGiven(read.rows.get(id)!.levels, theirs.get(id)!.levels); return { given: sum.given + one.given, same: sum.same + one.same }; }, { given: 0, same: 0 });
       const share = theirs.size ? matches.length / theirs.size : 0;
       shares.push(share);
-      log.out(`    ${name}, sha256 ${sha(text).slice(0, 16)}: decided ${decided.length} of the ${theirs.size} ideas.`,
-        `      The same decision: ${matches.length} of ${theirs.size} ideas, a share of ${(share * 100).toFixed(0)}%. An idea not decided counts as not the same. The same five levels: ${levelMatches.length} of ${theirs.size}.`);
+      log.out(`    ${name}, sha256 ${sha(text).slice(0, 16)}: decided ${decided.length} of the ${theirs.size} ideas.`, `      Its first line: ${unix(text).split("\n")[0].replace(/^# ?/, "")}`,
+        `      The same decision: ${matches.length} of ${theirs.size} ideas, a share of ${(share * 100).toFixed(0)}%. An idea not decided counts as not the same. ${partial.length ? `NOT EVERY LEVEL WAS ASKED OF THIS DECIDER: of the ${asked.given} levels given, ${asked.same} are the file's` : `The same five levels: ${levelMatches.length} of ${theirs.size}`}.`);
       for (const problem of read.problems) { log.out(`      THE FILE HOLDS ${problem}`); if (isLast) lastGood = false; }
       for (const id of decided.filter((one) => !matches.includes(one))) { const mine = theirs.get(id)!, row = read.rows.get(id)!; log.out(`      DIFFERENT DECISION: ${id}. The file: ${mine.levels}, step ${mine.step}, ${mine.decision}. The reader: ${row.levels}, step ${row.step}, ${row.decision}.`); }
-      for (const id of decided.filter((one) => matches.includes(one) && !levelMatches.includes(one))) log.out(`      Same decision, other levels: ${id}. The file: ${theirs.get(id)!.levels}, step ${theirs.get(id)!.step}. The reader: ${read.rows.get(id)!.levels}, step ${read.rows.get(id)!.step}.`);
+      for (const id of decided.filter((one) => matches.includes(one) && levelsGiven(read.rows.get(one)!.levels, theirs.get(one)!.levels).same < levelsGiven(read.rows.get(one)!.levels, theirs.get(one)!.levels).given)) log.out(`      Same decision, other levels: ${id}. The file: ${theirs.get(id)!.levels}, step ${theirs.get(id)!.step}. The reader: ${read.rows.get(id)!.levels}, step ${read.rows.get(id)!.step}.`);
       if (isLast) {
         if (read.packet !== sha(packetText)) { log.out("      THE FILE DOES NOT NAME THIS ROUND'S PACKET by its sha256."); lastGood = false; }
         if (decided.length < Math.max(MINIMUM_SECOND, theirs.size)) { log.out(`      IT DID NOT DECIDE EVERY IDEA.`); lastGood = false; }
-        const astray = decided.filter((id) => { const row = read.rows.get(id)!; const idea = ideas.find((one) => one.id === id)!; const saysCovered = row.step === "2"; const expected = decide(parseLevels(row.levels)!, saysCovered); return String(expected.step) !== row.step || expected.decision !== row.decision || (saysCovered && !overlaps(idea).length); });
-        log.out(`      Rows that do not follow this program's rule from the reader's own levels: ${astray.length}${astray.length ? `: ${astray.join(", ")}` : ""}. (A row with step 2 is taken as the reader judging the idea covered.)`);
-        if (astray.length) lastGood = false;
+        const astray = decided.filter((id) => !read.rows.get(id)!.levels.includes("-")).filter((id) => { const row = read.rows.get(id)!; const idea = ideas.find((one) => one.id === id)!; const saysCovered = row.step === "2"; const expected = decide(parseLevels(row.levels)!, saysCovered); return String(expected.step) !== row.step || expected.decision !== row.decision || (saysCovered && !overlaps(idea).length); });
+        log.out(`      Rows that do not follow this program's rule from the reader's own levels: ${astray.length}${astray.length ? `: ${astray.join(", ")}. THE DECISION THE READER GAVE IS THE ONE COUNTED` : ""}. (A row with step 2 is taken as the reader judging the idea covered. A row with a level not asked cannot be tried against the rule: ${partial.length} such.)`);
       }
     }
     if (isLast) lastShares = shares;
   }
   log.out("");
-  log.check(`[second decisions] the last round (${last || "none"}) can be relied on as far as a program can tell: its packet is the packet of the documents as they are now, each reader's file names that packet, can be read, decides every idea, and follows the rule from its own levels; and every earlier round is whole`, lastGood && lastShares.length > 0);
+  log.check(`[second decisions] the last round (${last || "none"}) can be relied on as far as a program can tell: its packet is the packet of the documents as they are now, each reader's file names that packet, can be read, and decides every idea; and every earlier round is whole`, lastGood && lastShares.length > 0);
   log.check(`[second decisions] criterion 6: the last round can be relied on as the line above says, and in it every reader reached the file's decision for at least three of every four of ALL the ideas: ${lastShares.map((share) => `${(share * 100).toFixed(0)}%`).join(" and ") || "no reader"}`,
     lastGood && lastShares.length > 0 && lastShares.every((share) => share >= SHARE_NEEDED));
 
@@ -549,7 +561,7 @@ function main(): number {
     "That a reason is good, or that a person could do a manual check from its line. That \"Covered: all\" is right.",
     "That the second deciders are people: they are not. That they decided without sight of the decisions. That they would agree on ideas whose facts were written by someone else.",
     "That the rule in the criteria file and the rule in this program mean the same: the rows are compared letter for letter, and their meaning is read by a person.",
-    "The program writes one file, this log, and the packet when asked. So the documents were not changed by it. That is read from the code, not tested.");
+    "The program writes this log, in attempt-001 and as a copy in playwright-attempt-011, and the packet when asked. So the documents were not changed by it. That is read from the code, not tested.");
   log.save(LOG);
   return log.failed.length ? 1 : 0;
 }

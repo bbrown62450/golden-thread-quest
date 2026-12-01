@@ -1,9 +1,12 @@
-The independent readings of the automation decisions: three rounds of second deciders, and two adversarial readers
+The independent readings of the automation decisions: four rounds of second deciders, and two adversarial readers
 playwright-automation-candidates, attempt playwright-attempt-011. Written by hand by the AI assistant that built the
 work, from the readers' reports. It is that assistant's account.
 
 WHO READ IT. Eight fresh AI sessions that had not seen the work being made. They are AI readers of the same make as
-the assistant. They are not people and not the reviewer. THE QUEST ASKS FOR A SECOND PERSON. NO PERSON HAS DONE THIS.
+the assistant. They are not people and not the reviewer.
+
+THE QUEST ASKS FOR A SECOND PERSON. Rounds 1 to 3 had none, and a first review said so. ROUND 4 IS A PERSON: THE
+PARTICIPANT, BY INTERVIEW. It is not a colleague. It is at the end of this file.
 
  - Six were SECOND DECIDERS, two in each of three rounds. Each was given one file, that round's packet: the criteria
    and each idea's eight facts, with no level, step, decision, reason, score or gut. Each was told to open nothing
@@ -12,8 +15,8 @@ the assistant. They are not people and not the reviewer. THE QUEST ASKS FOR A SE
    the check, was asked to break them, and could not change the real files.
 
 NOBODY INDEPENDENT HAS READ THE CHECK AS IT IS NOW. The second adversarial reader read the second version. The check
-was changed again after it. The round-3 deciders saw the third version of the criteria and the facts, and not the
-check, the decisions or the reasons.
+was changed again after it, and again after the first review. The round-3 deciders saw the third version of the
+criteria and the facts, and not the check, the decisions or the reasons.
 
 
 THE THREE ROUNDS, AS THEY FELL
@@ -26,7 +29,8 @@ THE THREE ROUNDS, AS THEY FELL
    five levels on all 18.
 
 Each round's packet, criteria, the file's decisions at the time, and the readers' answers are in
-logs/second-decisions/. What the check said of rounds 1 and 2 at the time is in logs/round-1-result.txt and
+logs/second-decisions/, in the folder attempt-001. What the check said of rounds 1 and 2 at the time is in
+logs/round-1-result.txt and
 logs/round-2-result.txt.
 
 WHAT 100% DOES AND DOES NOT MEAN. The match was 100% in every round, including the first, whose criteria were then
@@ -113,3 +117,49 @@ WHAT WAS NOT CHANGED
  - REQ-02 has no idea. The list is eighteen ideas, not the shop's whole test plan.
  - The round-3 readers noted that F has no level for a fault that arrives on a date, that "misled" is not
    defined, and that the provider's dashboard cannot be measured in the shop's sprints. Those stand.
+
+
+ROUND 4: A PERSON, AFTER THE FIRST REVIEW
+
+The first review found that no second person had decided the ideas, and that the evidence was not in the folder the
+quest names. Both were true. The evidence was moved to attempt-001 and the check now writes there.
+
+WHO. The participant. No colleague was available. The participant had chosen how the work was to be done and had
+not made the eighteen decisions, which the assistant had drafted. The participant already knew how three ideas had
+come out, C-05, C-09 and C-18, from the proof and the reflection.
+
+HOW. By interview, in the chat, on 2026-12-01. A hand-out had been made for a colleague: instructions, the packet
+and an answer sheet. The participant did not want to open the files and asked for help filling them in. The
+assistant said it could not choose the answers, and offered to read the facts out and write the answers down. It
+asked one question at a time, in the order of the rule, and stopped when the rule decided. So not every level was
+asked. The packet is the round-3 packet, byte for byte. Nothing in the criteria, the facts or the decisions was
+changed for this round.
+
+THE RESULT, AS IT FELL. The same decision as the file on 17 of 18 ideas. Without the three whose outcome the
+participant knew, 14 of 15.
+ - DIFFERENT: C-16. The file drops it as wholly covered by C-02. Asked whether C-02 would catch every fault C-16
+   would, the participant said "not every fault", and gave no reason. By the rule that makes it automate.
+ - Same decision, other level: C-07, C-14 and C-15. Each time the participant chose "partly exact, partly a
+   person's judgment", where the file has C-07 and C-15 wholly for a person and C-14 wholly exact. For C-14 the
+   criteria's own note, that a figure only a signed-in person can read is still exact, was read out first.
+ - The participant's own views, given unasked: a rounding fault of a penny "is more of an annoyance", though it
+   fits the money level; a discount shown with a plus sign would be the middle level if only shown wrongly.
+
+WHAT WEAKENS IT
+ - THE ONE WHO ASKED IS THE ONE WHO HAD DECIDED BEFORE. It chose which facts to quote and how to put each question.
+ - IT RESTATED QUESTIONS IN ITS OWN WORDS when the participant was confused. On C-01 the first answer to "is it
+   covered" was "I think so", then "no" with a reason that ran the other way, then "no" after the assistant pointed
+   out the direction of the question. On C-03 it was "not sure", then "no" after the assistant put the question
+   concretely. Both ended as the file has them. Either may have been led.
+ - THE ASSISTANT'S SLIPS. Describing C-05 it said a person would do that check, which is the earlier decision and
+   not a fact of the packet; it withdrew this. It quoted the shop fact about the demo's one basket beside the C-03
+   question, which was a choice. It added "on the shop's side" to its description of C-04.
+ - The three-way question about stability confused the participant, and was asked as yes or no from then on.
+
+WHAT IT SHOWED. A person outside testing got stuck on the criteria's wording, where six AI readers had not: "the
+figure shown against each label", "how it is called", whether "the demo" was the shop. The participant asked
+whether the scenario was hypothetical. So the earlier 100% says the criteria can be followed by readers like their
+author. Whether a person can follow them alone is not shown: this one was helped.
+
+WHAT WAS NOT CHANGED AFTER ROUND 4. The decision on C-16. The wording of the criteria. The round is kept as it fell.
+The whole record of the interview is in logs/second-decisions/round-4-reader-1.txt.
