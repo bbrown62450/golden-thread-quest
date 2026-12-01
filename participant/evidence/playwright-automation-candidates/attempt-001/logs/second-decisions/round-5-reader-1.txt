@@ -1,7 +1,8 @@
+# Round 5, reader 1. SAID, BY THE PARTICIPANT AND BY THE FILE'S OWN LINES, TO BE A PERSON: a QA engineer. The assistant that keeps these files did not see it written and cannot confirm it. THIS FIRST LINE WAS ADDED BY THE ASSISTANT. Every line below is the file as the participant attached it, unchanged.
 # packet sha256: 5ae1df1ce55dff839fdde4f82e1b550d4945c5adb1c91ac2f9b101fe67a7745d
 # Who I am, by role only: QA Engineer
 # Reviewer statement: worked alone
-# Had I seen how these ideas were decided before (yes or no): ?
+# Had I seen how these ideas were decided before (yes or no): no
 #
 # My answers. I did at least six. Lines I did not do are left with their question marks.
 C-01 | F3 S3 V3 J3 C- | 6 | automate
@@ -61,3 +62,7 @@ C-18 | F- S- V1 J- C- | 1 | drop
 # C-13 The footer may show the previous year after New Year's Day.
 # C-16 The demo basket has no standalone tax test because C-02 covers it.
 # C-18 A reference may appear without the expected zero padding.
+#
+# The review took about 30 minutes.
+# The hardest part was deciding whether overlapping tests caught every
+# same fault, especially for duplicate charges and the demo basket's tax.

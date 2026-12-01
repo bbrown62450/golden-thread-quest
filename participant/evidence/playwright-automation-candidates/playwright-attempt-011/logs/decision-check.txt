@@ -7,7 +7,7 @@ PART 1. WHAT WAS READ
   the criteria: participant/context/playwright/automation-criteria.md, sha256 77500feae5eda72f
   the decisions: participant/context/playwright/candidate-decisions.md, sha256 4d830ee243229b51
   the requirements: participant/context/playwright/requirements.md, sha256 17ed28bec34be971
-  this program: participant/tests/playwright/tools/automation-candidates-check.ts, sha256 8d08567b4fa1e905
+  this program: participant/tests/playwright/tools/automation-candidates-check.ts, sha256 1c072dc0149e4b31
 
 ==============================================================================
 PART 2. THE TWO DOCUMENTS (criteria 1, 2, 3, 4 and 5)
@@ -91,8 +91,8 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
 
   ROUND 5, THE LAST. Its packet: sha256 5ae1df1ce55dff83. Readers: 1.
     Its packet is, byte for byte, the packet this program makes from the two documents as they are now: yes.
-    round-5-reader-1.txt, sha256 192354af3da5d263: decided 18 of the 18 ideas.
-      Its first line: packet sha256: 5ae1df1ce55dff839fdde4f82e1b550d4945c5adb1c91ac2f9b101fe67a7745d
+    round-5-reader-1.txt, sha256 02ff70f37074f789: decided 18 of the 18 ideas.
+      Its first line: Round 5, reader 1. SAID, BY THE PARTICIPANT AND BY THE FILE'S OWN LINES, TO BE A PERSON: a QA engineer. The assistant that keeps these files did not see it written and cannot confirm it. THIS FIRST LINE WAS ADDED BY THE ASSISTANT. Every line below is the file as the participant attached it, unchanged.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. NOT EVERY LEVEL WAS ASKED OF THIS DECIDER: of the 50 levels given, 50 are the file's.
       Rows that do not follow this program's rule from the reader's own levels: 0. (A row with step 2 is taken as the reader judging the idea covered. A row with a level not asked cannot be tried against the rule: 16 such.)
 
@@ -196,7 +196,7 @@ Most of the checks counted in this log's last line are these trials. They show t
 WHAT THIS DOES NOT SHOW
 That a level is right for its idea, or that a fact in an idea is true: the shop is made up, and the facts were written by the one who decided.
 That a reason is good, or that a person could do a manual check from its line. That "Covered: all" is right.
-Who a second decider was: each file's first line says, and this program cannot check it. Rounds 1 to 3 say AI sessions, and round 4 says a person, the participant. That any of them decided without sight of the decisions. That they would agree on ideas whose facts were written by someone else.
+Who a second decider was: each file's first line says, and this program cannot check it. Rounds 1 to 3 say AI sessions. Round 4 says a person, the participant. Round 5, the last and the one counted, says a person, a QA engineer: the participant says so and the file says so, and the assistant that keeps these files did not see it written and could not confirm it. That any of them decided without sight of the decisions. That they would agree on ideas whose facts were written by someone else.
 That the rule in the criteria file and the rule in this program mean the same: the rows are compared letter for letter, and their meaning is read by a person.
 The program writes this log, in attempt-001 and as a copy in playwright-attempt-011, and the packet when asked. So the documents were not changed by it. That is read from the code, not tested.
 

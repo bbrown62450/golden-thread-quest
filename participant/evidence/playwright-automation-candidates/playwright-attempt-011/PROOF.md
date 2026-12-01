@@ -128,8 +128,14 @@ and the attached file was saved four and a half minutes later, with the role lin
 question marks. The assistant judged then that it could not be a person's work and refused it. The participant
 attached it again with those two lines filled in and the answers unchanged, and said: "no, i'm being truthful". The
 assistant then saw that the packet itself had been available for some hours, so the four and a half minutes do not
-show how long the work took, and withdrew that as proof. The line asking whether the writer had seen the earlier
-decisions is still a question mark.
+show how long the work took, and withdrew that as proof.
+
+A fourth review asked for every header line to be filled in and for a note from the decider. A third version of
+the file then came, with the answers unchanged: the line asking whether its writer had seen the earlier decisions
+now says "no", and three lines at the end say the review took about 30 minutes and that the hardest part was
+judging whether overlapping tests caught every same fault. **Those lines were added after the reviewer asked for
+them.** The assistant added one line at the top of the saved file, marked as its own, saying who the file is said
+to be from.
 
 **So this is what can be said.** A file exists that decides all eighteen ideas from the real packet as the file
 does. The participant says a QA engineer wrote it, working alone. The assistant did not see it written, and cannot

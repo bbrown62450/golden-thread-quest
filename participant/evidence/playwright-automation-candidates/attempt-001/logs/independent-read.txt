@@ -203,6 +203,8 @@ its writer's role as "QA Engineer" and says "worked alone". It decides all eight
 THE ASSISTANT DOES NOT VOUCH FOR IT. It did not see the file written and cannot say who wrote it, whether a person
 or another AI tool, or whether they worked alone. It first refused the file, because it was saved four and a half
 minutes after the blank answers file was made. It withdrew that as proof when it saw that the packet had been
-available for hours. The participant says the file is truthful. Every fact the assistant saw is in
+available for hours. The participant says the file is truthful. After a fourth review, a third version came with
+the answers unchanged, the last header line answered "no", and a note that it took about 30 minutes. Those lines
+were added after the reviewer asked for them. Every fact the assistant saw is in
 logs/round-5-how-it-arrived.txt, without a conclusion. Whether this meets criterion 6 is for the reviewer.
 
