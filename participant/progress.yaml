@@ -914,4 +914,13 @@ attempts:
   evidence_path: participant/evidence/trello-update-card/trello-attempt-016
   submission_id: submission-20261201002252-bc042c
   review_id: review-20261201003213-624224
-updated_at: '2026-12-01T00:32:13Z'
+- attempt_id: trello-attempt-017
+  quest_id: trello-verify-connection
+  quest_version: 1
+  content_hash: sha256:d0858786c6c7e93ef3d3a6db825730ed5bac9b4a0a27e3bec8c3c9a3b0aefd66
+  state: submitted
+  started_at: '2026-12-01T00:36:59Z'
+  updated_at: '2026-12-01T01:05:55Z'
+  evidence_path: participant/evidence/trello-verify-connection/trello-attempt-017
+  submission_id: submission-20261201010555-d7ac4f
+updated_at: '2026-12-01T01:05:55Z'
