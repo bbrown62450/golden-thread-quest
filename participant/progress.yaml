@@ -944,4 +944,13 @@ attempts:
   evidence_path: participant/evidence/scrum-retro-analysis/scrum-attempt-005
   submission_id: submission-20261201151008-5df608
   review_id: review-20261201152515-55679e
-updated_at: '2026-12-01T15:25:15Z'
+- attempt_id: github-attempt-014
+  quest_id: github-idempotent-write
+  quest_version: 1
+  content_hash: sha256:1f9991d2c11c77d300fa67114a9e425127c1a9f500dbc4e44351d875e009052e
+  state: submitted
+  started_at: '2026-12-01T15:37:12Z'
+  updated_at: '2026-12-01T16:52:39Z'
+  evidence_path: participant/evidence/github-idempotent-write/github-attempt-014
+  submission_id: submission-20261201165239-691483
+updated_at: '2026-12-01T16:52:39Z'
