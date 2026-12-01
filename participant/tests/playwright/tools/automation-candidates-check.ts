@@ -437,7 +437,7 @@ function main(): number {
     } else {
       const saved = join(SECOND, `round-${round}-file-decisions.txt`);
       theirs = existsSync(saved) ? readRows(readFileSync(saved, "utf8"), null).rows : new Map();
-      log.out(`    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-${round}-file-decisions.txt (${theirs.size} ideas). The criteria and the facts have been changed since.`);
+      log.out(`    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-${round}-file-decisions.txt (${theirs.size} ideas). ${packetText === nowPacket ? "Its packet is the packet of the documents as they are now: the criteria and the facts have not been changed since." : "Its packet is not the packet of the documents as they are now: the criteria or the facts have been changed since."}`);
       if (theirs.size < MINIMUM_IDEAS || !packetText) { log.out("    THIS EARLIER ROUND IS NOT WHOLE: its packet, or the decisions it was compared with, are not there."); lastGood = false; }
     }
     if (!numbers.length || numbers.some((number, index) => number !== index + 1)) { log.out("    ITS READERS ARE NOT NUMBERED 1 UPWARD WITH NONE MISSING."); if (isLast) lastGood = false; }

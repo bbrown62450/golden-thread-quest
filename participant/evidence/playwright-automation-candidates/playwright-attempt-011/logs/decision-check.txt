@@ -7,7 +7,7 @@ PART 1. WHAT WAS READ
   the criteria: participant/context/playwright/automation-criteria.md, sha256 77500feae5eda72f
   the decisions: participant/context/playwright/candidate-decisions.md, sha256 4d830ee243229b51
   the requirements: participant/context/playwright/requirements.md, sha256 17ed28bec34be971
-  this program: participant/tests/playwright/tools/automation-candidates-check.ts, sha256 1c072dc0149e4b31
+  this program: participant/tests/playwright/tools/automation-candidates-check.ts, sha256 9ad1a601f4bb33ea
 
 ==============================================================================
 PART 2. THE TWO DOCUMENTS (criteria 1, 2, 3, 4 and 5)
@@ -45,7 +45,7 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
   ok   [second decisions] the folder holds only rounds' files, and the rounds are numbered 1 to 5 with none missing
 
   ROUND 1, an earlier round, kept as it fell. Its packet: sha256 269fbd4b510b5882. Readers: 2.
-    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-1-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
+    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-1-file-decisions.txt (18 ideas). Its packet is not the packet of the documents as they are now: the criteria or the facts have been changed since.
     round-1-reader-1.txt, sha256 f50647942841f34e: decided 18 of the 18 ideas.
       Its first line: Round 1, reader 1. An AI session, not a person. It was given packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 16 of 18.
@@ -59,7 +59,7 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
       Same decision, other levels: C-14. The file: F2 S3 V3 J3 C1, step 5. The reader: F2 S3 V3 J2 C1, step 5.
 
   ROUND 2, an earlier round, kept as it fell. Its packet: sha256 12177a523f9a0b8c. Readers: 2.
-    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-2-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
+    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-2-file-decisions.txt (18 ideas). Its packet is not the packet of the documents as they are now: the criteria or the facts have been changed since.
     round-2-reader-1.txt, sha256 a6718f2a7d750f7b: decided 18 of the 18 ideas.
       Its first line: Round 2, reader 1. An AI session, not a person. It was given round-2-packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 17 of 18.
@@ -71,7 +71,7 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
       Same decision, other levels: C-16. The file: F3 S1 V3 J3 C2, step 2. The reader: F3 S1 V2 J3 C2, step 2.
 
   ROUND 3, an earlier round, kept as it fell. Its packet: sha256 5ae1df1ce55dff83. Readers: 2.
-    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-3-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
+    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-3-file-decisions.txt (18 ideas). Its packet is the packet of the documents as they are now: the criteria and the facts have not been changed since.
     round-3-reader-1.txt, sha256 7ca5e108278b5012: decided 18 of the 18 ideas.
       Its first line: Round 3, reader 1. An AI session, not a person. It was given round-3-packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 18 of 18.
@@ -80,7 +80,7 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 18 of 18.
 
   ROUND 4, an earlier round, kept as it fell. Its packet: sha256 5ae1df1ce55dff83. Readers: 1.
-    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-4-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
+    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-4-file-decisions.txt (18 ideas). Its packet is the packet of the documents as they are now: the criteria and the facts have not been changed since.
     round-4-reader-1.txt, sha256 7d4f550593bce69a: decided 18 of the 18 ideas.
       Its first line: Round 4, reader 1. A PERSON, not an AI: the participant. Decided by interview, in the chat, on 2026-12-01. Not a colleague: none was available.
       The same decision: 17 of 18 ideas, a share of 94%. An idea not decided counts as not the same. NOT EVERY LEVEL WAS ASKED OF THIS DECIDER: of the 42 levels given, 39 are the file's.

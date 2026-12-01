@@ -143,7 +143,25 @@ say who wrote it, whether a person or another AI tool, or whether they worked al
 in `logs/round-5-how-it-arrived.txt`, without a conclusion. **Whether this meets criterion 6 is for the reviewer.**
 
 **C-16 was decided differently from the file by the participant and by the first of these two sets.** The file's
-decision has not been changed. A reviewer suggested looking at it again; that has not been done.
+decision has not been changed. It is looked at again in a section below.
+
+## C-16, looked at again
+
+Two reviews suggested it. The question is whether C-02 catches every fault C-16 would.
+
+C-16 sends the request that works out the amounts, for the demo's one basket with its one code, and compares the
+tax with an expected figure. C-02 sends the same request for several baskets with a code, the demo's among them,
+and checks that the tax is 20% of the goods after the discount. So every request C-16 would send, C-02 sends, and
+looks at the same number in the answer.
+
+**The assistant's conclusion: covered, on one condition.** C-02's expected tax for each basket has to be a figure
+written into the test, as C-16's would be. If C-02 worked its expected tax out with the shop's own code, a fault in
+that code would pass C-02 and fail C-16, and C-16 would not be a duplicate. The facts do not say which. That is a
+gap in the facts, and it may be why the participant and one hand-out set judged it not covered. Neither gave a
+reason. The round-5 file judged it covered and said why.
+
+The decision has not been changed. To change it, or to add that condition to C-02's facts, would change the packet,
+and every round would have to be made again.
 
 ## The decision I was least sure of
 
@@ -188,9 +206,9 @@ In each, what is given up is the automation, not the check.
   - `logs/shortened-handout-not-counted/`: the shortened hand-out and the two sets of answers that came back
   - `for-the-second-person/`: the hand-out prepared for a colleague, with the full packet. It was not used as it
     stands. Its packet is the one the interview was read from
-- `participant/evidence/playwright-automation-candidates/playwright-attempt-011/` holds two copies, kept where the
-  application looks for them: `PROOF.md`, a copy of this file, and `logs/decision-check.txt`, which the check writes
-  there byte for byte as it writes it in `attempt-001`.
+- `participant/evidence/playwright-automation-candidates/playwright-attempt-011/` holds a copy of all of it, byte
+  for byte: `PROOF.md` and the whole `logs/` folder. That is the folder the application hands in, and a review
+  could not read the round-5 file until it was copied there. The check writes `logs/decision-check.txt` to both.
 
 ## Stretch goals
 

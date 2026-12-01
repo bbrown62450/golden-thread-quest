@@ -650,3 +650,8 @@ Every change this application made to your files, newest last.
 - `2026-12-01T23:12:20Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-01T23:12:21Z` Submitted playwright-automation-candidates for review as submission-20261201231220-8d9ff0.
 - `2026-12-01T23:22:36Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-01T23:30:21Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-01T23:32:04Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T23:33:23Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T23:34:21Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T23:34:21Z` Submitted playwright-automation-candidates for review as submission-20261201233421-8b7c8e.
