@@ -163,3 +163,32 @@ author. Whether a person can follow them alone is not shown: this one was helped
 
 WHAT WAS NOT CHANGED AFTER ROUND 4. The decision on C-16. The wording of the criteria. The round is kept as it fell.
 The whole record of the interview is in logs/second-decisions/round-4-reader-1.txt.
+
+
+ROUND 5: SAID TO BE TWO OTHER PEOPLE. NOT COUNTED BY THE CHECK
+
+A second review found that the participant is not a second person, and asked for someone else, alone, with the packet.
+
+WHAT WAS GIVEN. Not the packet. A shorter hand-out written by the assistant: a glossary, the rule as six questions
+in order, and six ideas, one for each step of the rule (C-10, C-16, C-07, C-09, C-14, C-08, lettered A to F). The
+assistant posted it as one message in the participant's session and said nothing until answers came.
+
+WHAT CAME BACK. Two sets of six answers, pasted into that session.
+ - Set 1, which the participant says is a family member's: the file's decision on 5 of 6. Different: C-16.
+ - Set 2, which the participant says is another person's: the file's decision on 6 of 6.
+
+WHAT THE ASSISTANT CANNOT SAY. Who read the hand-out, who typed either set, or whether anyone worked alone. It saw
+text arrive. Before set 2 arrived it had said in the session that C-16 was the answer of set 1 that differed, and
+set 2 differs from set 1 on C-16 only. The assistant took set 2 for set 1 with a line changed and refused it; the
+participant said that was untrue and that it was another person's. It is recorded as the participant describes it.
+Earlier, before any answers existed, the participant had asked the assistant to record that a family member had
+reviewed the work and that her answers matched his own. The assistant declined.
+
+WHY IT IS NOT COUNTED. The check counts a second decider only on the real packet and all eighteen ideas. The
+assistant began to change the check to accept a hand-out and six ideas. The change was refused as a weakening of the
+check. The assistant agrees, and left the check as it was. The check's last counted round is round 4.
+
+WHERE CRITERION 6 STANDS. Not fully shown. A colleague working alone through the real packet has not happened.
+C-16 has been decided differently from the file by two of the three human sets, and the file has not been changed.
+The files are in logs/round-5-not-counted/.
+

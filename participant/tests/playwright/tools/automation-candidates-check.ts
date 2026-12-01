@@ -559,7 +559,7 @@ function main(): number {
 
   log.part("WHAT THIS DOES NOT SHOW", "That a level is right for its idea, or that a fact in an idea is true: the shop is made up, and the facts were written by the one who decided.",
     "That a reason is good, or that a person could do a manual check from its line. That \"Covered: all\" is right.",
-    "That the second deciders are people: they are not. That they decided without sight of the decisions. That they would agree on ideas whose facts were written by someone else.",
+    "Who a second decider was: each file's first line says, and this program cannot check it. Rounds 1 to 3 say AI sessions, and round 4 says a person, the participant. That any of them decided without sight of the decisions. That they would agree on ideas whose facts were written by someone else.",
     "That the rule in the criteria file and the rule in this program mean the same: the rows are compared letter for letter, and their meaning is read by a person.",
     "The program writes this log, in attempt-001 and as a copy in playwright-attempt-011, and the packet when asked. So the documents were not changed by it. That is read from the code, not tested.");
   log.save(LOG);
