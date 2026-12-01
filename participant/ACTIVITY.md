@@ -625,3 +625,4 @@ Every change this application made to your files, newest last.
 - `2026-12-01T19:02:30Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-01T19:04:36Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-01T19:04:36Z` Submitted playwright-automation-candidates for review as submission-20261201190435-964f92.
+- `2026-12-01T19:09:11Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
