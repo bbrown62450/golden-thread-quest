@@ -590,3 +590,8 @@ Every change this application made to your files, newest last.
 - `2026-11-30T19:39:49Z` scrum-refinement-agenda: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-11-30T19:39:49Z` Submitted scrum-refinement-agenda for review as submission-20261130193949-0ca63b.
 - `2026-11-30T20:01:47Z` Review of scrum-refinement-agenda: approved by Claude (automated reviewer).
+- `2026-11-30T20:11:31Z` Started trello-update-card as attempt trello-attempt-016.
+- `2026-12-01T00:18:17Z` trello-update-card: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T00:19:24Z` trello-update-card: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T00:22:52Z` trello-update-card: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T00:22:52Z` Submitted trello-update-card for review as submission-20261201002252-bc042c.
