@@ -620,3 +620,8 @@ Every change this application made to your files, newest last.
 - `2026-12-01T16:52:39Z` github-idempotent-write: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-01T16:52:39Z` Submitted github-idempotent-write for review as submission-20261201165239-691483.
 - `2026-12-01T17:01:18Z` Review of github-idempotent-write: approved by Claude (automated reviewer).
+- `2026-12-01T17:48:05Z` Started playwright-automation-candidates as attempt playwright-attempt-011.
+- `2026-12-01T18:59:39Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T19:02:30Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T19:04:36Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T19:04:36Z` Submitted playwright-automation-candidates for review as submission-20261201190435-964f92.

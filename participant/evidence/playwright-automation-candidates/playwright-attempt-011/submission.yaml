@@ -1,0 +1,17 @@
+schema_version: 1
+submission_id: submission-20261201190435-964f92
+quest_id: playwright-automation-candidates
+quest_version: 1
+attempt_id: playwright-attempt-011
+content_hash: sha256:1f7cfdf8d6a8cc565b2c2fe7b560c9471b05911a6989eca30db3a1dd2047e30b
+evidence_hash: sha256:c2216bc2752c0853b0eb3fa342ad2d1e69818eeb79f2502b52aacb083313ae8e
+submitted_at: '2026-12-01T19:04:35Z'
+submitted_by: beaubrown
+secret_scan_clean: true
+proof_files:
+- path: participant/context/playwright/automation-criteria.md
+  digest: sha256:6c32146f78163bcbc906c985000c1792ad1b459ca249753443b1e2f906d2abf1
+- path: participant/context/playwright/candidate-decisions.md
+  digest: sha256:1c91e79afd2436de000b9b7025a4072e3ff8dcaf9049263b4bf5b4fa96a29cde
+- path: participant/tests/playwright/tools/automation-candidates-check.ts
+  digest: sha256:fc55c46f0f19cc6107d5e939b43e9b3cbb271aceed6cb204349ce453b298b31d

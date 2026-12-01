@@ -1,0 +1,115 @@
+The independent readings of the automation decisions: three rounds of second deciders, and two adversarial readers
+playwright-automation-candidates, attempt playwright-attempt-011. Written by hand by the AI assistant that built the
+work, from the readers' reports. It is that assistant's account.
+
+WHO READ IT. Eight fresh AI sessions that had not seen the work being made. They are AI readers of the same make as
+the assistant. They are not people and not the reviewer. THE QUEST ASKS FOR A SECOND PERSON. NO PERSON HAS DONE THIS.
+
+ - Six were SECOND DECIDERS, two in each of three rounds. Each was given one file, that round's packet: the criteria
+   and each idea's eight facts, with no level, step, decision, reason, score or gut. Each was told to open nothing
+   else, and each said at the end that it had not. That is their word. Nothing stopped them.
+ - Two were ADVERSARIAL READERS, one after round 1 and one after round 2. Each had its own copy of the documents and
+   the check, was asked to break them, and could not change the real files.
+
+NOBODY INDEPENDENT HAS READ THE CHECK AS IT IS NOW. The second adversarial reader read the second version. The check
+was changed again after it. The round-3 deciders saw the third version of the criteria and the facts, and not the
+check, the decisions or the reasons.
+
+
+THE THREE ROUNDS, AS THEY FELL
+
+ Round 1. First version: a rule of nine steps. Both readers reached the file's decision on 18 of 18 ideas. They gave
+   other levels on 2 and 3 ideas (C-07, C-08, C-14), none changing a decision.
+ Round 2. Second version: six steps. Both reached the file's decision on 18 of 18. Other levels on 1 and 2 ideas
+   (C-13, C-16).
+ Round 3. Third version, which is the one handed in. Both reached the file's decision on 18 of 18, with the same
+   five levels on all 18.
+
+Each round's packet, criteria, the file's decisions at the time, and the readers' answers are in
+logs/second-decisions/. What the check said of rounds 1 and 2 at the time is in logs/round-1-result.txt and
+logs/round-2-result.txt.
+
+WHAT 100% DOES AND DOES NOT MEAN. The match was 100% in every round, including the first, whose criteria were then
+shown to be wrong in what they decided. So the match shows that the rule can be followed from the facts. It does
+not show that the rule or the facts are right. The facts were written by the one who decided, the readers are of
+the same make, and seven of the eighteen ideas have the same five levels. The adversarial readers found what the
+second deciders could not.
+
+
+WHAT THE FIRST ADVERSARIAL READER FOUND (first version; it made 69 spoiled copies)
+
+HIGH
+ 1. THE CHECK CRASHED on a decision line written slightly differently, AND LEFT THE EARLIER PASSING LOG IN PLACE.
+ 2. THE SECOND DECISIONS COULD BE THIN OR DOCTORED and pass: six picked ideas scoring 100%, disagreeing rows
+    commented out, a failing round renamed, an earlier bad round followed by a good one, files that did not match
+    the documents any more.
+ 3. THE FACTS REPEATED THE LEVEL TABLES WORD FOR WORD, so a match measured matching of words.
+ 4. ONE IDEA, C-18, WAS AUTOMATED BECAUSE IT WAS CHEAP. The rule's step 8 automated a low-value check when it ran
+    often and needed no browser, and "runs often" followed from "needs no browser".
+ 5. THE DUPLICATE STEP WAS AN OPEN DOOR: any idea could be dropped by naming another, even one that did not exist.
+MEDIUM
+ 6. The criteria file's meaning could be changed freely outside one table and three sentences.
+ 7. A reason could be "quick, easy and cheap", a manual check could be "nobody yet", and neither was noticed.
+ 8. The rule's table and its summary in words disagreed in places, and the level tables had gaps.
+ 9. Manual checks leaned on a checklist that did not exist.
+
+WHAT WAS CHANGED AFTER IT (the second version)
+ - The rule went from nine steps to six. Every annoyance is dropped, however cheap. No step automates on cost. C-18
+   went from automate to drop.
+ - The facts were rewritten in plainer words. Overlaps became a fact, and whether an idea is wholly covered became
+   a judgment the second decider makes.
+ - The check writes "did not finish" before it starts and catches its own errors. Second-decider files are tied to
+   the packet of the documents as they are, every idea must be decided, and the share is of all eighteen.
+ - Words of ease in an automated idea's reason, and a few empty phrases in a manual check, are reported.
+
+
+WHAT THE SECOND ADVERSARIAL READER FOUND (second version; it made 75 spoiled copies, and 23 got through)
+
+HIGH
+ 1. Reader files could still be cherry-picked or rewritten by whoever holds them: one reader only, a failing file
+    renamed to an allowed name, copies of one reader, the packet's checksum line rewritten.
+ 2. THE LOG SAID "ok" FOR CRITERION 6 ON STALE ROUND-1 FILES, with the failure on a separate line.
+ 3. A decision could be changed, with its levels, after the readers had answered, since levels are not in the packet.
+ 4. C-16 WAS WRONGLY CALLED COVERED. It was then a check of the tax on the page. A server that gave the tax function
+    the wrong amount, which the requirements record as having happened, would have passed both ideas said to cover
+    it.
+ 5. C-14's manual decision hung on one fact that copied a level's words and did not fit other ideas' facts.
+MEDIUM
+ 6. THE VALUE TABLE let two honest readers differ on any fault of display, and the file's own levels were not
+    consistent: C-05 and C-16 at V3, C-08 at V2, for the same kind of fault.
+ 7. "The thing the test would touch" was singular, and a browser test touches several things.
+ 8. THE DATE FOR DECIDING AGAIN COULD NOT WORK: "a whole sprint unchanged" does not end S1 as S1 is defined.
+ 9. Facts still repeated table rows in places, and some had been rewritten toward the file's level.
+10. Parts of the criteria file were outside the checksum. Ease could be said in adverbs. S is also about ease, of
+    keeping a test, and two decisions named S alone.
+11. Manual checks did not say what happens when they fail. Overlaps were named on one side only.
+LOW
+12. REQ-02 has no idea. Most of the checks counted are the check's own trials.
+
+WHAT WAS CHANGED AFTER IT (the third version, handed in)
+ - C-16 is now one case of C-02, through the same request, and is covered by it. C-02 now sends the request to the
+   server, so it would catch the fault that happened.
+ - The value table: any amount worked out, shown or taken wrongly is V3. For V the higher of two levels is taken.
+   C-08 and C-17 went to V3. No decision changed.
+ - Stability is of everything the test touches, and the least settled decides. C-08's test opens the confirmation
+   by its address, not through the checkout page. C-13 went to S1. C-14 reads the provider's dashboard, S2.
+ - Steps 3, 4 and 5 name V beside J, S, F and C. The criteria say plainly that ease keeps some tests manual.
+ - The date for deciding again is 2027-02-01, and the condition is the S1 definition.
+ - The whole criteria file is under the checksum and in the packet. Overlaps must be named on both sides. A manual
+   check must say what happens if it fails. More words of ease are looked for.
+ - The criterion-6 line fails when the last round cannot be relied on.
+
+
+WHAT WAS NOT CHANGED
+
+ - WHOEVER HOLDS THESE FILES CAN REWRITE ANY OF THEM, the second deciders' answers included. The check cannot tell.
+   One reader would pass where the quest asks for one second person. Two identical files would pass.
+ - A decision's levels could be changed after the readers answered. The check would then show the readers' levels
+   as different, and their decisions too if the decision changed, but only if the reader files were left alone.
+ - The check's trials are written for these documents. An honest change to a decision makes some trials fail until
+   the check is edited. The decisions due again on 2027-02-01 will do that.
+ - That a level is right, a fact true, a reason good, or a manual check doable from its line, is not tested.
+ - Facts still use plain words that are close to a level's words: "a browser and the shop, nothing else".
+ - REQ-02 has no idea. The list is eighteen ideas, not the shop's whole test plan.
+ - The round-3 readers noted that F has no level for a fault that arrives on a date, that "misled" is not
+   defined, and that the provider's dashboard cannot be measured in the shop's sprints. Those stand.
