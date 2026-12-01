@@ -924,4 +924,13 @@ attempts:
   evidence_path: participant/evidence/trello-verify-connection/trello-attempt-017
   submission_id: submission-20261201010555-d7ac4f
   review_id: review-20261201011111-5997b5
-updated_at: '2026-12-01T01:11:11Z'
+- attempt_id: github-attempt-013
+  quest_id: github-close-reopen
+  quest_version: 1
+  content_hash: sha256:4071f517069fbf718716ac4bca639885a9a686c6dd971fcb3fd8ac80080db0b4
+  state: submitted
+  started_at: '2026-12-01T01:20:52Z'
+  updated_at: '2026-12-01T02:34:27Z'
+  evidence_path: participant/evidence/github-close-reopen/github-attempt-013
+  submission_id: submission-20261201023427-38d7cd
+updated_at: '2026-12-01T02:34:27Z'
