@@ -948,9 +948,10 @@ attempts:
   quest_id: github-idempotent-write
   quest_version: 1
   content_hash: sha256:1f9991d2c11c77d300fa67114a9e425127c1a9f500dbc4e44351d875e009052e
-  state: submitted
+  state: verified
   started_at: '2026-12-01T15:37:12Z'
-  updated_at: '2026-12-01T16:52:39Z'
+  updated_at: '2026-12-01T17:01:18Z'
   evidence_path: participant/evidence/github-idempotent-write/github-attempt-014
   submission_id: submission-20261201165239-691483
-updated_at: '2026-12-01T16:52:39Z'
+  review_id: review-20261201170118-c69037
+updated_at: '2026-12-01T17:01:18Z'
