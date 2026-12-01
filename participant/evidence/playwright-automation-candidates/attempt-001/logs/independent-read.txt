@@ -165,7 +165,7 @@ WHAT WAS NOT CHANGED AFTER ROUND 4. The decision on C-16. The wording of the cri
 The whole record of the interview is in logs/second-decisions/round-4-reader-1.txt.
 
 
-ROUND 5: SAID TO BE TWO OTHER PEOPLE. NOT COUNTED BY THE CHECK
+THE SHORTENED HAND-OUT: TWO SETS OF ANSWERS, NOT COUNTED BY THE CHECK
 
 A second review found that the participant is not a second person, and asked for someone else, alone, with the packet.
 
@@ -188,7 +188,21 @@ WHY IT IS NOT COUNTED. The check counts a second decider only on the real packet
 assistant began to change the check to accept a hand-out and six ideas. The change was refused as a weakening of the
 check. The assistant agrees, and left the check as it was. The check's last counted round is round 4.
 
-WHERE CRITERION 6 STANDS. Not fully shown. A colleague working alone through the real packet has not happened.
-C-16 has been decided differently from the file by two of the three human sets, and the file has not been changed.
-The files are in logs/round-5-not-counted/.
+C-16 was decided differently from the file by the participant and by set 1, and the file has not been changed.
+The files are in logs/shortened-handout-not-counted/.
+
+
+ROUND 5: AN ANSWERS FILE ON THE REAL PACKET, SAID TO BE A QA ENGINEER'S
+
+A third review asked again for a person other than the participant, alone, with the real packet and their own file.
+The assistant made the packet again, with plainer instructions and a blank answers file.
+
+The participant attached an answers file in the chat. It is saved byte for byte as round-5-reader-1.txt. It gives
+its writer's role as "QA Engineer" and says "worked alone". It decides all eighteen ideas, each as the file does.
+
+THE ASSISTANT DOES NOT VOUCH FOR IT. It did not see the file written and cannot say who wrote it, whether a person
+or another AI tool, or whether they worked alone. It first refused the file, because it was saved four and a half
+minutes after the blank answers file was made. It withdrew that as proof when it saw that the packet had been
+available for hours. The participant says the file is truthful. Every fact the assistant saw is in
+logs/round-5-how-it-arrived.txt, without a conclusion. Whether this meets criterion 6 is for the reviewer.
 

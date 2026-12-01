@@ -42,7 +42,7 @@ Each second decider was given one file, the round's packet: the criteria and eac
 WHO EACH ONE WAS is said in the first line of its file, which this program prints and cannot check: an AI session, or a person. THIS PROGRAM CANNOT TELL who wrote a file, nor that it was written without sight of the decisions.
 The quest asks for a second PERSON. Only a round whose file says it is a person's answers that. Read the first line of each file of the last round.
 A round is one set of deciders. Every round found is shown. The criterion is judged on the LAST round, against the decisions file as it is now.
-  ok   [second decisions] the folder holds only rounds' files, and the rounds are numbered 1 to 4 with none missing
+  ok   [second decisions] the folder holds only rounds' files, and the rounds are numbered 1 to 5 with none missing
 
   ROUND 1, an earlier round, kept as it fell. Its packet: sha256 269fbd4b510b5882. Readers: 2.
     Compared with the decisions file's own decisions as they were then, which the assistant saved as round-1-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
@@ -79,8 +79,8 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
       Its first line: Round 3, reader 2. An AI session, not a person. It was given round-3-packet.md only: the criteria and each idea's eight facts.
       The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. The same five levels: 18 of 18.
 
-  ROUND 4, THE LAST. Its packet: sha256 5ae1df1ce55dff83. Readers: 1.
-    Its packet is, byte for byte, the packet this program makes from the two documents as they are now: yes.
+  ROUND 4, an earlier round, kept as it fell. Its packet: sha256 5ae1df1ce55dff83. Readers: 1.
+    Compared with the decisions file's own decisions as they were then, which the assistant saved as round-4-file-decisions.txt (18 ideas). The criteria and the facts have been changed since.
     round-4-reader-1.txt, sha256 7d4f550593bce69a: decided 18 of the 18 ideas.
       Its first line: Round 4, reader 1. A PERSON, not an AI: the participant. Decided by interview, in the chat, on 2026-12-01. Not a colleague: none was available.
       The same decision: 17 of 18 ideas, a share of 94%. An idea not decided counts as not the same. NOT EVERY LEVEL WAS ASKED OF THIS DECIDER: of the 42 levels given, 39 are the file's.
@@ -88,10 +88,16 @@ A round is one set of deciders. Every round found is shown. The criterion is jud
       Same decision, other levels: C-07. The file: F3 S1 V2 J1 C1, step 3. The reader: F- S- V2 J2 C-, step 3.
       Same decision, other levels: C-14. The file: F2 S2 V3 J3 C1, step 5. The reader: F- S- V3 J2 C-, step 3.
       Same decision, other levels: C-15. The file: F1 S3 V3 J1 C1, step 3. The reader: F- S- V3 J2 C-, step 3.
-      Rows that do not follow this program's rule from the reader's own levels: 0. (A row with step 2 is taken as the reader judging the idea covered. A row with a level not asked cannot be tried against the rule: 18 such.)
 
-  ok   [second decisions] the last round (4) can be relied on as far as a program can tell: its packet is the packet of the documents as they are now, each reader's file names that packet, can be read, and decides every idea; and every earlier round is whole
-  ok   [second decisions] criterion 6: the last round can be relied on as the line above says, and in it every reader reached the file's decision for at least three of every four of ALL the ideas: 94%
+  ROUND 5, THE LAST. Its packet: sha256 5ae1df1ce55dff83. Readers: 1.
+    Its packet is, byte for byte, the packet this program makes from the two documents as they are now: yes.
+    round-5-reader-1.txt, sha256 192354af3da5d263: decided 18 of the 18 ideas.
+      Its first line: packet sha256: 5ae1df1ce55dff839fdde4f82e1b550d4945c5adb1c91ac2f9b101fe67a7745d
+      The same decision: 18 of 18 ideas, a share of 100%. An idea not decided counts as not the same. NOT EVERY LEVEL WAS ASKED OF THIS DECIDER: of the 50 levels given, 50 are the file's.
+      Rows that do not follow this program's rule from the reader's own levels: 0. (A row with step 2 is taken as the reader judging the idea covered. A row with a level not asked cannot be tried against the rule: 16 such.)
+
+  ok   [second decisions] the last round (5) can be relied on as far as a program can tell: its packet is the packet of the documents as they are now, each reader's file names that packet, can be read, and decides every idea; and every earlier round is whole
+  ok   [second decisions] criterion 6: the last round can be relied on as the line above says, and in it every reader reached the file's decision for at least three of every four of ALL the ideas: 100%
 
 ==============================================================================
 PART 5. THE SCORE AND THE GUT, BESIDE THE RULE (the first stretch goal)

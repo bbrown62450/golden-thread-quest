@@ -40,7 +40,7 @@ idea's facts and the participant answered. No person other than the participant 
 | 3 | Every decision names at least one criterion | The `Criteria` line of each idea. Part 2 of the log |
 | 4 | At least three ideas are not automated | Eleven are not: part 2 of the log lists them |
 | 5 | A manual decision says how it will be checked instead | The `Instead` line of C-05, C-07, C-09, C-14 and C-15: who, when, how, and what happens if it fails. The check tests the form, not that it could be done |
-| 6 | A reviewer reapplying the criteria reaches the same decision for at least three of every four ideas | **Not fully shown.** Part 4 of the log, round 4: the participant, 17 of 18 (94%), by interview. Rounds 1 to 3: six AI sessions, 18 of 18 each. Round 5, not counted by the check: two sets said to be from other people, 5 of 6 and 6 of 6, from a shortened hand-out. See the two sections below |
+| 6 | A reviewer reapplying the criteria reaches the same decision for at least three of every four ideas | **For the reviewer to judge.** Part 4 of the log, round 5: an answers file on the real packet, 18 of 18, which the participant says is a QA engineer's and the assistant cannot vouch for. Round 4: the participant, 17 of 18, by interview. Rounds 1 to 3: six AI sessions, 18 of 18 each. See the three sections below |
 | 7 | No decision relies only on how easy it is to automate | Part 3 of the log. No idea names C alone, and the rule never automates on cost. **Two steps keep tests manual partly for ease of upkeep or of access, and say so**: see below |
 
 ## The second person
@@ -83,7 +83,7 @@ shown against each label", "how it is called", whether "the demo" meant the shop
 criteria can be followed by a reader like their author, and less easily by a person. That is a fault in the
 criteria as written, and it has not been repaired.
 
-## A fifth round, said to be two other people, and not counted
+## The shortened hand-out: two sets of answers, not counted
 
 A second review found that the participant is not a second person, and asked for someone else, working alone from
 the packet. This is what was done, and it does not fully meet that.
@@ -110,15 +110,34 @@ participant describes it.
 
 **Why the check does not count it.** The check counts a second decider only if they were given the real packet and
 decided all eighteen ideas. The assistant began to change the check to accept a hand-out and six ideas. That change
-was refused as a weakening of the check, and it was one. So the check's last counted round is still round 4, the
-participant's own. Round 5 is in `logs/round-5-not-counted/`, with the hand-out and both sets.
+was refused as a weakening of the check, and it was one. The files are in `logs/shortened-handout-not-counted/`,
+with the hand-out and both sets.
 
-**So criterion 6 stands like this.** Six AI sessions and the participant, on the full packet. Two sets said to be
-from other people, on a shortened hand-out, six ideas each, which the assistant cannot vouch for. A colleague
-working alone through the real packet has not happened.
+## Round 5: an answers file, said to be a QA engineer's
 
-**C-16 has now been decided differently from the file by two of the three human sets.** The file's decision has not
-been changed. It should be looked at again.
+A third review asked again for a person other than the participant, alone, with the real packet, writing their own
+file. The assistant made the packet again, with plainer instructions and a blank answers file.
+
+**What arrived.** The participant attached an answers file in the chat. It is saved, byte for byte, as
+`logs/second-decisions/round-5-reader-1.txt`. It names the packet, gives its writer's role as "QA Engineer" and says
+"worked alone". It decides **all eighteen ideas, and every one as the file does: 18 of 18**, C-16 included, with
+reasons for several levels and a note of what its writer would have done differently.
+
+**The assistant does not vouch for it, and here is why it hesitated.** The blank answers file was made at 17:24:21,
+and the attached file was saved four and a half minutes later, with the role line and the worked-alone line still
+question marks. The assistant judged then that it could not be a person's work and refused it. The participant
+attached it again with those two lines filled in and the answers unchanged, and said: "no, i'm being truthful". The
+assistant then saw that the packet itself had been available for some hours, so the four and a half minutes do not
+show how long the work took, and withdrew that as proof. The line asking whether the writer had seen the earlier
+decisions is still a question mark.
+
+**So this is what can be said.** A file exists that decides all eighteen ideas from the real packet as the file
+does. The participant says a QA engineer wrote it, working alone. The assistant did not see it written, and cannot
+say who wrote it, whether a person or another AI tool, or whether they worked alone. Every fact the assistant saw is
+in `logs/round-5-how-it-arrived.txt`, without a conclusion. **Whether this meets criterion 6 is for the reviewer.**
+
+**C-16 was decided differently from the file by the participant and by the first of these two sets.** The file's
+decision has not been changed. A reviewer suggested looking at it again; that has not been done.
 
 ## The decision I was least sure of
 
@@ -159,7 +178,8 @@ In each, what is given up is the automation, not the check.
     and for the earlier rounds the criteria and the file's decisions at the time
   - `logs/round-1-result.txt`, `logs/round-2-result.txt`: what the check said of those rounds when they were made
   - `logs/independent-read.txt`: what the readers found, what was changed, and what was not
-  - `logs/round-5-not-counted/`: the shortened hand-out and the two sets of answers that came back
+  - `logs/round-5-how-it-arrived.txt`: the facts of how the round-5 answers file reached the assistant
+  - `logs/shortened-handout-not-counted/`: the shortened hand-out and the two sets of answers that came back
   - `for-the-second-person/`: the hand-out prepared for a colleague, with the full packet. It was not used as it
     stands. Its packet is the one the interview was read from
 - `participant/evidence/playwright-automation-candidates/playwright-attempt-011/` holds two copies, kept where the
@@ -194,8 +214,9 @@ given. To decide the ideas again, give that file alone to someone who has not se
   report it. They show the check can fail. They are not checks of the decisions.
 - **It was attacked twice.** The first adversarial reader made 69 spoiled copies and the second 75, of which 23
   got through. The check was changed after each. Nobody independent has read it as it is now.
-- **Round 4 is tied to the documents as they are:** its packet is, byte for byte, what the check makes from them
-  now, and is the packet of round 3. Nothing in the criteria, the facts or the decisions was changed for round 4.
+- **Rounds 4 and 5 are tied to the documents as they are:** their packet is, byte for byte, what the check makes
+  from them now, and is the packet of round 3. Nothing in the criteria, the facts or the decisions was changed
+  for them.
 - **After the first review** the check was changed in three ways: it writes to `attempt-001`, with a copy where the
   application looks; a level a decider was
   not asked for may be written `-`; and a row that does not follow the rule no longer fails the round, it is
@@ -207,9 +228,11 @@ given. To decide the ideas again, give that file alone to someone who has not se
 - **The second person was the participant, by interview, and not a colleague.** The assistant that had made the
   decisions asked the questions. A colleague working alone from the packet would be better evidence.
 - **The criteria's wording is hard for a person outside testing.** Round 4 showed it, and it is not repaired.
-- **C-16 is in dispute.** Two of the three human sets decided it differently from the file.
-- **Round 5 cannot be vouched for.** The assistant cannot say who gave the answers, and they were to a shortened
-  hand-out of six ideas, not the packet. The check does not count it.
+- **C-16 is in dispute.** The participant, and one of the two hand-out sets, decided it differently from the file.
+  The round-5 file agrees with the file, and gives its reason.
+- **Round 5 cannot be vouched for by the assistant.** It did not see the file written. See the section above and
+  `logs/round-5-how-it-arrived.txt`.
+- **The shortened hand-out's two sets are not counted,** and the assistant cannot say who gave them either.
 - **The facts carry the judgment.** Whether a page is settled, or a miss is an annoyance, is decided when the fact
   is written. The readers were given the facts.
 - **A 100% match is weak evidence here.** It was 100% when the rule was wrong. Seven ideas share the same levels.

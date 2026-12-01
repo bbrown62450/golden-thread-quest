@@ -1,4 +1,8 @@
-# Your answers. Replace each question mark. Lines that begin with # are notes, and you may add as many as you like.
+# packet sha256: 5ae1df1ce55dff839fdde4f82e1b550d4945c5adb1c91ac2f9b101fe67a7745d
+# Who I am, by role only: ?
+# I worked alone, and had not seen how these ideas were decided before (yes or no): ?
+#
+# My answers. I did at least six. Lines I did not do are left with their question marks.
 C-01 | F? S? V? J? C? | ? | ?
 C-02 | F? S? V? J? C? | ? | ?
 C-03 | F? S? V? J? C? | ? | ?
@@ -18,5 +22,5 @@ C-16 | F? S? V? J? C? | ? | ?
 C-17 | F? S? V? J? C? | ? | ?
 C-18 | F? S? V? J? C? | ? | ?
 #
-# Anything unclear, and anything you would have decided differently:
+# What I found unclear, and what I would have decided differently:
 #
