@@ -15,7 +15,8 @@ to break it.
 
 After a first review asked for a second person, **the participant decided the eighteen ideas**, without having read
 the decisions file. No colleague was available. The participant did it by interview: the assistant read out each
-idea's facts and the participant answered. No person other than the participant has read any of it.
+idea's facts and the participant answered. Two later sets of answers, rounds 5 and 6, are said to be other
+people's. The assistant cannot confirm that anyone other than the participant has read any of it.
 
 ## The short version
 
@@ -29,6 +30,9 @@ idea's facts and the participant answered. No person other than the participant 
   rule is right.
 - **A person then decided all eighteen: the participant, by interview, not a colleague.** The same decision as the
   file on 17 of 18. The one difference is C-16. It is told in full below, with what weakens it.
+- **Round 6 is the text of an email, pasted into the chat, said to be from a colleague who is a QA tester.** The
+  same decision as the file on 16 of 18. The sender's name was removed before the assistant saw it, and the
+  assistant cannot say who wrote it or that it was sent.
 - **The shop and every fact about it are invented,** by the same assistant that made the decisions.
 
 ## The acceptance criteria
@@ -40,7 +44,7 @@ idea's facts and the participant answered. No person other than the participant 
 | 3 | Every decision names at least one criterion | The `Criteria` line of each idea. Part 2 of the log |
 | 4 | At least three ideas are not automated | Eleven are not: part 2 of the log lists them |
 | 5 | A manual decision says how it will be checked instead | The `Instead` line of C-05, C-07, C-09, C-14 and C-15: who, when, how, and what happens if it fails. The check tests the form, not that it could be done |
-| 6 | A reviewer reapplying the criteria reaches the same decision for at least three of every four ideas | **For the reviewer to judge.** Part 4 of the log, round 5: an answers file on the real packet, 18 of 18, which the participant says is a QA engineer's and the assistant cannot vouch for. Round 4: the participant, 17 of 18, by interview. Rounds 1 to 3: six AI sessions, 18 of 18 each. See the three sections below |
+| 6 | A reviewer reapplying the criteria reaches the same decision for at least three of every four ideas | **For the reviewer to judge.** Part 4 of the log, round 6, the last and the one the check counts: answers on the real packet, 16 of 18 (89%), which came as the pasted text of an email said to be from a colleague, a QA tester, and which the assistant cannot vouch for. Round 5: an answers file, 18 of 18, which the participant says is a QA engineer's and the assistant cannot vouch for either. Round 4: the participant, 17 of 18, by interview. Rounds 1 to 3: six AI sessions, 18 of 18 each. See the four sections below |
 | 7 | No decision relies only on how easy it is to automate | Part 3 of the log. No idea names C alone, and the rule never automates on cost. **Two steps keep tests manual partly for ease of upkeep or of access, and say so**: see below |
 
 ## The second person
@@ -145,6 +149,44 @@ in `logs/round-5-how-it-arrived.txt`, without a conclusion. **Whether this meets
 **C-16 was decided differently from the file by the participant and by the first of these two sets.** The file's
 decision has not been changed. It is looked at again in a section below.
 
+## Round 6: the text of an email, said to be a colleague's
+
+A fifth review found that round 5 did not hold together as a second person's independent work. It asked for a new
+round from a real second person, working alone from the packet, with the answers complete as sent and not edited
+afterwards, and with the message they arrived in kept.
+
+**What arrived.** At about 20:16 on 2026-12-01 the participant pasted the text of an email into the chat. Its Date
+line says 20:05 that evening. It says its writer is "a colleague, a QA tester", who did all eighteen ideas alone.
+Every header line of the answers form was filled in. The answers part is saved as
+`logs/second-decisions/round-6-reader-1.txt`, with one line added at the top by the assistant, and the whole
+message as `logs/round-6-email-as-pasted.txt`. Nothing was added to it afterwards and nobody was asked to.
+
+**The result.** The same decision as the file on **16 of 18** ideas, 89%.
+
+- **C-11** (sideways scrolling on a narrow screen): the file drops it at V1. The message gives V2 and keeps it
+  manual.
+- **C-18** (the form of the order reference): the file drops it at V1. The message gives V2 and automates it. This
+  is the decision the file was least sure of: see below.
+- **Both rows give step 1, and neither follows the rule as written.** Step 1 applies only at V1 and its decision is
+  drop. The message has no note on either. The check cannot try the rows against the rule, because their other
+  levels are dashes, and it counts the decision given.
+- C-14 gives S1 with step 5, where the rule would stop at step 4. The decision is the same. C-17 and C-08 each have
+  one level different from the file's, with the same decision.
+- **C-16:** judged covered by C-02, as the file has it, with a reason. It adds that step 2 does not say which of
+  two overlapping ideas to decide first. That is a fair fault in the rule's wording, and it has not been repaired.
+
+**The assistant does not vouch for it.** The sender's name and address had been replaced by "[REDACTED]" before
+the text was pasted. The text has none of the lines a mail file carries from the systems it passed through, and no
+mail file was given. The assistant looked in the one mailbox it can read for the participant and found neither the
+request nor this reply, which shows nothing about any other mailbox. The message is dated 77 minutes after the
+fifth review asked for one like it. Earlier the same day the participant had said no colleague was available.
+Every fact the assistant saw is in `logs/round-6-how-it-arrived.txt`, without a conclusion.
+
+**So this is what can be said.** Text exists that decides all eighteen ideas from the real packet, sixteen as the
+file does. The participant presents it as a colleague's email. The assistant did not see it written, sent or
+received, and cannot say who wrote it, whether a person or an AI tool, or whether they worked alone. **Whether this
+meets criterion 6 is for the reviewer.**
+
 ## C-16, looked at again
 
 Two reviews suggested it. The question is whether C-02 catches every fault C-16 would.
@@ -158,7 +200,7 @@ looks at the same number in the answer.
 written into the test, as C-16's would be. If C-02 worked its expected tax out with the shop's own code, a fault in
 that code would pass C-02 and fail C-16, and C-16 would not be a duplicate. The facts do not say which. That is a
 gap in the facts, and it may be why the participant and one hand-out set judged it not covered. Neither gave a
-reason. The round-5 file judged it covered and said why.
+reason. The round-5 file and the round-6 message each judged it covered and said why.
 
 The decision has not been changed. To change it, or to add that condition to C-02's facts, would change the packet,
 and every round would have to be made again.
@@ -177,7 +219,8 @@ I am still not sure. When it was automated, both round-1 readers said, unasked, 
 was dropped, four later readers said they would keep it: a one-line test is nearly free, and a malformed reference
 might break a support lookup. If that were a fact of this shop, the miss would not
 be an annoyance, its value would rise, and the same rule would automate it. So the decision rests on one judgment,
-that a badly formed reference harms nobody, and one reader called it the least robust of the eighteen.
+that a badly formed reference harms nobody, and one reader called it the least robust of the eighteen. The round-6
+message gives it V2 and automates it, without a note.
 
 ## Where ease still decides, and why I left it
 
@@ -198,11 +241,13 @@ In each, what is given up is the automation, not the check.
 - Everything else is in `participant/evidence/playwright-automation-candidates/attempt-001/`, the folder the quest
   names. The check writes there:
   - `logs/decision-check.txt`: the check's output
-  - `logs/second-decisions/`: for each of four rounds, the packet the deciders were given and each one's answers,
+  - `logs/second-decisions/`: for each of six rounds, the packet the deciders were given and each one's answers,
     and for the earlier rounds the criteria and the file's decisions at the time
   - `logs/round-1-result.txt`, `logs/round-2-result.txt`: what the check said of those rounds when they were made
   - `logs/independent-read.txt`: what the readers found, what was changed, and what was not
   - `logs/round-5-how-it-arrived.txt`: the facts of how the round-5 answers file reached the assistant
+  - `logs/round-6-how-it-arrived.txt`: the same for round 6
+  - `logs/round-6-email-as-pasted.txt`: the round-6 message as it was pasted, with the participant's name taken out
   - `logs/shortened-handout-not-counted/`: the shortened hand-out and the two sets of answers that came back
   - `for-the-second-person/`: the hand-out prepared for a colleague, with the full packet. It was not used as it
     stands. Its packet is the one the interview was read from
@@ -238,7 +283,7 @@ given. To decide the ideas again, give that file alone to someone who has not se
   report it. They show the check can fail. They are not checks of the decisions.
 - **It was attacked twice.** The first adversarial reader made 69 spoiled copies and the second 75, of which 23
   got through. The check was changed after each. Nobody independent has read it as it is now.
-- **Rounds 4 and 5 are tied to the documents as they are:** their packet is, byte for byte, what the check makes
+- **Rounds 4, 5 and 6 are tied to the documents as they are:** their packet is, byte for byte, what the check makes
   from them now, and is the packet of round 3. Nothing in the criteria, the facts or the decisions was changed
   for them.
 - **After the first review** the check was changed in three ways: it writes to `attempt-001`, with a copy where the
@@ -256,6 +301,11 @@ given. To decide the ideas again, give that file alone to someone who has not se
   The round-5 file agrees with the file, and gives its reason.
 - **Round 5 cannot be vouched for by the assistant.** It did not see the file written. See the section above and
   `logs/round-5-how-it-arrived.txt`.
+- **Round 6 cannot be vouched for by the assistant either.** It saw pasted text with the sender removed, not a
+  mail file, and not the work. See the section above and `logs/round-6-how-it-arrived.txt`.
+- **Round 6 differs from the file on C-11 and C-18,** on what a miss costs. The file's decisions have not been
+  changed to agree.
+- **Step 2 does not say which of two overlapping ideas to decide first.** Round 6 pointed it out. Not repaired.
 - **The shortened hand-out's two sets are not counted,** and the assistant cannot say who gave them either.
 - **The facts carry the judgment.** Whether a page is settled, or a miss is an annoyance, is decided when the fact
   is written. The readers were given the facts.
