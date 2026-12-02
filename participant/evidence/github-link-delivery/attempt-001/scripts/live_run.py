@@ -320,7 +320,7 @@ class Sequence:
         self.step("rerun-unused-preview", "confirm the unused preview that was made BEFORE the write. Expected: refused", "confirm", "--fingerprint", second[0], *who, expect=1, words=STALE, chain=chain_file)
         self.step("check-read-back", "check the chain again: THE ISSUE IS READ BACK. Expected: the comment is found, and all five cross-references in it resolve", "check", expect=0,
                   words="  READ BACK FROM THE ISSUE: all five cross-references are found in the comment, and each resolves to an artifact that exists.", chain=chain_file,
-                  contains="The comment's whole text is exactly what this chain gives now: yes")
+                  contains="are not counted): yes")
         writes = 0
         for name in sorted(os.listdir(self.logs)):
             if re.fullmatch(r"live-[0-9]{2}-.*\.txt", name):

@@ -39,6 +39,8 @@ It answers the reads link.py uses, and its one write, and no other:
 IT HAS NO RULE AGAINST A SECOND COMMENT WITH THE SAME TEXT OR MARK: it posts whatever it is told to, as the real one
 does, so that only the workflow under test stands in the way.
 
+A test can set state["comment_lag"] to N: the next N readings of an issue's comments after a write leave out the
+newest comment, as a list that is behind does. A job with "old_attempt": true is one from before a re-run.
 A test can set state["on_write"] to an edit (see below) that someone else makes at the moment the next write
 arrives, and state["ignores_head_sha"] so that the list of CI runs is not narrowed to one commit.
 A test can set state["cannot_read"] to a list of "pulls", "actions", "contents": a token without that right. The
@@ -78,7 +80,7 @@ def default_state():
         return {"title": title, "state": state, "user": by, "pull": pull, "body": body if body is not None else "Made-up text of number %d." % number, "labels": [], "locked": False}
 
     def run(sha, event, number):
-        return {"head_sha": sha, "event": event, "name": "tests", "run_number": number, "status": "completed", "conclusion": "success"}
+        return {"head_sha": sha, "event": event, "name": "tests", "run_number": number, "status": "completed", "conclusion": "success", "head_branch": "main" if event == "push" else "real-fix"}
     return {"issues": {SANDBOX: {"1": issue(1, "Made-up issue 1"), "6": issue(6, "Discount is not applied to the order total", ME),
                                  "7": issue(7, "First try", ME, True, "closed", "For #6. First try."), "8": issue(8, "Real fix", ME, True, "closed", "For #6. Real fix, with a test."),
                                  "9": issue(9, "Another change", ALICE, True, "closed", "Tidy up."), "10": issue(10, "Unrelated", ALICE, True, "open", "For #60.")},
@@ -127,7 +129,7 @@ class FakeGitHub:
     def pull_shown(self, repo, number, whole):
         row, pull = self.state["issues"][repo][number], self.state["pulls"][repo][number]
         out = {"number": int(number), "state": row["state"], "title": row["title"], "body": row["body"] or None, "merged_at": pull["merged_at"], "closed_at": pull["closed_at"],
-               "merge_commit_sha": pull["merge_sha"], "user": {"id": row["user"], "login": LOGINS[row["user"]]}}
+               "merge_commit_sha": pull["merge_sha"], "user": {"id": row["user"], "login": LOGINS[row["user"]]}, "base": {"ref": pull.get("base", "main")}}
         if whole:
             out["merged"] = pull["merged"]
         return out
@@ -163,7 +165,11 @@ class FakeGitHub:
             if one.group(1) not in issues:
                 return missing
             if one.group(2):
-                return paged([{"id": c["id"], "body": c["body"], "created_at": c["created_at"], "user": {"id": c["user"], "login": LOGINS[c["user"]]}} for c in self.state["comments"] if (c["repo"], c["issue"]) == (repo, int(one.group(1)))])
+                rows = [{"id": c["id"], "body": c["body"], "created_at": c["created_at"], "user": {"id": c["user"], "login": LOGINS[c["user"]]} if c["user"] else None} for c in self.state["comments"] if (c["repo"], c["issue"]) == (repo, int(one.group(1)))]
+                if self.state.get("comment_lag", 0) > 0 and self.state["writes"]:          # a list that is behind: it leaves out the newest comment for this many readings after a write
+                    self.state["comment_lag"] -= 1
+                    rows = rows[:-1]
+                return paged(rows)
             return 200, {}, self.shown(repo, one.group(1), issues[one.group(1)])
         if rest.startswith("/pulls") and "pulls" in self.state.get("cannot_read", []):
             return (403, {}, {"message": "Made-up refusal"}) if rest == "/pulls" else missing
@@ -189,14 +195,16 @@ class FakeGitHub:
         if rest.startswith("/actions") and "actions" in self.state.get("cannot_read", []):
             return (403, {}, {"message": "Made-up refusal"}) if rest == "/actions/runs" else missing
         if rest == "/actions/runs":
-            return 200, {}, {"total_count": len(runs), "workflow_runs": [self.run_shown(number, row) for number, row in sorted(runs.items()) if self.state.get("ignores_head_sha") or params.get("head_sha") in (None, row["head_sha"])]}
+            rows = [self.run_shown(number, row) for number, row in sorted(runs.items()) if self.state.get("ignores_head_sha") or params.get("head_sha") in (None, row["head_sha"])]
+            return 200, {}, {"total_count": len(rows), "workflow_runs": rows[:int(params.get("per_page", 30))]}
         one = re.fullmatch(r"/actions/runs/([0-9]+)(/jobs)?", rest)
         if one:
             if one.group(1) not in runs:
                 return missing
             if one.group(2):
-                jobs = self.state["jobs"].get(one.group(1), [])
-                return 200, {}, {"total_count": len(jobs), "jobs": copy.deepcopy(jobs)}
+                jobs = [job for job in self.state["jobs"].get(one.group(1), []) if params.get("filter") == "all" or not job.get("old_attempt")]          # a job of an attempt before a re-run is given only when all are asked for
+                size, page = int(params.get("per_page", 30)), int(params.get("page", 1))
+                return 200, {}, {"total_count": len(jobs), "jobs": copy.deepcopy(jobs[(page - 1) * size:page * size])}
             return 200, {}, self.run_shown(one.group(1), runs[one.group(1)])
         if rest == "/contents":
             if "contents" in self.state.get("cannot_read", []):

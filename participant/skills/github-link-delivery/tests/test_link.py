@@ -261,10 +261,42 @@ class Check(Base):
     def test_a_mention_is_the_whole_number(self):
         self.assertTrue(lk.mentions("For #6. First try.", 6))
         self.assertTrue(lk.mentions("Fixes (#6)", 6))
-        for text in ("For #60.", "For #16", "abc#6", "owner/repo#6 elsewhere", "issue 6", "##6", ""):
-            self.assertFalse(lk.mentions(text.replace("#16", "#16"), 6) and text != "For #16", text)
-        self.assertFalse(lk.mentions("For #60.", 6))
-        self.assertFalse(lk.mentions("abc#6", 6))
+        self.assertTrue(lk.mentions("Fixes https://github.com/Made-Up-Org/sandbox/issues/6.", 6, REPO))
+        for text in ("For #60.", "For #16", "abc#6", "owner/repo#6 elsewhere", "issue 6", "##6", "", "GH-6", "https://github.com/made-up-org/sandbox/issues/60",
+                     "https://github.com/made-up-org/other/issues/6", "https://github.com/made-up-org/sandbox/pull/6"):
+            self.assertFalse(lk.mentions(text, 6, REPO), text)
+
+    def test_a_pull_request_that_gives_the_issues_address_refers_to_it(self):
+        self.change(lambda fake: fake.state["issues"][REPO]["8"].update(body="Fixes https://github.com/made-up-org/sandbox/issues/6"))
+        code, out = self.go("check")
+        self.assertEqual(code, 0, out)
+
+    def test_a_pull_request_merged_into_another_branch_is_said_to_be_that(self):
+        self.change(lambda fake: (fake.state["commits"][REPO].update({fg.C8: False}), fake.state["pulls"][REPO]["8"].update(base="release-1")))
+        self.refused(self.go("check"), "THE PULL REQUEST WAS MERGED INTO ANOTHER BRANCH, release-1, which is not the main branch", 5)
+
+    def test_a_push_run_for_the_commit_on_another_branch_is_not_taken_for_the_merge(self):
+        self.change(lambda fake: fake.state["runs"][REPO]["5002"].update(head_branch="some-tag"))
+        self.refused(self.go("check"), "A GAP. No CI run was started by that commit reaching the branch main", 5)
+
+    def test_more_runs_for_the_commit_than_github_gives_at_once_are_not_chosen_among(self):
+        self.change(lambda fake: fake.state["runs"][REPO].update({str(6000 + n): dict(fake.state["runs"][REPO]["5001"], head_sha=fg.C8, run_number=n) for n in range(120)}))
+        self.refused(self.go("check"), "REFUSED: the commit has more CI runs than GitHub gave at once (121)")
+        code, out = self.go("check", chain=self.chain(ci_run=5002))
+        self.assertEqual(code, 0, out)
+
+    def test_a_job_on_a_later_page_is_found(self):
+        self.change(lambda fake: fake.state["jobs"].update({"5002": [{"id": 20000 + n, "name": "lint %d" % n, "status": "completed", "conclusion": "success"} for n in range(120)] + fake.state["jobs"]["5002"]}))
+        code, out = self.go("check", chain=self.chain(test="unittest"))
+        self.assertEqual(code, 0, out)
+        self.assertIn('job "unittest", id 9002', out)
+
+    def test_a_comment_by_an_account_that_is_gone_is_nobodys(self):
+        self.edit("comment", 6, "An old note.")
+        self.change(lambda fake: fake.state["comments"][-1].update(user=None))
+        code, out = self.go("check")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.preview()[1].count("Carrying it: none"), 1)
 
 
 class ReadBack(Base):
@@ -273,7 +305,7 @@ class ReadBack(Base):
         code, out = self.go("check")
         self.assertEqual(code, 0, out)
         self.assertEqual(len(re.findall(r"(?m)^  [1-5]\. .* found in the comment: .*->  resolves$", out)), 5, out)
-        self.assertIn("The comment's whole text is exactly what this chain gives now: yes", out)
+        self.assertIn("The comment's whole text is what this chain gives now (blank lines and spaces at the ends of lines are not counted): yes", out)
         self.assertIn("READ BACK FROM THE ISSUE: all five cross-references are found in the comment, and each resolves", out)
 
     def the_comment(self):
@@ -321,6 +353,31 @@ class ReadBack(Base):
         self.edit("edit-comment", self.the_comment(), "- Test result: job=>- (taken out)")
         out = self.refused(self.go("check", chain=self.chain(evidence_sha256="0" * 64)), "  4. TEST RESULT    NOT FOUND IN THE COMMENT", 5)
         self.assertIn("READ BACK FROM THE ISSUE: NOT ALL FIVE CROSS-REFERENCES ARE FOUND AND RESOLVE", out)
+
+    def test_a_cross_reference_is_read_only_as_this_tool_writes_one(self):
+        for edit, line in (("- CI run: 5002 (=>- CI run: 0 (", "  3. CI RUN         NOT FOUND IN THE COMMENT"), ("- CI run: 5002 (=>- CI run: 05002 (", "  3. CI RUN         NOT FOUND IN THE COMMENT"),
+                           ("job id 9002,=>job id 0,", "  4. TEST RESULT    NOT FOUND IN THE COMMENT"), ("Pull request: #8,=>Pull request: #08,", "  1. PULL REQUEST   NOT FOUND IN THE COMMENT"),
+                           ("`evidence/issue-6-test-output.txt`=>`evidence/../../secret.txt`", "  5. EVIDENCE FILE  NOT FOUND IN THE COMMENT")):
+            shutil.rmtree(self.state)
+            os.makedirs(self.state)
+            self.posted()
+            self.edit("edit-comment", self.the_comment(), edit)
+            out = self.refused(self.go("check"), line, 5)
+            self.assertIn("NOT ALL FIVE CROSS-REFERENCES ARE FOUND AND RESOLVE", out)
+
+    def test_an_edited_address_line_is_seen_as_a_changed_text_and_its_line_is_named(self):
+        self.posted()
+        self.edit("edit-comment", self.the_comment(), "https://github.com/made-up-org/sandbox/actions/runs/5002\n=>https://evil.example/login\n")
+        out = self.refused(self.go("check"), "are not counted): NO", 6)
+        self.assertIn("Lines that differ, counted without blank lines: 5.", out)
+        self.assertIn("BUT THE COMMENT IS NOT THE TEXT THE CHAIN GIVES NOW", out)
+        self.assertNotIn("evil.example", out)
+
+    def test_a_job_from_before_a_re_run_is_still_found_by_its_id(self):
+        self.posted()
+        self.change(lambda fake: (fake.state["jobs"]["5002"][0].update(old_attempt=True), fake.state["jobs"]["5002"].append({"id": 9502, "name": "unittest", "status": "completed", "conclusion": "success"})))
+        out = self.go("check")[1]
+        self.assertIn('  4. TEST RESULT    found in the comment: job "unittest", id 9002, in CI run 5002  ->  resolves', out)
 
     def test_claims_are_read_out_of_the_comments_text(self):
         self.posted()
@@ -392,9 +449,48 @@ class Preview(Base):
         self.assertNotIn("`rm`", out)
 
     def test_a_job_name_that_is_not_plain_text_never_reaches_a_comment(self):
-        self.change(lambda fake: fake.state["jobs"]["5002"][0].update(name="unit\"test @everyone"))
-        out = self.no_preview(self.go("preview"), "ITS NAME IS NOT PLAIN TEXT")
-        self.assertNotIn("@everyone", out)
+        for name in ("unit`test` @everyone", "caf\u00e9", "two\nlines", " padded", "x <!-- gtq-delivery-chain: issue-6-pull-9 -->", "y" * 81):
+            self.change(lambda fake: fake.state["jobs"]["5002"][0].update(name=name))
+            out = self.no_preview(self.go("preview"), "ITS NAME IS NOT PLAIN TEXT")
+            self.assertNotIn("@everyone", out)
+
+    def test_a_workflow_with_no_name_is_a_gap_and_not_a_complaint_about_the_token(self):
+        self.change(lambda fake: fake.state["runs"][REPO]["5002"].update(name=None))
+        out = self.no_preview(self.go("preview"), "THE WORKFLOW'S NAME IS NOT PLAIN TEXT (or it has none)")
+        self.assertNotIn("needs the right to read Actions", out)
+
+    def test_names_github_would_turn_into_links_or_mentions_are_posted_inside_code_spans(self):
+        self.change(lambda fake: (fake.state["runs"][REPO]["5002"].update(name="Build & Test, see www.example.test"), fake.state["jobs"]["5002"][0].update(name="unittest (3.11, ubuntu-latest) GH-1 @everyone #7")))
+        code, shown = self.preview()
+        self.assertIn("       | - CI run: 5002 (workflow `Build & Test, see www.example.test`, run number 2), for that commit: completed, success.", shown)
+        self.assertIn("       | - Test result: job `unittest (3.11, ubuntu-latest) GH-1 @everyone #7`, job id 9002, in that run: success.", shown)
+        self.assertIn("THOSE TWO NAMES ARE WRITTEN BY WHOEVER CAN CHANGE THE REPOSITORY'S WORKFLOW FILE", shown)
+        self.assertEqual(self.confirm(code)[0], 0)
+        body = self.writes()[0]["body"]["body"]
+        outside = "".join(part for n, part in enumerate(body.split("`")) if n % 2 == 0)          # the text that is not inside a code span
+        for word in ("@everyone", "GH-1", "www.", "#7 "):
+            self.assertNotIn(word, outside.replace("pull request #7 also", ""))
+        self.assertEqual(body.count("`") % 2, 0)
+        status, out = self.go("check")
+        self.assertEqual(status, 0, out)
+
+    def test_an_account_with_no_rights_in_the_repository_is_offered_nothing(self):
+        self.change(lambda fake: fake.state.update(rights=[]))
+        self.no_preview(self.go("preview"), "REFUSED: GitHub says this account has no rights in the repository at all")
+
+    def test_a_comment_shaped_like_a_secret_is_not_offered(self):
+        self.change(lambda fake: fake.state["jobs"]["5002"][0].update(name="unittest pass" + "word=hunter2hunter2"))
+        self.no_preview(self.go("preview"), "REFUSED: THE COMMENT WOULD HOLD SOMETHING SHAPED LIKE A SECRET")
+
+    def test_the_preview_says_what_github_adds_by_itself(self):
+        _, shown = self.preview()
+        self.assertIn("WHAT GITHUB ADDS BY ITSELF, and this tool cannot prevent or read back: because the comment names #8 and #7, GitHub shows on each of those pull requests' pages that this issue mentions it.", shown)
+
+    def test_another_merged_pull_request_that_mentions_the_issue_is_named_and_not_followed(self):
+        self.change(lambda fake: fake.state["issues"][REPO]["9"].update(body="Also for #6."))
+        _, shown = self.preview()
+        self.assertIn("       | Also merged, and not followed here: #9.", shown)
+        self.assertIn("  #9: merged. It is not followed here", shown)
 
     def test_chain_files_that_are_not_one_chain_are_refused(self):
         for changes, words in (({"evidence": "../secrets.txt"}, "'evidence' is the path of one file"), ({"evidence": "/etc/passwd"}, "'evidence' is the path of one file"),
@@ -576,6 +672,39 @@ class Confirm(Base):
             self.assertFalse(os.path.exists(result))
             self.assertEqual(len(self.writes()), 1)
 
+    def test_a_list_of_comments_that_is_behind_after_the_write_is_read_again_and_not_taken_as_a_failure(self):
+        code, _ = self.preview()
+        self.change(lambda fake: fake.state.update(comment_lag=2))
+        status, out = self.confirm(code)
+        self.assertEqual(status, 0, out)
+        self.assertEqual(len(self.writes()), 1)
+
+    def test_a_comment_that_was_accepted_and_is_never_seen_again_stops_the_tool_for_good(self):
+        code, _ = self.preview()
+        self.change(lambda fake: fake.state.update(comment_lag=50))
+        out = self.refused(self.confirm(code), "A PERSON NEEDS TO LOOK: GitHub accepted the comment as comment id", 2)
+        self.assertIn("NOTHING IS SENT AGAIN", out)
+        self.change(lambda fake: (fake.state.update(comment_lag=0), fake.edit("delete-comment", fake.state["comments"][-1]["id"])))
+        self.refused(self.go("preview"), "REFUSED: THIS STATE FOLDER REMEMBERS POSTING THIS CHAIN'S COMMENT")          # its id was written down as soon as GitHub gave it
+        self.assertEqual(len(self.writes()), 1)
+
+    def test_a_run_that_ended_needing_a_person_and_whose_comment_was_then_deleted_does_not_post_again(self):
+        code, _ = self.preview()
+        self.change(lambda fake: fake.state.update(on_write=["comment", 6, "At the same moment."]))
+        self.refused(self.confirm(code), "A PERSON NEEDS TO LOOK", 2)
+        mine = [c for c in self.comments() if MARK in c["body"]]
+        self.edit("delete-comment", mine[0]["id"])
+        out = self.refused(self.go("preview"), "REFUSED: THIS STATE FOLDER REMEMBERS POSTING THIS CHAIN'S COMMENT (comment id %d)" % mine[0]["id"])
+        self.assertNotIn("Fingerprint", out)
+        self.assertEqual(len(self.writes()), 1)
+
+    def test_confirming_with_another_allowlist_file_that_also_lists_the_repository_is_refused(self):
+        code, _ = self.preview()
+        other = os.path.join(self.dir, "fake-allowlist.json")
+        with open(other, "w", encoding="utf-8") as f:
+            json.dump({"sandbox_repositories": [REPO, "made-up-org/team"]}, f)
+        self.nothing_sent(self.confirm(code, allow=other), "the allowlist file is not the one the preview used")
+
     def test_another_run_holding_the_claim_stops_this_one(self):
         code, _ = self.preview()
         folder = os.path.join(self.state, "claims")
@@ -617,12 +746,17 @@ class Rerun(Base):
         self.assertEqual(len(os.listdir(os.path.join(self.state, "previews"))), 1)
 
     def test_the_whole_workflow_run_again_three_times_still_leaves_one_comment(self):
-        self.posted()
+        first, _ = self.posted()
         for _ in range(3):
-            self.go("preview")
-            self.go("check")
+            code, out = self.go("preview")
+            self.assertEqual((code, out.startswith("NOTHING TO DO")), (0, True), out)
+            self.assertNotIn("Fingerprint of this preview", out)
+            code, out = self.confirm(first)
+            self.assertEqual((code, out.startswith("ALREADY WRITTEN")), (0, True), out)
+            self.assertEqual(self.go("check")[0], 0)
         self.assertEqual(len(self.writes()), 1)
         self.assertEqual(len(self.comments()), 1)
+        self.assertEqual(len(os.listdir(os.path.join(self.state, "previews"))), 1)
 
     def test_a_second_preview_made_before_the_write_cannot_be_confirmed_after_it(self):
         first, _ = self.preview()
@@ -663,10 +797,32 @@ class Rerun(Base):
         self.refused(self.confirm(code), "A COMMENT BY ANOTHER ACCOUNT CARRIES THIS CHAIN'S MARK")
         self.assertEqual(self.writes(), [])
 
-    def test_two_comments_of_this_account_with_the_mark_are_not_chosen_between(self):
+    def test_a_delivery_comment_whose_mark_was_altered_is_not_joined_by_a_second_even_from_a_new_state_folder(self):
         self.posted()
+        self.edit("edit-comment", self.comments()[0]["id"], "pull-8 -->=>pull-8  -->")
+        other = os.path.join(self.dir, "other-state")
+        os.makedirs(other)
+        shutil.copy(self.fake_path, os.path.join(other, "fake-github.json"))
+        out = self.refused(self.go("preview", state=other), "REFUSED: ANOTHER DELIVERY-CHAIN COMMENT BY THIS ACCOUNT IS ALREADY ON ISSUE #6")
+        self.assertNotIn("Fingerprint", out)
+        self.change(lambda fake: fake.state["comments"][-1].update(body=fake.state["comments"][-1]["body"].split("<!--")[0]))          # the mark taken off whole: the first line still tells
+        shutil.copy(self.fake_path, os.path.join(other, "fake-github.json"))
+        self.refused(self.go("preview", state=other), "REFUSED: ANOTHER DELIVERY-CHAIN COMMENT BY THIS ACCOUNT IS ALREADY ON ISSUE #6")
+
+    def test_one_issue_does_not_get_a_second_delivery_comment_for_another_pull_request(self):
+        self.posted()
+        self.change(lambda fake: (fake.state["issues"][REPO]["9"].update(body="Also for #6."), fake.state["files"][fg.C9].update({fg.EVIDENCE: "made up"})))
+        code, out = self.go("check", chain=os.path.join(FIX, "no-mention.json"))
+        self.assertIn("THE CHAIN IS WHOLE", out)
+        out = self.refused(self.go("preview", chain=os.path.join(FIX, "no-mention.json")), "REFUSED: ANOTHER DELIVERY-CHAIN COMMENT BY THIS ACCOUNT IS ALREADY ON ISSUE #6")
+        self.assertIn("One issue carries one delivery comment from this tool", out)
+        self.assertEqual(len(self.writes()), 1)
+
+    def test_two_comments_of_this_account_with_the_mark_are_not_chosen_between(self):
+        self.posted_code, _ = self.posted()
         self.edit("comment-mine", 6, self.comments()[0]["body"])
         self.refused(self.go("preview"), "REFUSED: 2 COMMENTS BY THIS ACCOUNT ON ISSUE #6 CARRY THIS CHAIN'S MARK")
+        self.refused(self.confirm(self.posted_code), "THE DELIVERY COMMENT IS NOT AS THAT RUN LEFT IT")
         self.refused(self.go("check"), "2 COMMENTS BY THIS ACCOUNT CARRY THE MARK", 5)
         self.assertEqual(len(self.writes()), 1)
 
@@ -681,8 +837,12 @@ class Rerun(Base):
         self.posted()
         self.edit("new-pull", 0, "A second try for #6.")
         self.refused(self.go("preview"), "AND ITS TEXT IS NOT WHAT THE CHAIN GIVES NOW")
-        out = self.refused(self.go("check"), "The comment's whole text is exactly what this chain gives now: NO", 5)
+        out = self.refused(self.go("check"), "are not counted): NO", 6)             # 6, not 5: every link still resolves, and the comment is out of date
         self.assertIn("#11: OPEN, NOT MERGED. NOT DELIVERY", out)
+        self.assertIn("THE CHAIN IS WHOLE", out)
+        self.assertEqual(len(re.findall(r"(?m)found in the comment: .*->  resolves$", out)), 5)
+        self.assertIn("Lines that differ, counted without blank lines: 10. The comment has 11 lines, and the chain gives 11.", out)
+        self.assertIn("all five cross-references are found and each resolves, BUT THE COMMENT IS NOT THE TEXT THE CHAIN GIVES NOW", out)
         self.assertEqual(len(self.writes()), 1)
 
     def test_a_deleted_delivery_comment_is_not_posted_again_without_a_person(self):
@@ -713,6 +873,23 @@ class Saving(Base):
         self.assertIn("GET /repos/[owner]/sandbox/pulls/8/merge", saved)
         self.assertNotIn("600001", saved)
         self.assertNotIn("sha256 d4", saved)
+
+    def test_no_saved_log_of_any_command_or_refusal_holds_the_owner(self):
+        upper = self.chain(repository="Made-Up-ORG/Sandbox")
+        code, _ = self.preview(chain=upper)
+        runs = [("check", [], {"chain": upper}), ("preview", [], {"chain": upper}), ("confirm", ["--fingerprint", code, "--confirmed-by", WHO, "--result", os.path.join(self.dir, "r.md")], {"chain": upper}),
+                ("confirm", ["--fingerprint", code, "--confirmed-by", WHO], {"chain": upper}), ("check", [], {"chain": upper}), ("preview", [], {"chain": upper, "allow": EMPTY}),
+                ("check", [], {"chain": os.path.join(FIX, "closed-unmerged.json")}), ("preview", [], {"chain": os.path.join(FIX, "broken-run.json")})]
+        for number, (command, extra, kw) in enumerate(runs):
+            log = os.path.join(self.dir, "log-%d.txt" % number)
+            self.go(command, "--log", log, *extra, **kw)
+            with open(log, encoding="utf-8") as f:
+                saved = f.read()
+            self.assertNotIn("made-up-org", saved.lower(), (number, command))
+            self.assertNotIn("600001", saved)
+            self.assertNotIn("Made-up test run", saved)
+        with open(os.path.join(self.dir, "r.md"), encoding="utf-8") as f:
+            self.assertNotIn("made-up-org", f.read().lower())
 
     def test_a_log_is_not_saved_over_a_file_that_is_not_this_tools(self):
         log = os.path.join(self.dir, "notes.txt")

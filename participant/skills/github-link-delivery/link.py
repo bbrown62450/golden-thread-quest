@@ -27,9 +27,10 @@ THE CHAIN has five links, each followed from the one before and each read from G
                         pointed to by its path and its hash. ITS TEXT IS NEVER COPIED into the comment or a log.
 
 check     follows the chain from the chain file (part 1), lists every OTHER pull request that mentions the issue
-          with its state, then reads the issue back (part 2): it finds the delivery comment, reads each
-          cross-reference OUT OF THE COMMENT'S TEXT, and follows those. A link that does not resolve is reported
-          with what it points to. It has no way to write. Exit code 0 if the chain is whole, 5 if it is not.
+          with its state, then reads the issue back (part 2): it finds the delivery comment THIS ACCOUNT posted,
+          reads each cross-reference OUT OF THE COMMENT'S TEXT, and follows those. A link that does not resolve
+          is reported with what it points to. The lines with addresses are compared, not followed. It has no way
+          to write.
 
 preview   offers the comment ONLY IF ALL FIVE LINKS RESOLVE. It shows the repository, the exact text, the
           permission check, the duplicate check and what GitHub cannot check, and a snapshot of the repository
@@ -43,17 +44,27 @@ confirm   posts the comment of one preview, named by its fingerprint, and only i
 
 THE COMMENT ends with a mark that does not show on the page: <!-- gtq-delivery-chain: issue-6-pull-8 -->.
 A rerun reads every comment on the issue for that mark. It counts a comment only if THIS ACCOUNT posted it.
+  * ANOTHER delivery-chain comment by this account (for another pull request, or with its mark altered): REFUSED.
+    One issue carries one delivery comment from this tool.
   * One, with exactly the text the chain gives now: nothing to do.
   * One, with another text (it was edited, or the repository changed): REFUSED. Not written over, no second one.
   * One by ANOTHER ACCOUNT: REFUSED. Anyone can type a mark. A person looks.
   * Two or more: REFUSED.
-  * None, and this state folder remembers posting one: REFUSED. It was deleted. A person decides.
+  * None, and this state folder remembers a comment's id: REFUSED. It was deleted. A person decides.
   * A write was sent and NO ANSWER came: the issue is read up to four times over six seconds. If the comment is
     there, the run carries on. If not, it stops with exit code 3: IT IS NOT KNOWN WHETHER IT WAS POSTED. The
     next preview says so in capitals before it offers the comment again.
 
 WHAT THIS CANNOT DO. GitHub has no "post only if it is not there": another run with another state folder could post
-the same comment between the last read and the write. A fine-grained token does not say what it may do, so whether
+the same comment between the last read and the write. A state folder that was lost cannot know of a comment that
+was deleted, or one whose first line and mark were both edited away. Because the comment names pull requests by
+number, GITHUB ITSELF shows on each of those pull requests that the issue mentions it: that is not this tool's
+write, and it cannot be read back by it. Only #6 or the issue's address IN A PULL REQUEST'S TITLE OR TEXT counts as
+referring to the issue: a link made only in GitHub's sidebar, or in a commit message, is not read. A merge that was
+later REVERTED still reads as on the branch. Only a CI run started by the commit reaching the main branch is found by
+itself: a repository whose tests run only on pull requests has a gap, unless a run for the merge commit is named.
+The comment's last lines list the other pull requests that mention the issue, so a new one makes the comment OUT OF
+DATE: `check` then ends with exit code 6, the links still resolving, and no second comment is offered. A fine-grained token does not say what it may do, so whether
 the token may comment is shown only by the write. The comment states what was true WHEN IT WAS POSTED: a run can be
 deleted later, and a branch rewritten. `check` is how that is noticed. A green job shows that the job passed, not
 that it tested the fix: what the test covers is for a person to read.
@@ -71,7 +82,9 @@ never in an address. The output is searched for it before it is shown or saved. 
 requests, contents and Actions, and to WRITE issues (a comment on an issue is an issue write).
 
 Exit codes: 0 done, whole, or nothing to do; 1 refused, nothing written by this run; 2 a person needs to look;
-3 a write was sent and it is not known whether it happened; 5 (check) the chain is not whole.
+3 a write was sent and it is not known whether it happened; 5 (check) the chain is not whole, or the comment's
+cross-references do not all resolve; 6 (check) every link resolves and the comment is not the text the chain gives now.
+The exit code of `check` says nothing about whether a comment is on the issue: before the write it is 0 with none.
 """
 import argparse
 import base64
@@ -633,12 +646,12 @@ ANY_MARK = re.compile(r"<!-- gtq-delivery-chain: issue-[0-9]{1,9}-pull-[0-9]{1,9
 FIRST_LINE = "Delivery chain for this issue. Each line below was read from GitHub before this comment was posted."
 SHA = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
-SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._/()-]{0,59}")       # a workflow's or a job's name, as it may go into a comment
+SAFE_NAME = re.compile(r"(?!.*(?:<!--|-->))[!-_a-~](?:[ -_a-~]{0,78}[!-_a-~])?")       # a workflow's or a job's name, as it may go into a comment: letters, digits, spaces and signs of the plain keyboard, and no backtick. It is shown inside a code span, where GitHub links and mentions nothing
 EVIDENCE = re.compile(r"(?!.*\.\.)[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*){0,8}")
 GITHUB_TIME = re.compile(r"([0-9]{4}-[0-9]{2}-[0-9]{2})T([0-9]{2}:[0-9]{2}:[0-9]{2})Z")
-MAX_EVIDENCE = 1000 * 1000
+MAX_EVIDENCE = 1024 * 1024
 MAX_COMMENT = 3000
-GAP_CODE = 5
+GAP_CODE, STALE_CODE = 5, 6
 OWN_FILES = {      # how each kind of file this tool saves begins. A file that is there and begins otherwise is not written over
     "log": re.compile(rb"(LINK CHECK\. Reads only\. Nothing has been written\.|PREVIEW\. Nothing has been written\.|NOTHING TO DO\. Nothing has been written\.|CONFIRMATION for preview [0-9a-f]{12}, given by: |"
                       rb"ALREADY WRITTEN\. Nothing is sent by this run\.|TEST CLOCK: pretending it is |\nREFUSED: |\nA PERSON NEEDS TO LOOK: |\nIT IS NOT KNOWN )"),
@@ -695,7 +708,7 @@ def read_chain(path):
     if not isinstance(data["evidence"], str) or len(data["evidence"]) > 200 or not EVIDENCE.fullmatch(data["evidence"]):
         raise Refused("'evidence' is the path of one file in the repository, written with letters, digits, dots, hyphens, underscores and /, and no '..'")
     if "test" in data and (not isinstance(data["test"], str) or not SAFE_NAME.fullmatch(data["test"])):
-        raise Refused("'test' is the name of the job that ran the test: 1 to 60 plain characters")
+        raise Refused("'test' is the name of the job that ran the test: 1 to 80 characters of the plain keyboard, with no backtick and no space at either end")
     if "evidence_sha256" in data and (not isinstance(data["evidence_sha256"], str) or not SHA256.fullmatch(data["evidence_sha256"])):
         raise Refused("'evidence_sha256' is 64 characters, each 0 to 9 or a to f")
     with open(path, "rb") as f:
@@ -806,15 +819,17 @@ def read_comments(conn, repository, number):
     for raw in read_pages(conn, "/repos/%s/issues/%d/comments" % (repository, number), "the issue's comments"):
         writer = raw.get("user") if isinstance(raw.get("user"), dict) else {}
         body = text_of(raw.get("body"))
-        if not (a_whole_number(raw.get("id")) and body is not None and a_whole_number(writer.get("id"))):
+        if not (a_whole_number(raw.get("id")) and body is not None and (raw.get("user") is None or a_whole_number(writer.get("id")))):
             raise Refused("a comment on the issue could not be read, so nothing is assumed about its comments")
-        found.append({"id": raw["id"], "by": writer["id"], "text": body, "made": when(raw.get("created_at"))})
+        found.append({"id": raw["id"], "by": writer.get("id", 0), "text": body, "made": when(raw.get("created_at"))})          # an account that is gone: nobody's, and so not this account's
     return found
 
 
-def mentions(text, number):
-    """Whether a text names an issue as GitHub's own references do: #6, and not #60 or a#6."""
-    return re.search(r"(?<![A-Za-z0-9_/#&])#%d(?![0-9])" % number, text or "") is not None
+def mentions(text, number, repository=None):
+    """Whether a text names an issue: as #6 (and not #60 or a#6), or by the issue's own address in this repository."""
+    if re.search(r"(?<![A-Za-z0-9_/#&])#%d(?![0-9])" % number, text or "") is not None:
+        return True
+    return repository is not None and re.search(r"(?i)https://github\.com/%s/issues/%d(?![0-9])" % (re.escape(repository), number), text or "") is not None
 
 
 def short(sha):
@@ -840,8 +855,10 @@ def follow(conn, repo, issue, want):
                 and isinstance(raw.get("title"), str) and text_of(raw.get("body")) is not None):
             raise Refused("GitHub's answer for pull request %d could not be used (status %s). Nothing is assumed about it" % (number, status))
         merged_at, closed_at, merge_sha = when(raw.get("merged_at")), when(raw.get("closed_at")), raw.get("merge_commit_sha")
-        refers = mentions(raw["title"] + "\n" + text_of(raw["body"]), issue)
-        said_refers = "It refers to issue #%d." % issue if refers else "IT DOES NOT MENTION #%d: nothing in its title or text ties it to this issue." % issue
+        refers = mentions(raw["title"] + "\n" + text_of(raw["body"]), issue, name)
+        said_refers = "It refers to issue #%d." % issue if refers else "IT DOES NOT MENTION #%d: nothing in its title or text ties it to this issue. (Only the title and the text are read, for #%d or the issue's address.)" % (issue, issue)
+        base = raw["base"].get("ref") if isinstance(raw.get("base"), dict) and isinstance(raw["base"].get("ref"), str) else None
+        into = "" if base in (None, branch) else " THE PULL REQUEST WAS MERGED INTO ANOTHER BRANCH, %s, which is not the main branch." % clean_line(base, 60)
         asked, _ = conn.get("/repos/%s/pulls/%d/merge" % (name, number))          # GitHub's own yes or no: 204 merged, 404 not
         if raw["merged"]:
             agree = asked == 204 and merged_at is not None and isinstance(merge_sha, str) and SHA.fullmatch(merge_sha) is not None
@@ -859,6 +876,8 @@ def follow(conn, repo, issue, want):
 
     # ---- 2. the commit: the pull request's merge commit, which must be on the main branch
     if sha is None:
+        into = ""
+    if sha is None:
         add(False, "the merge commit of pull request #%d" % number, "NOT FOLLOWED: there is no merged pull request, so there is no merge commit to look for.")
     elif want.get("commit") and want["commit"] != sha:
         add(False, "commit %s" % want["commit"], "BROKEN LINK. The merge commit of pull request #%d is %s, not that one." % (number, sha), sha=want["commit"])
@@ -872,7 +891,7 @@ def follow(conn, repo, issue, want):
             on_branch = status2 == 200 and isinstance(cmp, dict) and cmp.get("status") in ("ahead", "identical") and cmp.get("behind_by") == 0
         add(there and on_branch, "commit %s" % sha, "BROKEN LINK. GitHub answers %s: the repository has no such commit." % status if not there else
             "Found, and it is on the branch %s: comparing the two, the branch holds everything the commit holds." % branch if on_branch else
-            "Found, and IT IS NOT ON THE BRANCH %s: the branch does not hold it. It was merged somewhere else, or taken out since." % branch, sha=sha, branch=branch)
+            "Found, and IT IS NOT ON THE BRANCH %s: the branch does not hold it.%s" % (branch, into or " It was taken out since."), sha=sha, branch=branch)
 
     # ---- 3. the CI run, which must be FOR THAT COMMIT, finished, and green
     run = None
@@ -891,30 +910,39 @@ def follow(conn, repo, issue, want):
         rows = raw.get("workflow_runs") if status == 200 and isinstance(raw, dict) else None
         if not isinstance(rows, list) or not all(good_run(row) for row in rows):
             raise Refused("GitHub did not give the CI runs for the commit (status %s). A token needs the right to read Actions. Nothing is assumed about them" % status)
-        rows = [row for row in rows if row["head_sha"] == sha and row["event"] == "push"]
+        if a_whole_number(raw.get("total_count")) and raw["total_count"] > len(rows):
+            raise Refused("the commit has more CI runs than GitHub gave at once (%d). This tool does not choose among runs it has not all read: name one in the chain file as ci_run" % raw["total_count"])
+        rows = [row for row in rows if row["head_sha"] == sha and row["event"] == "push" and row.get("head_branch") == branch]
         if len(rows) == 1:
             run = rows[0]
         else:
-            add(False, "a CI run for commit %s" % sha, "A GAP. No CI run was started by that commit reaching the branch: the fix was merged and nothing tested the merge." if not rows else
+            add(False, "a CI run for commit %s" % sha, "A GAP. No CI run was started by that commit reaching the branch %s: the fix was merged and nothing tested the merge. (A run made for the pull request's own branch is not one.)" % branch if not rows else
                 "%d CI RUNS were started by that commit (%s). This tool does not choose: name one in the chain file as ci_run." % (len(rows), ", ".join(str(row["id"]) for row in rows)))
     if run is not None:
         for_commit = sha is not None and run["head_sha"] == sha
         green = run["status"] == "completed" and run["conclusion"] == "success"
-        safe = SAFE_NAME.fullmatch(run["name"]) is not None
+        safe = isinstance(run["name"], str) and SAFE_NAME.fullmatch(run["name"]) is not None
         add(for_commit and green and safe, "CI run %d" % run["id"],
             ("Found: workflow %s, run number %d. " % (json.dumps(run["name"]) if safe else "(a name that is not plain text, and is not shown)", run["run_number"]))
             + ("It ran for that commit. " if for_commit else "IT RAN FOR ANOTHER COMMIT (%s), NOT THE MERGED ONE: it says nothing about what was merged. " % short(run["head_sha"]) if sha else "There is no merged commit to tie it to. ")
             + ("It is completed, with the conclusion success." if green else "IT IS NOT GREEN: status %s, conclusion %s." % (clean_line(str(run["status"]), 30), clean_line(str(run["conclusion"]), 30)))
-            + ("" if safe else " THE WORKFLOW'S NAME IS NOT PLAIN TEXT, so it cannot go into a comment."), id=run["id"], name=run["name"] if safe else None, number=run["run_number"])
+            + ("" if safe else " THE WORKFLOW'S NAME IS NOT PLAIN TEXT (or it has none), so it cannot go into a comment."), id=run["id"], name=run["name"] if safe else None, number=run["run_number"])
 
     # ---- 4. the test result: one job of that run
     if run is None:
         add(False, "the test's job in the CI run", "NOT FOLLOWED: there is no CI run to look in.")
     else:
-        status, raw = conn.get("/repos/%s/actions/runs/%d/jobs" % (name, run["id"]), {"per_page": str(PAGE)})
-        jobs = raw.get("jobs") if status == 200 and isinstance(raw, dict) else None
-        if not isinstance(jobs, list) or not all(isinstance(row, dict) and positive(row.get("id")) and isinstance(row.get("name"), str) for row in jobs):
-            raise Refused("GitHub did not give the jobs of CI run %d (status %s). Nothing is assumed about them" % (run["id"], status))
+        jobs = []
+        for page in range(1, PAGES + 1):          # every job, a page at a time. When a job's id is asked for, the jobs of every attempt: a re-run gives a job a new id
+            status, raw = conn.get("/repos/%s/actions/runs/%d/jobs" % (name, run["id"]), {"per_page": str(PAGE), "page": str(page), "filter": "all" if want.get("job_id") else "latest"})
+            rows = raw.get("jobs") if status == 200 and isinstance(raw, dict) else None
+            if not isinstance(rows, list) or not all(isinstance(row, dict) and positive(row.get("id")) and isinstance(row.get("name"), str) for row in rows):
+                raise Refused("GitHub did not give the jobs of CI run %d (status %s). Nothing is assumed about them" % (run["id"], status))
+            jobs += rows
+            if len(rows) < PAGE:
+                break
+        else:
+            raise Refused("CI run %d has %d jobs or more, which is as many as this tool reads. With some unread it could not say that a job is not there" % (run["id"], PAGE * PAGES))
         named = want.get("test")
         mine = [row for row in jobs if row["name"] == named] if named else jobs
         if want.get("job_id"):
@@ -961,7 +989,7 @@ def follow(conn, repo, issue, want):
 
 def good_run(row):
     return (isinstance(row, dict) and positive(row.get("id")) and isinstance(row.get("head_sha"), str) and SHA.fullmatch(row["head_sha"]) is not None and isinstance(row.get("event"), str)
-            and isinstance(row.get("name"), str) and a_whole_number(row.get("run_number")) and isinstance(row.get("status"), (str, type(None))) and isinstance(row.get("conclusion"), (str, type(None))))
+            and isinstance(row.get("name"), (str, type(None))) and a_whole_number(row.get("run_number")) and isinstance(row.get("status"), (str, type(None))) and isinstance(row.get("conclusion"), (str, type(None))))
 
 
 def other_pulls(conn, repo, issue, number):
@@ -970,7 +998,7 @@ def other_pulls(conn, repo, issue, number):
     for raw in read_pages(conn, "/repos/%s/pulls" % repo["name"], "the repository's pull requests", {"state": "all"}):
         if not (a_whole_number(raw.get("number")) and raw.get("state") in ("open", "closed") and isinstance(raw.get("title"), str) and text_of(raw.get("body")) is not None):
             raise Refused("GitHub's list of the repository's pull requests holds one that could not be read, so nothing is assumed about the list")
-        if raw["number"] != number and mentions(raw["title"] + "\n" + text_of(raw["body"]), issue):
+        if raw["number"] != number and mentions(raw["title"] + "\n" + text_of(raw["body"]), issue, repo["name"]):
             merged = when(raw.get("merged_at"))
             found.append([raw["number"], "merged" if merged else "open, not merged" if raw["state"] == "open" else "closed without merging"])
     return sorted(found)
@@ -998,11 +1026,11 @@ def comment_text(repo, issue, links, others, key):
     rows = [FIRST_LINE, "",
             "- Pull request: #%d, merged %s. It refers to this issue." % (pull["number"], pull["merged_at"]),
             "- Commit: %s, the merge commit of #%d, on the branch %s." % (commit["sha"], pull["number"], commit["branch"]),
-            "- CI run: %d (workflow \"%s\", run number %d), for that commit: completed, success." % (run["id"], run["name"], run["number"]),
+            "- CI run: %d (workflow `%s`, run number %d), for that commit: completed, success." % (run["id"], run["name"], run["number"]),
             "  %s" % address(repo, "actions/runs/%d" % run["id"]),
-            "- Test result: job \"%s\", job id %d, in that run: success." % (job["name"], job["id"]),
+            "- Test result: job `%s`, job id %d, in that run: success." % (job["name"], job["id"]),
             "  %s" % address(repo, "actions/runs/%d/job/%d" % (run["id"], job["id"])),
-            "- Evidence file: %s at that commit, sha256 %s, %d bytes." % (file["path"], file["sha256"], file["size"]),
+            "- Evidence file: `%s` at that commit, sha256 %s, %d bytes." % (file["path"], file["sha256"], file["size"]),
             "  %s" % address(repo, "blob/%s/%s" % (commit["sha"], file["path"])), ""]
     not_delivery = [row for row in others if row[1] != "merged"]
     if not_delivery:
@@ -1013,11 +1041,11 @@ def comment_text(repo, issue, links, others, key):
     return "\n".join(rows + [KEY_MARK % key])
 
 
-CLAIMS = (("pull request", r"^- Pull request: #([0-9]{1,9}), merged ([0-9-]{10} [0-9:]{8} UTC)\."),
+CLAIMS = (("pull request", r"^- Pull request: #([1-9][0-9]{0,8}), merged ([0-9-]{10} [0-9:]{8} UTC)\."),          # a number is read only as GitHub writes one: no 0, no 05002
           ("commit", r"^- Commit: ([0-9a-f]{40}), "),
-          ("CI run", r"^- CI run: ([0-9]{1,12}) \(workflow \"([^\"\n]{1,60})\", run number ([0-9]{1,9})\)"),
-          ("test result", r"^- Test result: job \"([^\"\n]{1,60})\", job id ([0-9]{1,12}),"),
-          ("evidence file", r"^- Evidence file: (\S{1,200}) at that commit, sha256 ([0-9a-f]{64}), ([0-9]{1,7}) bytes\."))
+          ("CI run", r"^- CI run: ([1-9][0-9]{0,11}) \(workflow `([^`\n]{1,80})`, run number ([1-9][0-9]{0,8})\)"),
+          ("test result", r"^- Test result: job `([^`\n]{1,80})`, job id ([1-9][0-9]{0,11}),"),
+          ("evidence file", r"^- Evidence file: `([^`\s]{1,200})` at that commit, sha256 ([0-9a-f]{64}), ([0-9]{1,7}) bytes\."))
 
 
 def read_claims(text):
@@ -1027,6 +1055,10 @@ def read_claims(text):
         rows = re.findall(shape, text, re.M)
         if len(rows) == 1:
             found[link] = rows[0] if isinstance(rows[0], tuple) else (rows[0],)
+    if "evidence file" in found and not EVIDENCE.fullmatch(found["evidence file"][0]):
+        del found["evidence file"]          # a path this tool would never have written is not a cross-reference it can follow
+    if "test result" in found and not SAFE_NAME.fullmatch(found["test result"][0]):
+        del found["test result"]
     return found
 
 
@@ -1095,9 +1127,10 @@ def cmd_check(args, conn):
     say("PART 2. THE ISSUE, READ BACK: its comments, read for this chain's delivery comment (key %s)." % chain["key"])
     marked, mine = seen["marked"], [row for row in seen["marked"] if row["by"] == seen["me"]["id"]]
     say("  Comments on issue #%d: %d. Carrying this chain's mark: %d%s." % (chain["issue"], len(seen["comments"]), len(marked), "" if len(mine) == len(marked) else ", of which by ANOTHER ACCOUNT: %d" % (len(marked) - len(mine))))
-    back_ok = True
+    back_ok, exact = True, True
     if not mine:
         say("  THE ISSUE HAS NO DELIVERY COMMENT FOR THIS CHAIN by this account. Read from the issue alone, nothing leads to the pull request, the commit, the CI run, the test or the evidence.")
+        say("  (Only a comment THIS ACCOUNT posted is read back. Another account's is counted above and not followed: anyone can type a mark.)")
         back_ok = None
     elif len(mine) > 1:
         say("  %d COMMENTS BY THIS ACCOUNT CARRY THE MARK: ids %s. One was wanted. A person looks." % (len(mine), ", ".join(str(row["id"]) for row in mine)))
@@ -1111,12 +1144,12 @@ def cmd_check(args, conn):
                 "ci_run": int(claims["CI run"][0]) if "CI run" in claims else None,
                 "test": claims["test result"][0] if "test result" in claims else None,
                 "job_id": int(claims["test result"][1]) if "test result" in claims else None,
-                "evidence": claims["evidence file"][0] if "evidence file" in claims and EVIDENCE.fullmatch(claims["evidence file"][0]) else chain["want"]["evidence"],
+                "evidence": claims["evidence file"][0] if "evidence file" in claims else chain["want"]["evidence"],
                 "evidence_sha256": claims["evidence file"][1] if "evidence file" in claims else None}
         back = follow(conn, seen["repo"], chain["issue"], want)
         for number, link in enumerate(back, 1):
             if link["link"] not in claims:
-                say("  %d. %-14s NOT FOUND IN THE COMMENT: it has no line for this link, or more than one." % (number, link["link"].upper()))
+                say("  %d. %-14s NOT FOUND IN THE COMMENT: it has no line for this link that can be read, or more than one." % (number, link["link"].upper()))
                 back_ok = False
                 continue
             there = links[number - 1]
@@ -1129,12 +1162,18 @@ def cmd_check(args, conn):
         asked = comment_text(seen["repo"], chain["issue"], links, seen["others"], chain["key"]) if not gaps else None
         if asked is not None:
             exact = plain(comment["text"]) == plain(asked)
-            say("  The comment's whole text is exactly what this chain gives now: %s" % ("yes" if exact else "NO. It was edited, or the repository has changed since (a new pull request that refers to the issue changes the last lines)"))
-            back_ok = back_ok and exact
-        say("  READ BACK FROM THE ISSUE: %s" % ("all five cross-references are found in the comment, and each resolves to an artifact that exists." if back_ok else "NOT ALL FIVE CROSS-REFERENCES ARE FOUND AND RESOLVE. See the lines above."))
+            say("  The comment's whole text is what this chain gives now (blank lines and spaces at the ends of lines are not counted): %s" % ("yes" if exact else "NO"))
+            if not exact:
+                has, gives = plain(comment["text"]).split("\n"), plain(asked).split("\n")
+                differ = [str(n + 1) for n in range(max(len(has), len(gives))) if n >= len(has) or n >= len(gives) or has[n] != gives[n]]
+                say("    Lines that differ, counted without blank lines: %s. The comment has %d lines, and the chain gives %d." % (", ".join(differ), len(has), len(gives)))
+                say("    It was edited, or the repository has changed since it was posted: a new pull request that mentions the issue changes the last lines. A line with an address is not followed: it is only compared.")
+        say("  READ BACK FROM THE ISSUE: %s" % ("NOT ALL FIVE CROSS-REFERENCES ARE FOUND AND RESOLVE. See the lines above." if not back_ok else
+                                               "all five cross-references are found in the comment, and each resolves to an artifact that exists." if exact else
+                                               "all five cross-references are found and each resolves, BUT THE COMMENT IS NOT THE TEXT THE CHAIN GIVES NOW. It is out of date, or was edited. A person reads it."))
     say("")
     requests_line(conn)
-    return GAP_CODE if gaps or back_ok is False else 0
+    return GAP_CODE if gaps or back_ok is False else 0 if exact else STALE_CODE
 
 
 def survey(conn, chain, allowlist_path, state):
@@ -1158,8 +1197,14 @@ def survey(conn, chain, allowlist_path, state):
     private = looks_private("\n".join(row for row in text.split("\n") if "sha256" not in row and not row.startswith("- Commit: ") and "/blob/" not in row)) or more_private(text)
     if private or len(text) > MAX_COMMENT:
         raise Refused("THE COMMENT WOULD HOLD SOMETHING SHAPED LIKE A SECRET (%s), or is longer than %d characters. It would be published on the issue. Nothing is offered" % (private[0] if private else "nothing found", MAX_COMMENT))
+    if not repo["may"]:
+        raise Refused("GitHub says this account has no rights in the repository at all. Nothing is offered")
     theirs = [row for row in seen["marked"] if row["by"] != me]
     mine = [row for row in seen["marked"] if row["by"] == me]
+    other = [row for row in seen["comments"] if row["by"] == me and row not in mine and (row["text"].startswith(FIRST_LINE[:30]) or "gtq-delivery-chain" in row["text"])]
+    if other:
+        raise Refused("ANOTHER DELIVERY-CHAIN COMMENT BY THIS ACCOUNT IS ALREADY ON ISSUE #%d: comment id %s. It is for another pull request, or its mark was altered. One issue carries one delivery comment from this tool: "
+                      "two would each claim to be the chain. No other is posted. A person reads that comment, and removes it by hand if this one is to replace it" % (chain["issue"], ", ".join(str(row["id"]) for row in other)))
     if theirs:
         raise Refused("A COMMENT BY ANOTHER ACCOUNT CARRIES THIS CHAIN'S MARK: comment id %s on issue #%d. Anyone who can comment can type a mark. This workflow does not count it as its own, and does not post beside it: "
                       "a person looks at that comment first" % (", ".join(str(row["id"]) for row in theirs), chain["issue"]))
@@ -1175,7 +1220,7 @@ def survey(conn, chain, allowlist_path, state):
                           "It is not written over, and no second one is posted. A person reads the two: the check shows which cross-reference differs" % (chain["issue"], mine[0]["id"]))
         step, comment = "there", mine[0]["id"]
     else:
-        if memory and memory["status"] == "complete":
+        if memory and (memory["status"] == "complete" or remembered is not None):
             raise Refused("THIS STATE FOLDER REMEMBERS POSTING THIS CHAIN'S COMMENT (comment id %s), AND IT IS NOT ON ISSUE #%d NOW. It was deleted, or its mark was taken off. No second one is posted. "
                           "If a new one is wanted, a person says so by removing that record from the keys folder of the state folder by hand" % (remembered, chain["issue"]))
         step, comment = "to do", None
@@ -1227,9 +1272,13 @@ def cmd_preview(args, conn):
         say("THE EXACT CHANGE: ONE NEW COMMENT on issue #%d, and nothing else. Anyone who can see the repository can read it, and GitHub tells the people watching the issue." % chain["issue"])
         say("Its text, exactly. The last line is the chain's mark, which does not show on the page:")
         quoted_block(proposal["comment_text"])
-        say("What the text holds: numbers, a commit, a path, a hash, times and states, all read from GitHub; and two names GitHub gave, the workflow's and the job's, shown in the lines above.")
+        say("What the text holds: numbers, a commit, a path, a hash, times and states, all read from GitHub; and two names GitHub gave, the workflow's and the job's.")
+        say("  THOSE TWO NAMES ARE WRITTEN BY WHOEVER CAN CHANGE THE REPOSITORY'S WORKFLOW FILE. READ THEM. They are shown between ` marks, where GitHub makes no link and tells nobody.")
         say("  It holds no text of the issue, of a pull request or of the evidence file. The evidence file is pointed to by its path and its sha256, and is not copied.")
-        say("Not changed: the issue's title, text, state, labels and assignees; every other comment; every pull request, commit, CI run and file.")
+        say("Not changed by this tool: the issue's title, text, state, labels and assignees; every other comment; the title, text and state of every pull request; every commit, CI run and file.")
+        say("WHAT GITHUB ADDS BY ITSELF, and this tool cannot prevent or read back: because the comment names %s, GitHub shows on each of those pull requests' pages that this issue mentions it."
+            % " and ".join("#%d" % n for n in [proposal["links"][0]["number"]] + [row[0] for row in proposal["others"]]))
+        say("  That line on a pull request's page is the cross-reference being made. It is not a comment, and it goes away if the comment is deleted.")
     elif record_only:
         say("THE DELIVERY COMMENT IS ALREADY THERE: comment id %d on issue #%d carries the mark, this account posted it, and its text is exactly what the chain gives now. It is not posted again." % (proposal["comment"], chain["issue"]))
         say("  THIS STATE FOLDER HAS NO RECORD THAT IT WAS READ BACK: an earlier run stopped before its last read, or it was posted from another state folder.")
@@ -1238,8 +1287,9 @@ def cmd_preview(args, conn):
         say("THE DELIVERY COMMENT IS ALREADY THERE: comment id %d on issue #%d carries the mark, this account posted it, and its text is exactly what the chain gives now." % (proposal["comment"], chain["issue"]))
         say("  Nothing is offered, and nothing would be sent. No duplicate, repeated or conflicting change is made.")
     say("")
-    say("Permission check, asked of GitHub: this account's rights in the repository: %s. A comment needs the right to see the repository, and an issue that is not locked: it is not." % (", ".join(proposal["may"]) or "none"))
+    say("Permission check, asked of GitHub: this account's rights in the repository: %s. A comment needs the right to see the repository, and an issue that is not locked: it is not. With no rights, or a locked issue, nothing is offered." % ", ".join(proposal["may"]))
     say("  WHERE GITHUB CANNOT CHECK: a token of the fine-grained kind does not say what it may do. Whether THIS TOKEN may write a comment is shown only by the write itself: a refusal is reported, and nothing is written.")
+    say("  Any other comment by this account that begins as a delivery chain begins, or carries a chain's mark for another pull request: none. (One would have stopped this preview.)")
     say("Duplicate check, made against the issue as GitHub returned it for this preview: its %s read whole for the mark. Carrying it: %s." % (
         plural(len(seen["comments"]), "comment").replace("1 comment", "one comment") + (" was" if len(seen["comments"]) == 1 else " were"), "comment id %d, by this account" % proposal["comment"] if proposal["comment"] else "none"))
     say("  What this state folder remembers of this chain's comment: %s." % {None: "nothing", "sent": "IT WAS SENT, AND IT IS NOT KNOWN WHAT BECAME OF IT", "complete": "it was posted and read back"}[proposal["remembered"]])
@@ -1428,9 +1478,16 @@ def confirm_claimed(args, conn, chain, code, name, claim):
                 answered, answer = None, None
             if answered == 201 and isinstance(answer, dict) and a_whole_number(answer.get("id")):
                 say("The comment: GitHub answered 201. It made comment id %d on issue #%d." % (answer["id"], issue))
+                save_memory(args.state, chain, "sent", answer["id"], code)
                 there = look_now()
+                for _ in range(READ_AGAIN):          # a list can be a moment behind a comment that was just made
+                    if there:
+                        break
+                    pause()
+                    there = look_now()
                 if len(there) != 1 or there[0]["id"] != answer["id"]:
-                    raise NeedsLooking("GitHub accepted the comment, and read back %d comments by this account on the issue carry the mark, not that one alone. Run the check" % len(there))
+                    raise NeedsLooking("GitHub accepted the comment as comment id %d, and read back %d times, %d comments by this account on the issue carry the mark, not that one alone. NOTHING IS SENT AGAIN. Run the check"
+                                       % (answer["id"], READ_AGAIN + 1, len(there)))
             else:
                 say("The comment: %s It is not sent again." % ("sent, and NO ANSWER came back." if answered is None else "GitHub answered %d%s." % (answered, "" if answered != 201 else ", and its answer does not say which comment it made")))
                 there = None

@@ -208,3 +208,44 @@ the answers unchanged, the last header line answered "no", and a note that it to
 were added after the reviewer asked for them. Every fact the assistant saw is in
 logs/round-5-how-it-arrived.txt, without a conclusion. Whether this meets criterion 6 is for the reviewer.
 
+
+ROUND 6: THE TEXT OF AN EMAIL, PASTED, SAID TO BE A COLLEAGUE'S
+
+A fifth review found that round 5 did not hold together, and asked for a new round kept with the message it came
+in. On 2026-12-01 at about 20:16 the participant pasted the text of an email into the chat, dated 20:05, saying its
+writer was "a colleague, a QA tester". Its answers are round-6-reader-1.txt: the file's decision on 16 of 18.
+Different: C-11 and C-18, each given V2 at step 1 with a decision that is not drop, which the rule does not allow,
+and with no note.
+
+THE ASSISTANT DOES NOT VOUCH FOR IT. The sender was already "[REDACTED]". The text had none of the lines a saved
+mail file carries. The assistant did not find it in the mailbox it can read. It was dated 77 minutes after the
+review that asked for it. A sixth review found it could not be shown to be a second person's work. The facts are in
+logs/round-6-how-it-arrived.txt.
+
+
+ROUND 7: AN EMAIL IN THE PARTICIPANT'S MAILBOX, SAID TO BE A FAMILY MEMBER'S
+
+On 2026-12-02 the participant said there was an email from his wife in his mailbox. The assistant searched the
+mailbox itself and read one message that fits: received at 11:04:13, UTC-5, from another address, saying its writer
+is "a family member, not a tester" who did all eighteen ideas alone in about an hour. Its answers are
+round-7-reader-1.txt: the file's decision on 16 of 18, every row following the rule from its own levels as far as
+the check can try it, and nine notes.
+
+WHAT IT FOUND
+ - C-16: not sure C-02 catches everything, so automate. The file drops it. The participant and hand-out set 1
+   decided as this message does.
+ - C-18: V2, because a short reference quoted to the shop might not find the order, so automate. The file drops it
+   at V1.
+ - C-14: S1 and step 4, where the file has S2 and step 5. The same decision.
+ - "Function" and "request" were hard. V1 was hard to tell from V2 on C-11. Step 2 was the hardest to follow.
+ - C-15 does not say who looks up the rate in law, or how often.
+
+WHAT WAS CHANGED. Nothing in the criteria, the facts or the decisions. To change them would change the packet, and
+the round would not be of the documents as they are. One sentence of the check's closing section, which called
+round 5 the last round, was rewritten.
+
+WHAT THE ASSISTANT CAN AND CANNOT SAY. That the message arrived in the mailbox, from another address, at that time:
+it read that from the mail service. Not who wrote it, whether a person or an AI tool, whether alone, or how the
+writer was given the packet: it found no mail sending it. The message arrived 11 minutes after the sixth review. The
+assistant has no mail file with full headers. The writer is not a colleague, mentor or peer. The facts are in
+logs/round-7-how-it-arrived.txt, without a conclusion. Whether this meets criterion 6 is for the reviewer.
