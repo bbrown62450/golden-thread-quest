@@ -964,4 +964,12 @@ attempts:
   evidence_path: participant/evidence/playwright-automation-candidates/playwright-attempt-011
   submission_id: submission-20261202012325-d497cf
   review_id: review-20261201234832-fcb98f
-updated_at: '2026-12-02T01:23:25Z'
+- attempt_id: github-attempt-015
+  quest_id: github-link-delivery
+  quest_version: 1
+  content_hash: sha256:934457a455d35526add97289ef9c7f9f65f4011e52b2655d16262a3e9ee676aa
+  state: in_progress
+  started_at: '2026-12-02T14:58:58Z'
+  updated_at: '2026-12-02T14:58:58Z'
+  evidence_path: participant/evidence/github-link-delivery/github-attempt-015
+updated_at: '2026-12-02T14:58:58Z'
