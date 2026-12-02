@@ -958,10 +958,10 @@ attempts:
   quest_id: playwright-automation-candidates
   quest_version: 1
   content_hash: sha256:1f7cfdf8d6a8cc565b2c2fe7b560c9471b05911a6989eca30db3a1dd2047e30b
-  state: submitted
+  state: needs_changes
   started_at: '2026-12-01T17:48:05Z'
-  updated_at: '2026-12-02T01:23:25Z'
+  updated_at: '2026-12-02T15:53:06Z'
   evidence_path: participant/evidence/playwright-automation-candidates/playwright-attempt-011
   submission_id: submission-20261202012325-d497cf
-  review_id: review-20261201234832-fcb98f
-updated_at: '2026-12-02T01:23:25Z'
+  review_id: review-20261202155306-b320f1
+updated_at: '2026-12-02T15:53:06Z'
