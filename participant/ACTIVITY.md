@@ -668,3 +668,7 @@ Every change this application made to your files, newest last.
 - `2026-12-02T16:29:10Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-02T16:30:01Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-02T16:30:02Z` Submitted playwright-automation-candidates for review as submission-20261202163001-1b58d7.
+- `2026-12-02T16:44:36Z` github-link-delivery: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-02T16:45:29Z` github-link-delivery: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-02T16:46:23Z` github-link-delivery: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-02T16:46:23Z` Submitted github-link-delivery for review as submission-20261202164623-90f4e8.

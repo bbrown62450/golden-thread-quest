@@ -79,5 +79,6 @@ From the `participant` folder, with a token in `GITHUB_TOKEN` that may read the 
 python3 -B skills/github-link-delivery/link.py check --source live --chain CHAIN.json --state DIR
 ```
 
-`CHAIN.json` and `DIR` stand for a file and a folder of your own. `CHAIN.json` holds `{"repository": "[owner]/gtq-sandbox", "issue": 6, "pull_request": 8, "evidence":
+`CHAIN.json` and `DIR` stand for a file and a folder of your own. `CHAIN.json` holds `{"repository":
+"[owner]/gtq-sandbox", "issue": 6, "pull_request": 8, "evidence":
 "evidence/issue-6-test-output.txt"}` with the owner's name in place of `[owner]`. It only reads.
