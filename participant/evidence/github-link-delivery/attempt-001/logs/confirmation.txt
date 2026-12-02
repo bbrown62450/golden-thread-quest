@@ -6,7 +6,8 @@ The tool that was run: skills/github-link-delivery/link.py, sha256 5f032a5427699
 
 THE CONFIRMATION WAS GIVEN IN THE SAME SESSION AS THE WRITE. From the run's own record, logs/live-run-summary.txt:
   The person at the terminal was shown the preview of step 7 and asked for its fingerprint. Typed, 4 seconds after it was shown: the fingerprint of that preview, a316da66ccef
-  The script then ran steps 8 to 13 in that same run of the script, with that fingerprint. Step 13 is the write.
+  The script then ran steps 8 to 13 in that same run of the script, with no further stop. Steps 9, 10, 11 and 13 were given that fingerprint. Step 13 is the write.
+  The time each output calls 'Confirmed at' is when that command started, not when the person typed.
 
 ==============================================================================================================
 A. THE APPROVED RUN: the one write, confirmed with the fingerprint of the preview in preview.txt part A, and read back

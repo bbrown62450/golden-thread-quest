@@ -4,9 +4,11 @@ For the quest `github-link-delivery`. Repository: `[owner]/gtq-sandbox`, a priva
 the two pull requests, the test and the evidence file were **made for this quest**. They are real objects on GitHub,
 and nothing about them is a real product.
 
-Every fact below was **read from GitHub by the tool** `participant/skills/github-link-delivery/link.py` on
-2026-12-02, and none was typed in by hand. The output it was read in is named beside each. The owner's name is
-left out of everything saved here and is written `[owner]`.
+Every identifier, time and state **in the two tables below** was read from GitHub by the tool
+`participant/skills/github-link-delivery/link.py` on 2026-12-02, and the output it was read in is named under each
+table. The rest of this file (what the issue is about, what each pull request was for, how the evidence file came
+to be) is the participant's own account and is in no saved output. The owner's name is left out of everything
+saved here and is written `[owner]`.
 
 ## The question
 
@@ -61,10 +63,12 @@ resolved (`link-check.txt`, part A). The record of the write is `participant/con
   `main`, a green CI run for exactly that commit, a green test job in that run, and a file at that commit.
 - **It does not show that the test tests the fix.** A green job shows that the job passed. What `test_total.py`
   checks is for a person to read.
-- **The evidence file is not the CI run's output.** It is the output of the same test run by hand before the merge,
-  and it was committed in pull request 8. It could not be the CI run's output: the run happened after the commit
-  the file is in. The CI run (link 3) and the test job (link 4) are the machine's own record. The file is a copy a
-  person made, and of the five links it is the one that is easiest to fake.
+- **The evidence file is not the CI run's output, and nothing proves what it is.** The participant pasted its text
+  into GitHub's editor and committed it in pull request 8. The words are what the AI assistant got when it ran the
+  same two-test file on the participant's machine, on a copy, before the pull request existed. No saved output
+  shows that, and GitHub cannot. It could not be the CI run's output either: that run happened after the commit the
+  file is in. The CI run (link 3) and the test job (link 4) are the machine's own record. The file is text a person
+  put there, and of the five links it is the one that is easiest to fake.
 - It is true as of 2026-12-02. A CI run can be deleted and a branch rewritten. Running `check` again shows it.
 
 ## To check it again
@@ -75,5 +79,5 @@ From the `participant` folder, with a token in `GITHUB_TOKEN` that may read the 
 python3 -B skills/github-link-delivery/link.py check --source live --chain CHAIN.json --state DIR
 ```
 
-`CHAIN.json` holds `{"repository": "[owner]/gtq-sandbox", "issue": 6, "pull_request": 8, "evidence":
+`CHAIN.json` and `DIR` stand for a file and a folder of your own. `CHAIN.json` holds `{"repository": "[owner]/gtq-sandbox", "issue": 6, "pull_request": 8, "evidence":
 "evidence/issue-6-test-output.txt"}` with the owner's name in place of `[owner]`. It only reads.

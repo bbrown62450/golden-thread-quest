@@ -24,7 +24,7 @@ RECORDS = {
                         ("E. A PULL REQUEST THAT WAS CLOSED UNMERGED IS REPORTED AS THAT, and not as delivery", 4),
                         ("F. AND NO DELIVERY COMMENT IS OFFERED FOR IT: the preview is refused", 5)]),
     "preview.txt": ("THE PREVIEW, against the real GitHub sandbox repository. A preview has no way to write.",
-                    [("A. THE PREVIEW THE PERSON READ AND CONFIRMED: the repository, the exact change, the permission check, the duplicate check, what GitHub cannot check, the snapshot before and after, the fingerprint", 7),
+                    [("A. THE PREVIEW THE PERSON WAS SHOWN AND CONFIRMED: the repository, the exact change, the permission check, the duplicate check, what GitHub cannot check, the snapshot before and after, the fingerprint", 7),
                      ("B. A SECOND PREVIEW, made after the four refused confirmations and before the write: its snapshot of the repository is the first one's, so nothing had been written", 12)]),
     "confirmation.txt": ("THE CONFIRMATION, against the real GitHub sandbox repository: the approved run, and the refusals.",
                          [("A. THE APPROVED RUN: the one write, confirmed with the fingerprint of the preview in preview.txt part A, and read back", 13),
@@ -56,7 +56,8 @@ def main():
                "The repository's owner is left out of every saved output by the tool: it is written [owner]. No token is in any command: it came from the environment.", tool[0]]
         if name == "confirmation.txt":
             out += ["", "THE CONFIRMATION WAS GIVEN IN THE SAME SESSION AS THE WRITE. From the run's own record, logs/live-run-summary.txt:", "  " + typed[0],
-                    "  The script then ran steps 8 to 13 in that same run of the script, with that fingerprint. Step 13 is the write."]
+                    "  The script then ran steps 8 to 13 in that same run of the script, with no further stop. Steps 9, 10, 11 and 13 were given that fingerprint. Step 13 is the write.",
+                    "  The time each output calls 'Confirmed at' is when that command started, not when the person typed."]
         for heading, number in parts:
             what, command, facts = steps[number]
             with open(os.path.join(LOGS, files[number]), "rb") as f:

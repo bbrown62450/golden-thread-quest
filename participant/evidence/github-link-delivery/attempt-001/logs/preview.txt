@@ -5,7 +5,7 @@ The repository's owner is left out of every saved output by the tool: it is writ
 The tool that was run: skills/github-link-delivery/link.py, sha256 5f032a542769993d2e9beb0efcf1fd030b8a95a9109611af9fe70ea722383a88.
 
 ==============================================================================================================
-A. THE PREVIEW THE PERSON READ AND CONFIRMED: the repository, the exact change, the permission check, the duplicate check, what GitHub cannot check, the snapshot before and after, the fingerprint
+A. THE PREVIEW THE PERSON WAS SHOWN AND CONFIRMED: the repository, the exact change, the permission check, the duplicate check, what GitHub cannot check, the snapshot before and after, the fingerprint
 Step 7 of the run: THE PREVIEW OF THE COMMENT. READ IT: the repository, the five links, and the comment's exact text
   $ python3 skills/github-link-delivery/link.py preview --log evidence/github-link-delivery/attempt-001/logs/live-07-preview.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json
   at 2026-12-02 16:24:11 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
