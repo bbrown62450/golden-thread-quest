@@ -978,9 +978,10 @@ attempts:
   quest_id: github-next-work
   quest_version: 1
   content_hash: sha256:afe13106f2292a87f24b12ca7ed62970a8acb3775e4f058660d118feb22f03c7
-  state: submitted
+  state: verified
   started_at: '2026-12-02T18:02:25Z'
-  updated_at: '2026-12-02T19:31:44Z'
+  updated_at: '2026-12-02T19:35:55Z'
   evidence_path: participant/evidence/github-next-work/github-attempt-016
   submission_id: submission-20261202193144-9a59f5
-updated_at: '2026-12-02T19:31:44Z'
+  review_id: review-20261202193555-8b2761
+updated_at: '2026-12-02T19:35:55Z'
