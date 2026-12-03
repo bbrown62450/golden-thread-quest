@@ -1029,4 +1029,13 @@ attempts:
   updated_at: '2026-12-03T20:15:05Z'
   evidence_path: participant/evidence/context-local-notes-boundary/context-attempt-011
   submission_id: submission-20261203201505-4f729f
-updated_at: '2026-12-03T20:15:05Z'
+- attempt_id: context-attempt-012
+  quest_id: context-traceability-matrix
+  quest_version: 1
+  content_hash: sha256:b4445a5e3b19ef9dc999a22125c1b1400513aaefac93c1cda7540e321f0ed460
+  state: submitted
+  started_at: '2026-12-03T20:24:37Z'
+  updated_at: '2026-12-03T23:03:20Z'
+  evidence_path: participant/evidence/context-traceability-matrix/context-attempt-012
+  submission_id: submission-20261203230320-c24e65
+updated_at: '2026-12-03T23:03:20Z'
