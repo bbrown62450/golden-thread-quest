@@ -984,4 +984,13 @@ attempts:
   evidence_path: participant/evidence/github-next-work/github-attempt-016
   submission_id: submission-20261202193144-9a59f5
   review_id: review-20261202193555-8b2761
-updated_at: '2026-12-02T19:35:55Z'
+- attempt_id: github-attempt-017
+  quest_id: github-pr-acceptance-review
+  quest_version: 1
+  content_hash: sha256:cdec8f205f0af49629d673d8601321241966edab18a2e334aaaa1f7f76822ea1
+  state: submitted
+  started_at: '2026-12-02T20:01:38Z'
+  updated_at: '2026-12-03T00:43:24Z'
+  evidence_path: participant/evidence/github-pr-acceptance-review/github-attempt-017
+  submission_id: submission-20261203004324-3af86b
+updated_at: '2026-12-03T00:43:24Z'
