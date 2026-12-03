@@ -1002,4 +1002,13 @@ attempts:
   updated_at: '2026-12-03T15:00:07Z'
   evidence_path: participant/evidence/github-reconciliation-report/github-attempt-018
   submission_id: submission-20261203150007-d899af
-updated_at: '2026-12-03T15:00:07Z'
+- attempt_id: context-attempt-009
+  quest_id: context-cross-system-duplicates
+  quest_version: 1
+  content_hash: sha256:b1bb149a9ae109b48888e21d214f50ec1ee40e069843d838e0370bb489e35d9d
+  state: submitted
+  started_at: '2026-12-03T15:30:48Z'
+  updated_at: '2026-12-03T16:34:01Z'
+  evidence_path: participant/evidence/context-cross-system-duplicates/context-attempt-009
+  submission_id: submission-20261203163401-a994ed
+updated_at: '2026-12-03T16:34:01Z'

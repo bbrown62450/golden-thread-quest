@@ -690,3 +690,8 @@ Every change this application made to your files, newest last.
 - `2026-12-03T14:54:45Z` github-reconciliation-report: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-03T15:00:07Z` github-reconciliation-report: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-03T15:00:08Z` Submitted github-reconciliation-report for review as submission-20261203150007-d899af.
+- `2026-12-03T15:30:49Z` Started context-cross-system-duplicates as attempt context-attempt-009.
+- `2026-12-03T16:27:26Z` context-cross-system-duplicates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-03T16:32:36Z` context-cross-system-duplicates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-03T16:34:01Z` context-cross-system-duplicates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-03T16:34:01Z` Submitted context-cross-system-duplicates for review as submission-20261203163401-a994ed.
