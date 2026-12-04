@@ -1038,4 +1038,13 @@ attempts:
   updated_at: '2026-12-03T23:03:20Z'
   evidence_path: participant/evidence/context-traceability-matrix/context-attempt-012
   submission_id: submission-20261203230320-c24e65
-updated_at: '2026-12-03T23:03:20Z'
+- attempt_id: ba-attempt-010
+  quest_id: ba-change-impact
+  quest_version: 1
+  content_hash: sha256:17e09e0385751b4dbe3c772e7b0bb7ee5a51dd3a4a4b7f13f4ea43ccce03b70f
+  state: submitted
+  started_at: '2026-12-04T01:09:57Z'
+  updated_at: '2026-12-04T15:00:46Z'
+  evidence_path: participant/evidence/ba-change-impact/ba-attempt-010
+  submission_id: submission-20261204150046-2d6b56
+updated_at: '2026-12-04T15:00:46Z'

@@ -710,3 +710,8 @@ Every change this application made to your files, newest last.
 - `2026-12-03T22:27:45Z` context-traceability-matrix: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-03T23:03:20Z` context-traceability-matrix: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-03T23:03:20Z` Submitted context-traceability-matrix for review as submission-20261203230320-c24e65.
+- `2026-12-04T01:09:57Z` Started ba-change-impact as attempt ba-attempt-010.
+- `2026-12-04T14:55:33Z` ba-change-impact: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-04T14:58:30Z` ba-change-impact: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-04T15:00:46Z` ba-change-impact: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-04T15:00:46Z` Submitted ba-change-impact for review as submission-20261204150046-2d6b56.
