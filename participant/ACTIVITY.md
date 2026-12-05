@@ -715,3 +715,8 @@ Every change this application made to your files, newest last.
 - `2026-12-04T14:58:30Z` ba-change-impact: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-04T15:00:46Z` ba-change-impact: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-04T15:00:46Z` Submitted ba-change-impact for review as submission-20261204150046-2d6b56.
+- `2026-12-04T15:28:08Z` Started ba-gwt-examples as attempt ba-attempt-011.
+- `2026-12-05T14:04:53Z` ba-gwt-examples: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-05T14:06:22Z` ba-gwt-examples: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-05T14:07:53Z` ba-gwt-examples: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-05T14:07:53Z` Submitted ba-gwt-examples for review as submission-20261205140753-fded66.
