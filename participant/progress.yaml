@@ -988,11 +988,12 @@ attempts:
   quest_id: github-pr-acceptance-review
   quest_version: 1
   content_hash: sha256:cdec8f205f0af49629d673d8601321241966edab18a2e334aaaa1f7f76822ea1
-  state: submitted
+  state: verified
   started_at: '2026-12-02T20:01:38Z'
-  updated_at: '2026-12-03T00:43:24Z'
+  updated_at: '2026-12-06T18:51:08Z'
   evidence_path: participant/evidence/github-pr-acceptance-review/github-attempt-017
   submission_id: submission-20261203004324-3af86b
+  review_id: review-20261206185108-a481a4
 - attempt_id: github-attempt-018
   quest_id: github-reconciliation-report
   quest_version: 1
@@ -1065,4 +1066,4 @@ attempts:
   updated_at: '2026-12-06T00:51:19Z'
   evidence_path: participant/evidence/ba-meeting-to-backlog/ba-attempt-012
   submission_id: submission-20261206005119-e2c381
-updated_at: '2026-12-06T00:51:19Z'
+updated_at: '2026-12-06T18:51:08Z'
