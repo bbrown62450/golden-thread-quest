@@ -1008,11 +1008,12 @@ attempts:
   quest_id: context-cross-system-duplicates
   quest_version: 1
   content_hash: sha256:b1bb149a9ae109b48888e21d214f50ec1ee40e069843d838e0370bb489e35d9d
-  state: submitted
+  state: verified
   started_at: '2026-12-03T15:30:48Z'
-  updated_at: '2026-12-03T16:34:01Z'
+  updated_at: '2026-12-06T20:22:58Z'
   evidence_path: participant/evidence/context-cross-system-duplicates/context-attempt-009
   submission_id: submission-20261203163401-a994ed
+  review_id: review-20261206202258-29f58b
 - attempt_id: context-attempt-010
   quest_id: context-daily-plan
   quest_version: 1
@@ -1067,4 +1068,4 @@ attempts:
   updated_at: '2026-12-06T00:51:19Z'
   evidence_path: participant/evidence/ba-meeting-to-backlog/ba-attempt-012
   submission_id: submission-20261206005119-e2c381
-updated_at: '2026-12-06T20:09:19Z'
+updated_at: '2026-12-06T20:22:58Z'
