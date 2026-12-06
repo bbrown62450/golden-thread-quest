@@ -4,8 +4,8 @@ folder attempt-001. Everything in the three files is made up.
 
   context/nfr/story.md  sha256 9c641cf16dffc7a55d145ea4b9b2a31f7d90817aa9233f9d2bc682c48d0a6e2b
   context/nfr/checklist.md  sha256 082c840022e51fc35a958e76f69128198457066fbd1e9ae422063d32e539dd71
-  context/nfr/analysis.md  sha256 401cf7a43fd07accf3d1ee423adc12f1fe32a21e42eabf18ff2d2cae77fa92b2
-  skills/ba-nonfunctional-analysis/nfr.py  sha256 ddb6f6a18625109d7b07f836dbeee1d5502b0809841845b4f8468b9e4f03b70d
+  context/nfr/analysis.md  sha256 4263a19d65da34a626b6524f07bc51dd245d35dc8924a08b3e559b4586aeece6
+  skills/ba-nonfunctional-analysis/nfr.py  sha256 f2c149ec8308b5c3dfe4ae67237c7bebfb519aa5e75f35e32325a0a8adb868dc
 
 STEP 1. The check on the real files.
 $ python3 -B skills/ba-nonfunctional-analysis/nfr.py check --story context/nfr/story.md --checklist context/nfr/checklist.md --analysis context/nfr/analysis.md
@@ -52,7 +52,8 @@ exit code 0
  7. ok     [counted again] a tester verifies 20 and someone else verifies 10
  8. ok     [counted again] the one criterion no requirement bears on is AC-02, reported as a note and not as a problem
  9. ok     [the files] the checklist's own table names 7 areas, and the analysis has a heading for each, in that order
-10. ok     [the files] every owner is written in the form of a role, 'the ...'. The owners are: the product owner. Whether one is a person's name is for a reader to judge; this script cannot
+10. ok     [the files] the table 'Tied to the story', written from a plain text search before the tool could read it, has a row for each of the 8 criteria and one for NEW, and names each entry under exactly the criteria of its own Tied to line: 30 entries, 35 places
+11. ok     [the files] every owner is written in the form of a role, 'the ...'. The owners are: the product owner. Whether one is a person's name is for a reader to judge; this script cannot
 
 What STEP 1 shows and does not. It shows the form: each area has an entry, each requirement has a Do line
 and a See line that are not empty and hold no word of the checklist's list, each gap has a question and
@@ -68,7 +69,10 @@ For each: what was changed, the problems the check printed, and its exit code.
     PROBLEM (line 313): the tester table has a row for SUP-1, which is not an entry a person verifies
     PROBLEM (line 314): the tester table has a row for SUP-2, which is not an entry a person verifies
     PROBLEM (line 315): the tester table has a row for SUP-3, which is not an entry a person verifies
-    CHECK FAILED. 5 problems.
+    PROBLEM (line 339): the line 'N entries are tied to a criterion of the story. M are flagged NEW, because the story has nothing on them.' is not there once with the numbers of the entries: 15 and 12
+    PROBLEM (line 354): the ties table disagrees with the entries on AC-08
+    PROBLEM (line 355): the ties table disagrees with the entries on NEW
+    CHECK FAILED. 8 problems.
     exit code 2
 
   Copy 2: the See line of SEC-3 is removed.
@@ -83,7 +87,8 @@ For each: what was changed, the problems the check printed, and its exit code.
 
   Copy 4: ACC-1 is tied to AC-12.
     PROBLEM (line 50): ACC-1 is tied to AC-12, and the story has no AC-12
-    CHECK FAILED. 1 problem.
+    PROBLEM (line 374): the ties table disagrees with the entries on AC-01
+    CHECK FAILED. 2 problems.
     exit code 2
 
   Copy 5: the See line of AVAIL-2 is changed to: The page is reliable.
@@ -101,14 +106,14 @@ For each: what was changed, the problems the check printed, and its exit code.
     CHECK FAILED. 1 problem.
     exit code 2
 
-11. ok     [by hand, late] copy 1 fails with 5 problems: the area has no entry, and the tester table and its count line no longer fit. The answer agreed by hand before the tool ran was 1 problem. That answer was wrong: it forgot the table. The tool was not changed for it. (It was 4 problems when the area had two entries; it has three since the readers' corrections)
-12. ok     [by hand] copy 2 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: SEC-3 has no See line
-13. ok     [by hand] copy 3 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: PERF-2 is marked NUMBER NOT KNOWN and its Requirement line has no gap, [not known]
-14. ok     [by hand] copy 4 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: ACC-1 is tied to AC-12, and the story has no AC-12
-15. ok     [by hand] copy 5 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: AVAIL-2 has a vague word in its See line: reliable
-16. ok     [by hand] copy 6 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: AUD-3 gives no reason: fewer than 8 different words, as in 'out of scope'
-17. ok     [by hand] copy 7 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: the tester table disagrees with the entry PRIV-1
-18. ok     [tool's words] none of the seven copies passes, and none ends with a line that says PASSED
+12. ok     [by hand, late] copy 1 fails with 8 problems: the area has no entry, and the tester table, the ties table and their count lines no longer fit. The answer agreed by hand before the tool ran was 1 problem. That answer was wrong: it forgot the tables. The tool was not changed for it. (It was 4 problems at first, 5 after the readers' corrections, and 8 since the ties table was added after the review; the assistant said 8 before running it)
+13. ok     [by hand] copy 2 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: SEC-3 has no See line
+14. ok     [by hand] copy 3 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: PERF-2 is marked NUMBER NOT KNOWN and its Requirement line has no gap, [not known]
+15. ok     [by hand, late] copy 4 fails with 2 problems: the tie to a criterion the story does not have, which is the one agreed by hand, and the row of the ties table that still names the entry. The second is there since the ties table was added after the review; the assistant said 2 before running it
+16. ok     [by hand] copy 5 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: AVAIL-2 has a vague word in its See line: reliable
+17. ok     [by hand] copy 6 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: AUD-3 gives no reason: fewer than 8 different words, as in 'out of scope'
+18. ok     [by hand] copy 7 fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: the tester table disagrees with the entry PRIV-1
+19. ok     [tool's words] none of the seven copies passes, and none ends with a line that says PASSED
 
 Copy 3 is criterion 4 being broken: a number typed where the number is not known. The check cannot tell
 whether 5 is right. It can tell that an entry marked NUMBER NOT KNOWN no longer has a gap in it.
@@ -124,9 +129,9 @@ read as more than it is. A reader of the tool found both, among others.
     CHECK PASSED. 0 problems.
     exit code 0
 
-19. ok     [tool's words] copy 8, whose See says nothing a tester could look for, PASSES. This is a limit of the check, not a success
-20. ok     [tool's words] copy 9, whose owner is a person's name in small letters, PASSES. This is a limit of the check, not a success
-21. ok     [tool's words] the tool's own closing lines name both limits
-22. ok     [the files] the three real files are unchanged by this script, and the temporary folder is gone
+20. ok     [tool's words] copy 8, whose See says nothing a tester could look for, PASSES. This is a limit of the check, not a success
+21. ok     [tool's words] copy 9, whose owner is a person's name in small letters, PASSES. This is a limit of the check, not a success
+22. ok     [tool's words] the tool's own closing lines name both limits
+23. ok     [the files] the three real files are unchanged by this script, and the temporary folder is gone
 
-22 checks, 0 failed.
+23 checks, 0 failed.

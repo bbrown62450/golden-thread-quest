@@ -363,6 +363,29 @@ Every gap marked [not known] above, in one place. None of these numbers was inve
 | AVAIL-5 | How long do we wait for the payment service before we give up? | the product owner |
 | AUD-2 | How long must the record of an order be kept for accounts and disputes? And how does that fit with PRIV-3, which deletes the guest's details? | the product owner |
 
+## Tied to the story
+
+Every requirement and every gap is tied to the criteria of the story it bears on, or is flagged NEW when the
+story has nothing on it. This table gathers the `Tied to:` lines of the entries. An entry that bears on two
+criteria is in two rows.
+
+| Criterion | Entries tied to it |
+|---|---|
+| AC-01 | PERF-1, ACC-1, SEC-3, AVAIL-2, AVAIL-3, AVAIL-5, AVAIL-6, AUD-1 |
+| AC-02 | none |
+| AC-03 | ACC-2, ACC-3 |
+| AC-04 | ACC-2 |
+| AC-05 | SEC-2 |
+| AC-06 | SEC-2 |
+| AC-07 | SEC-2 |
+| AC-08 | PERF-2, SEC-3, PRIV-2, PRIV-5, AVAIL-4, AUD-1, SUP-3 |
+| NEW | PERF-3, ACC-4, SEC-1, SEC-4, SEC-5, SEC-6, PRIV-1, PRIV-3, PRIV-4, AVAIL-1, AUD-2, AUD-4, SUP-1, SUP-2 |
+
+16 entries are tied to a criterion of the story. 14 are flagged NEW, because the story has nothing on them.
+
+AC-02, "the checkout did not require them to create an account", has no entry tied to it: the analyst found
+no quality requirement that bears on it alone.
+
 ## Found on the way, and not a quality requirement
 
 These came up while walking the areas. Each is something the system would do, so each belongs in a story, not

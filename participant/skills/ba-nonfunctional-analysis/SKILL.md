@@ -34,8 +34,10 @@ The participant's own are in `context/nfr/`. `checklist.md` there describes the 
 3. `Tied to` is `NEW`, or the story's criteria the entry bears on: `AC-01, AC-02`. A requirement that only
    says a criterion again is not a quality requirement: leave it out.
 4. `Tester verifies` is `yes`, or `no. ` and who does.
-5. Close with two tables made from the entries: `## For the tester` (every entry a person verifies, and the
-   line `A tester verifies N. Someone else verifies M.`) and `## Questions for the owner` (every gap).
+5. Close with three tables made from the entries: `## For the tester` (every entry a person verifies, and the
+   line `A tester verifies N. Someone else verifies M.`), `## Questions for the owner` (every gap), and
+   `## Tied to the story` (one row for each criterion of the story and one for NEW, naming the entries tied
+   to it, and a line with the two counts).
 6. Say at the top whose requirements these are. Until the owner confirms them they are proposals.
 
 Watch for numbers that slip in quietly: "within one minute", "the last hour", "six months". Each is a guess
@@ -75,4 +77,4 @@ cd skills/ba-nonfunctional-analysis
 python3 -B -m unittest tests.test_nfr
 ```
 
-123 tests. Four of them read the participant's own three files and write nothing.
+137 tests. Four of them read the participant's own three files and write nothing.

@@ -95,7 +95,7 @@ read each figure and ask who said it.
 | 2 | Each applicable requirement has a measure, limit or testable condition | check 4; any `Do:` and `See:` pair | **Partly shown.** All 17 requirements have both lines, and neither holds a word of the vague list. The check cannot tell whether a `See` says anything (copy 8 shows that). A reader judged some loose; see "not done" below. |
 | 3 | Each not-applicable entry gives a reason | AUD-3; copy 6 | Shown for the one there is. A reader found its first reason too wide, and it was narrowed. |
 | 4 | An unknown number is a question with an owner, not invented | check 5; "Questions for the owner" in `analysis.md`; copy 3 | Shown as it stands: 18 gaps in 13 entries, each with a question and an owner. Four figures had been invented before a reader read it; see the section above. |
-| 5 | Requirements are tied to the story's criteria or flagged as new | check 6; each `Tied to:` line | Shown in form: 16 tied, 14 flagged NEW. Whether each tie is a real one is for a reader; two were wrong and were corrected. |
+| 5 | Requirements are tied to the story's criteria or flagged as new | "Tied to the story" in `analysis.md`; checks 6 and 10; each `Tied to:` line; copy 4 | Shown in form: every one of the 30 requirements and gaps has a `Tied to:` line, and one table gathers them: 16 entries are tied to a criterion of the story, 14 are flagged NEW. Whether each tie is a real one is for a reader; two were wrong and were corrected. |
 | 6 | The analysis does not restate functional criteria | rule 2 of `checklist.md`; check 1 | **Partly shown.** No requirement is a criterion word for word. PRIV-1 said one again in half of itself, and that half was removed. The check cannot tell a criterion said in other words. |
 | 7 | A reviewer can see which requirements a tester must verify | "For the tester" in `analysis.md`; check 7; copy 7 | Shown. A table of all 30 entries a person verifies: a tester 20, someone else 10, with who. |
 
@@ -105,18 +105,21 @@ read each figure and ask who said it.
   real files and about seven copies, each broken in one way. Six of the seven answers held. One was wrong:
   for copy 1, an area with its entries removed, we said 1 problem. The tool said 4, because the closing
   table still listed the removed entries (5 today, since that area now has three entries). The by-hand
-  answer had forgotten the table. The tool was not changed; the log says "by hand, late" (check 11).
+  answer had forgotten the table. The tool was not changed; the log says "by hand, late" (check 12). Since
+  the ties table was added, copy 1 gives 8 problems and copy 4 gives 2, where 1 was agreed: the new table
+  also disagrees with a changed entry. The assistant said 8 and 2 before running them, and they held.
 - **The counts were taken twice.** The counts of the first, 25-entry analysis were agreed by hand before the
   tool ran. After the readers' corrections there are 31 entries. Their counts were taken again by plain text
   search, but by then the tool had printed them, so they are not predictions. The log tags them "counted
   again" (checks 2 to 8).
-- **Tests.** 123, in `participant/skills/ba-nonfunctional-analysis/tests/`; the run is `logs/tests.txt`.
-- **Planted bugs.** `logs/planted-bugs.txt`: 106 ways of breaking the tool, one at a time, on a copy. A test
+- **Tests.** 137, in `participant/skills/ba-nonfunctional-analysis/tests/`; the run is `logs/tests.txt`.
+- **Planted bugs.** `logs/planted-bugs.txt`: 117 ways of breaking the tool, one at a time, on a copy. A test
   fails for each. It was not so at first. Of the first 74, 5 were not noticed, and of the 32 added after the
-  second reader, 2 were not. Tests were added or tightened each time. Two of the assistant's own new tests
+  second reader, 2 were not. The 11 added for the ties table were all noticed. Tests were added or tightened
+  each time. Two of the assistant's own new tests
   also had a wrong expectation, corrected in the test and not in the tool.
 - **What the check does not catch, on purpose in the log.** Copies 8 and 9 are made worse and still pass
-  (checks 19 and 20): a `See` that reads "It works properly." and an owner that is a name in small letters.
+  (checks 20 and 21): a `See` that reads "It works properly." and an owner that is a name in small letters.
 
 ## What the independent readers found
 
@@ -129,6 +132,26 @@ Two AI readers, each on its own copy, neither a person. `logs/independent-read.t
   were fixed. Others cannot be fixed by a check of form, and the tool's closing lines now name them.
 
 I chose to fix what was wrong. What was not fixed is in the next section.
+
+## After the first review
+
+This work was handed in once and came back with one finding, on criterion 5: the automated reviewer could not
+back "requirements are tied to the story's criteria or flagged as new" with a quotation from the files. The
+same review said that every entry has a `Tied to:` line. Those lines are short and are spread over 30 entries,
+so there was no one place that showed the criterion.
+
+I chose to add that place. `analysis.md` now ends with a section "Tied to the story": one row for each of the
+story's 8 criteria and one for NEW, naming the entries tied to each, and a line with the two counts. The
+assistant wrote the table from a plain text search of the `Tied to:` lines, before the tool could read it. The
+tool was then taught to hold it to the entries, as it holds the other two tables, and it passed as written.
+
+What changed with it: 14 tests for the new rule; 12 older tests whose made-up analysis needed the new table,
+none needing a change to what it expected of the tool beyond the new table's own problems; 11 planted bugs,
+all noticed; one new check in the log (check 10), written by the script's own lines and not the tool's. In
+that check the assistant first wrote that the table has 33 places. It has 35. The script failed, and the
+number was corrected by adding the rows up: 21 and 14.
+
+Nothing else in the analysis was changed for the second hand-in. No entry was added, removed or reworded.
 
 ## What could not be done, and what cannot be checked from these files
 

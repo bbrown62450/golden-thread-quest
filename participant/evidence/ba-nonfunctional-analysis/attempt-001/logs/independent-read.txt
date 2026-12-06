@@ -6,7 +6,8 @@ the files in a temporary folder. Neither was a person. The assistant checked the
 the files before acting. The participant decided what to do: "fix what is wrong", shown and agreed in small
 groups before each was written.
 
-When the readers read, the analysis had 25 entries and the tool had 85 tests. It now has 31 and 123.
+When the readers read, the analysis had 25 entries and the tool had 85 tests. After their findings it had 31
+and 123; a table added after the first review took the tests to 137.
 
 READER 1. Task: read the analysis as a tester and as a product owner would.
   Result: 22 findings: 4 high, 12 medium, 6 low.
@@ -73,14 +74,16 @@ READER 2. Task: break the check tool.
    skipped wherever it stands; a question holding " | " cannot be matched to its table row; a heading with a
    space after it gives misleading messages; one very long table row takes 22 seconds; a zero byte in a file
    name is called a fault of the tool; shortened option names are accepted.
-  On the evidence it said: the log showed only changes the check catches (FIXED: STEP 3); check 10 claimed no
+  On the evidence it said: the log showed only changes the check catches (FIXED: STEP 3); the check on owners
+  claimed no
   owner is a name, which the script cannot tell (FIXED: reworded); the count checks were tagged "by hand"
   with nothing to show they came before the tool (they are now tagged "counted again", and say they are not
   predictions); five lines of planted-bugs.txt are noticed for a cruder reason than their title says
   (NOT CHANGED: the reader's finer versions were caught too).
   Its 24 planted bugs that the tests missed: the assistant wrote a test for each, removed the code two of them
   sat in, and planted its own version of 19 of them, all noticed. They were not replayed in the reader's
-  exact form. planted-bugs.txt now has 106 bugs, 106 noticed; on the first run of the new ones, 2 were not
+  exact form. planted-bugs.txt then had 106 bugs, 106 noticed (117 since the ties table); on the first run of
+  the new ones, 2 were not
   noticed, and two tests were tightened.
 
 What these reads do not show. Both readers were AI readers given the files by the assistant. Neither is a

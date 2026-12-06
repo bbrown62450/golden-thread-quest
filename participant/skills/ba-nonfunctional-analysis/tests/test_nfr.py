@@ -73,6 +73,16 @@ A tester verifies 1. Someone else verifies 1.
 | Entry | Question | Owner |
 |---|---|---|
 | PERF-1 | What is the longest wait we accept? | the product owner |
+
+## Tied to the story
+
+| Criterion | Entries tied to it |
+|---|---|
+| AC-01 | PERF-1 |
+| AC-02 | none |
+| NEW | PRIV-1 |
+
+1 entry is tied to a criterion of the story. 1 is flagged NEW, because the story has nothing on it.
 """
 
 
@@ -180,6 +190,8 @@ class AGoodAnalysis(Case):
         text = ANALYSIS[:ANALYSIS.index("### PRIV-1")] + ANALYSIS[ANALYSIS.index("### PRIV-2"):]
         text = text.replace("### PRIV-2", "### PRIV-1").replace("| PRIV-1 | requirement | no | The developer, who can read the records. |\n", "")
         text = text.replace("Someone else verifies 1.", "Someone else verifies 0.")
+        text = text.replace("| NEW | PRIV-1 |", "| NEW | none |").replace(
+            "1 is flagged NEW, because the story has nothing on it.", "0 are flagged NEW, because the story has nothing on them.")
         code, found = self.problems(analysis=text)
         self.assertEqual((code, found), (0, []))
 
@@ -217,7 +229,7 @@ class Areas(Case):
         code, found = self.problems(analysis=self.changed("### PERF-1 ·", "### PRIV-1 ·"))
         self.assertEqual(code, 2)
         self.assertIn("PRIV-1 is under Performance, whose entries are numbered PERF-1, PERF-2", found)
-        self.assertEqual(len(found), 5, found)   # that, and four rows of the two tables that no longer fit
+        self.assertEqual(len(found), 6, found)   # that, four rows of the first two tables, and the AC-01 row of the third
 
     def test_numbers_must_run_from_1(self):
         code, found = self.problems(analysis=self.changed("### PRIV-2 ·", "### PRIV-3 ·"))
@@ -226,7 +238,7 @@ class Areas(Case):
     def test_an_entry_under_a_closing_section(self):
         text = ANALYSIS + "\n### PRIV-3 · NOT APPLICABLE\n\n- Reason: The story takes no new personal data at all, none whatever.\n"
         code, found = self.problems(analysis=text)
-        self.assertIn("PRIV-3 is under 'Questions for the owner', which is not an area", found)
+        self.assertIn("PRIV-3 is under 'Tied to the story', which is not an area", found)
 
 
 class Headings(Case):
@@ -356,17 +368,22 @@ class Gaps(Case):
 
 class Ties(Case):
     def test_a_criterion_the_story_does_not_have(self):
-        self.one_problem(self.changed("- Tied to: AC-01", "- Tied to: AC-09"), "PERF-1 is tied to AC-09, and the story has no AC-09")
+        code, found = self.problems(analysis=self.changed("- Tied to: AC-01", "- Tied to: AC-09"))
+        self.assertEqual(found, ["PERF-1 is tied to AC-09, and the story has no AC-09",
+                                 "the ties table disagrees with the entries on AC-01"])     # its row still names PERF-1
 
     def test_the_second_criterion_is_looked_up_too(self):
         self.one_problem(self.changed("- Tied to: AC-01", "- Tied to: AC-01, AC-09"), "PERF-1 is tied to AC-09, and the story has no AC-09")
 
     def test_two_criteria(self):
-        code, found = self.problems(analysis=self.changed("- Tied to: AC-01", "- Tied to: AC-01, AC-02"))
+        text = self.changed("- Tied to: AC-01", "- Tied to: AC-01, AC-02").replace("| AC-02 | none |", "| AC-02 | PERF-1 |")
+        code, found = self.problems(analysis=text)
         self.assertEqual((code, found), (0, []))
 
     def test_three_digits_are_not_a_criterion(self):
-        self.one_problem(self.changed("- Tied to: AC-01", "- Tied to: AC-012"), "neither NEW nor criteria")
+        code, found = self.problems(analysis=self.changed("- Tied to: AC-01", "- Tied to: AC-012"))
+        self.assertEqual(found, ["PERF-1 has a Tied to line that is neither NEW nor criteria such as AC-01, AC-02",
+                                 "the ties table disagrees with the entries on AC-01"])
 
     def test_neither_new_nor_a_criterion(self):
         for tied in ("new", "the story", "AC-1", "AC-01 and AC-02", "AC-01,AC-02", "NEW, AC-01"):
@@ -449,7 +466,7 @@ class TheStorySaidAgain(Case):
 
     def test_a_gap_entry_that_is_a_criterion_word_for_word(self):
         story = STORY + "| AC-03 | The renewal is confirmed within not known seconds. |\n"
-        code, found = self.problems(story=story)
+        code, found = self.problems(story=story, analysis=self.changed("| AC-02 | none |\n", "| AC-02 | none |\n| AC-03 | none |\n"))
         self.assertEqual(found, ["PERF-1 says a criterion of the story again, word for word"])
 
     def test_a_criterion_with_a_time_added_is_not_the_criterion(self):
@@ -504,7 +521,8 @@ class TheTables(Case):
                          "a row of the tester table cannot be read")
 
     def test_a_questions_row_that_cannot_be_read(self):
-        self.one_problem(ANALYSIS + "| PERF-1 What? |\n", "a row of the questions table cannot be read")
+        row = "| PERF-1 | What is the longest wait we accept? | the product owner |\n"
+        self.one_problem(self.changed(row, row + "| PERF-1 What? |\n"), "a row of the questions table cannot be read")
 
     def test_the_same_question_row_twice(self):
         row = "| PERF-1 | What is the longest wait we accept? | the product owner |\n"
@@ -529,15 +547,19 @@ class TheTables(Case):
                          "the questions table has no row for PERF-1")
 
     def test_a_question_for_an_entry_that_is_not_a_gap(self):
-        self.one_problem(ANALYSIS + "| PRIV-1 | Why? | the product owner |\n", "the questions table has a row for PRIV-1, which is not a NUMBER NOT KNOWN entry")
+        row = "| PERF-1 | What is the longest wait we accept? | the product owner |\n"
+        self.one_problem(self.changed(row, row + "| PRIV-1 | Why? | the product owner |\n"),
+                         "the questions table has a row for PRIV-1, which is not a NUMBER NOT KNOWN entry")
 
     def test_the_questions_section_missing(self):
-        self.one_problem(ANALYSIS[:ANALYSIS.index("## Questions for the owner")], "the section 'Questions for the owner' is not there")
+        text = ANALYSIS[:ANALYSIS.index("## Questions for the owner")] + ANALYSIS[ANALYSIS.index("## Tied to the story"):]
+        self.one_problem(text, "the section 'Questions for the owner' is not there")
 
     def test_removing_an_entry_leaves_its_rows_behind(self):
         text = ANALYSIS[:ANALYSIS.index("### PERF-1")] + ANALYSIS[ANALYSIS.index("## Privacy"):]
         code, found = self.problems(analysis=text)
-        self.assertEqual(len(found), 4, found)   # no entry; the count line; the tester row; the question row
+        # no entry; the count line; the tester row; the question row; the AC-01 row and the count line of the ties
+        self.assertEqual(len(found), 6, found)
 
     def test_a_reason_of_marks_only_or_of_letters_the_tool_cannot_count(self):
         old = "- Reason: The story takes no new personal data: a renewal uses the loan the member already has."
@@ -579,6 +601,61 @@ class WhatDoesNotShowOnThePage(Case):
     def test_an_entry_above_the_first_area(self):
         text = self.changed("## Performance\n", "### PERF-9 · REQUIREMENT\n\n- Requirement: It is fast.\n\n## Performance\n")
         self.one_problem(text, "above the first area heading")
+
+
+class TheTiesTable(Case):
+    ROW = "| AC-01 | PERF-1 |\n"
+    COUNT = "1 entry is tied to a criterion of the story. 1 is flagged NEW, because the story has nothing on it.\n"
+
+    def test_the_section_missing(self):
+        text = ANALYSIS[:ANALYSIS.index("## Tied to the story")]
+        self.one_problem(text, "the section 'Tied to the story' is not there")
+
+    def test_a_criterion_with_no_row(self):
+        self.one_problem(self.changed("| AC-02 | none |\n", ""), "the ties table has no row for AC-02")
+
+    def test_no_row_for_new(self):
+        self.one_problem(self.changed("| NEW | PRIV-1 |\n", ""), "the ties table has no row for NEW")
+
+    def test_a_row_that_names_another_entry(self):
+        self.one_problem(self.changed(self.ROW, "| AC-01 | PRIV-1 |\n"), "the ties table disagrees with the entries on AC-01")
+
+    def test_a_row_that_leaves_an_entry_out(self):
+        self.one_problem(self.changed(self.ROW, "| AC-01 | none |\n"), "the ties table disagrees with the entries on AC-01")
+
+    def test_none_where_an_entry_is_tied(self):
+        self.one_problem(self.changed("| AC-02 | none |", "| AC-02 | PERF-1 |"), "the ties table disagrees with the entries on AC-02")
+
+    def test_a_row_for_a_criterion_the_story_does_not_have(self):
+        self.one_problem(self.changed(self.ROW, self.ROW + "| AC-09 | none |\n"), "the ties table has a row for AC-09, and the story has no AC-09")
+
+    def test_the_same_row_twice(self):
+        self.one_problem(self.changed(self.ROW, self.ROW * 2), "the ties table has AC-01 twice")
+
+    def test_a_row_that_cannot_be_read(self):
+        self.one_problem(self.changed(self.ROW, self.ROW + "| AC-01 PERF-1 |\n"), "a row of the ties table cannot be read")
+
+    def test_the_count_line_with_other_numbers(self):
+        self.one_problem(self.changed(self.COUNT, self.COUNT.replace("1 entry is", "2 entries are")), "is not there once with the numbers of the entries: 1 and 1")
+        self.one_problem(self.changed(self.COUNT, self.COUNT.replace("1 is flagged", "0 are flagged")), "is not there once with the numbers of the entries: 1 and 1")
+
+    def test_the_count_line_missing_or_twice(self):
+        self.one_problem(self.changed(self.COUNT, ""), "is not there once")
+        self.one_problem(self.changed(self.COUNT, self.COUNT * 2), "is not there once")
+        self.one_problem(self.changed(self.COUNT, self.COUNT + "9 entries are tied to a criterion of the story, more or less.\n"), "is not there once")
+
+    def test_an_entry_tied_to_two_criteria_is_in_both_rows(self):
+        text = self.changed("- Tied to: AC-01", "- Tied to: AC-01, AC-02").replace("| AC-02 | none |", "| AC-02 | PERF-1 |")
+        code, found = self.problems(analysis=text)
+        self.assertEqual((code, found), (0, []))
+
+    def test_entries_are_listed_in_the_order_of_the_analysis(self):
+        text = self.changed("- Tied to: NEW", "- Tied to: AC-01").replace(self.ROW, "| AC-01 | PRIV-1, PERF-1 |\n")
+        text = text.replace("| NEW | PRIV-1 |", "| NEW | none |").replace(self.COUNT, "2 entries are tied to a criterion of the story. 0 are flagged NEW, because the story has nothing on them.\n")
+        self.one_problem(text, "the ties table disagrees with the entries on AC-01")
+
+    def test_a_not_applicable_entry_is_in_no_row(self):
+        self.one_problem(self.changed("| NEW | PRIV-1 |", "| NEW | PRIV-1, PRIV-2 |"), "the ties table disagrees with the entries on NEW")
 
 
 class Refused(Case):

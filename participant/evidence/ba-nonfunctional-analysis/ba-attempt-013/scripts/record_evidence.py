@@ -13,7 +13,7 @@ Each numbered check says where its answer comes from:
   [by hand]       agreed with the participant before the tool was written, and written here as words and numbers
   [counted again] counted by plain text search, without the tool, after two readers' corrections changed the
                   analysis. Not a prediction: the tool had printed the same numbers while the corrections were made
-  [by hand, late] the answer first agreed was wrong; it was corrected after the tool ran, and the check says how
+  [by hand, late] the answer first agreed was wrong, or the analysis has changed since; the check says how
   [tool's words]  what the tool printed, compared with something named in the check
   [the files]     read from the files by this script, with its own few lines
 
@@ -95,12 +95,16 @@ def copies(text):
           "the line 'A tester verifies N. Someone else verifies M.' is not there once with the numbers of the entries: 17 and 10",
           "the tester table has a row for SUP-1, which is not an entry a person verifies",
           "the tester table has a row for SUP-2, which is not an entry a person verifies",
-          "the tester table has a row for SUP-3, which is not an entry a person verifies"]),
+          "the tester table has a row for SUP-3, which is not an entry a person verifies",
+          "the line 'N entries are tied to a criterion of the story. M are flagged NEW, because the story has nothing "
+          "on them.' is not there once with the numbers of the entries: 15 and 12",
+          "the ties table disagrees with the entries on AC-08",
+          "the ties table disagrees with the entries on NEW"]),
         ("the See line of SEC-3 is removed.", once(text, see3.group(0), see3.group(1)), ["SEC-3 has no See line"]),
         ("in PERF-2, [not known] is replaced by 5.", once(text, "within [not known] minutes", "within 5 minutes"),
          ["PERF-2 is marked NUMBER NOT KNOWN and its Requirement line has no gap, [not known]"]),
         ("ACC-1 is tied to AC-12.", once(text, "- Tied to: AC-01\n- Tester verifies: yes\n\n### ACC-2", "- Tied to: AC-12\n- Tester verifies: yes\n\n### ACC-2"),
-         ["ACC-1 is tied to AC-12, and the story has no AC-12"]),
+         ["ACC-1 is tied to AC-12, and the story has no AC-12", "the ties table disagrees with the entries on AC-01"]),
         ("the See line of AVAIL-2 is changed to: The page is reliable.", once(text, see_avail, "- See: The page is reliable."),
          ["AVAIL-2 has a vague word in its See line: reliable"]),
         ("the reason of AUD-3 is changed to: Out of scope.", once(text, reason, "- Reason: Out of scope."),
@@ -157,6 +161,16 @@ def main(argv):
     areas = re.findall(r"^\| [A-Z]+ \| ([A-Z][a-z]+) \|", checklist, re.M)
     log.check("the files", "the checklist's own table names 7 areas, and the analysis has a heading for each, in that order",
               len(areas) == 7 and [h for h in re.findall(r"^## (.+)$", text, re.M) if h in areas] == areas)
+    ties = text[text.index("## Tied to the story"):text.index("## Found on the way")]
+    named = {row[0]: row[1].split(", ") for row in re.findall(r"^\| (AC-[0-9]{2}|NEW) \| (.+) \|$", ties, re.M)}
+    lines_tied = re.findall(r"^### (\S+) · .*\n\n(?:- .*\n)*?- Tied to: (.+)$", text, re.M)
+    log.check("the files", "the table 'Tied to the story', written from a plain text search before the tool could read it, "
+              "has a row for each of the 8 criteria and one for NEW, and names each entry under exactly the criteria "
+              "of its own Tied to line: 30 entries, 35 places",
+              sorted(named) == ["AC-%02d" % n for n in range(1, 9)] + ["NEW"] and len(lines_tied) == 30
+              and sum(len(parts.split(", ")) for _, parts in lines_tied) == 35
+              and all(entry in named[part] for entry, parts in lines_tied for part in parts.split(", "))
+              and sum(len([e for e in row if e != "none"]) for row in named.values()) == 35)
     owners = set(re.findall(r"^- Owner: (.+)$", text, re.M))
     log.check("the files", "every owner is written in the form of a role, 'the ...'. The owners are: %s. Whether one "
               "is a person's name is for a reader to judge; this script cannot" % ", ".join(sorted(owners)),
@@ -190,10 +204,15 @@ def main(argv):
         last = "CHECK FAILED. %d problem%s." % (len(wanted), "" if len(wanted) == 1 else "s")
         good = found == wanted and code == 2 and out.endswith("\n" + last + "\n")
         if number == 1:
-            log.check("by hand, late", "copy 1 fails with 5 problems: the area has no entry, and the tester table and its count "
-                      "line no longer fit. The answer agreed by hand before the tool ran was 1 problem. That answer was wrong: "
-                      "it forgot the table. The tool was not changed for it. (It was 4 problems when the area had two "
-                      "entries; it has three since the readers' corrections)", good)
+            log.check("by hand, late", "copy 1 fails with 8 problems: the area has no entry, and the tester table, the ties "
+                      "table and their count lines no longer fit. The answer agreed by hand before the tool ran was 1 "
+                      "problem. That answer was wrong: it forgot the tables. The tool was not changed for it. (It was 4 "
+                      "problems at first, 5 after the readers' corrections, and 8 since the ties table was added after "
+                      "the review; the assistant said 8 before running it)", good)
+        elif number == 4:
+            log.check("by hand, late", "copy 4 fails with 2 problems: the tie to a criterion the story does not have, which is the "
+                      "one agreed by hand, and the row of the ties table that still names the entry. The second is "
+                      "there since the ties table was added after the review; the assistant said 2 before running it", good)
         else:
             log.check("by hand", "copy %d fails with exactly 1 problem, the one agreed by hand. In the tool's words, which were not agreed: %s" % (number, wanted[0]), good)
     log.check("tool's words", "none of the seven copies passes, and none ends with a line that says PASSED",

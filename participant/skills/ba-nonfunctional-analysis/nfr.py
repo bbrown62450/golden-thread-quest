@@ -24,7 +24,8 @@ FIELDS = {
     "NUMBER NOT KNOWN": ("Requirement", "Question", "Owner", "Tied to", "Tester verifies"),
     "NOT APPLICABLE": ("Reason",),
 }
-CLOSING = ("For the tester", "Questions for the owner", "Found on the way, and not a quality requirement")
+TIES = "Tied to the story"
+CLOSING = ("For the tester", "Questions for the owner", "Found on the way, and not a quality requirement", TIES)
 REASON_WORDS = 8     # a reason with fewer different words than this cannot name something about the story
 
 CRITERION = re.compile(r"^\| (AC-[0-9]{2}) \| (\S.*?) \|$")
@@ -37,6 +38,9 @@ QUESTION_ROW = re.compile(r"^\| ([A-Z]{2,6}-[0-9]{1,2}) \| (\S.*?) \| (\S.*?) \|
 BESIDE_GAP = re.compile(r"[0-9][^\s\[]*\s*\[not known\]|\[not known\]\s*[0-9]")
 ROLE_WORD = r"(?:[a-z][a-z'-]*|[A-Z]{2,5})"     # a word in small letters, or an abbreviation such as QA
 OWNER = re.compile(r"^the %s(?: %s){0,5}$" % (ROLE_WORD, ROLE_WORD))
+TIES_ROW = re.compile(r"^\| (AC-[0-9]{2}|NEW) \| (\S.*?) \|$")
+TIES_LINE = re.compile(r"^([0-9]+) entr(?:y is|ies are) tied to a criterion of the story\. "
+                       r"([0-9]+) (?:is|are) flagged NEW, because the story has nothing on (?:it|them)\.$")
 COUNT_LINE = re.compile(r"^A tester verifies ([0-9]+)\. Someone else verifies ([0-9]+)\.$")
 
 
@@ -292,6 +296,42 @@ def check_tables(sections, flat, problems):
                 problems.append((rows[name][0], "the questions table has a row for %s, which is not a NUMBER NOT KNOWN entry" % name))
 
 
+def check_ties(sections, flat, criteria, problems):
+    """The closing table that gathers every Tied to line: one row for each criterion of the story, one for NEW."""
+    if TIES not in sections:
+        problems.append((0, "the section '%s' is not there" % TIES))
+        return
+    start, body = sections[TIES]
+    tied = [e for e in flat if e.kind != "NOT APPLICABLE" and e.fields.get("Tied to")]
+    want = {name: [e.id for e in tied if name in e.fields["Tied to"].split(", ")] for name in list(criteria) + ["NEW"]}
+    rows = {}
+    for at, line in body:
+        if not line.startswith("|") or line == "| Criterion | Entries tied to it |" or line.startswith("|---"):
+            continue
+        match = TIES_ROW.match(line)
+        if not match:
+            problems.append((at, "a row of the ties table cannot be read"))
+        elif match.group(1) in rows:
+            problems.append((at, "the ties table has %s twice" % match.group(1)))
+        else:
+            rows[match.group(1)] = (at, match.group(2))
+    for name in want:
+        if name not in rows:
+            problems.append((start, "the ties table has no row for %s" % name))
+        elif rows[name][1] != (", ".join(want[name]) or "none"):
+            problems.append((rows[name][0], "the ties table disagrees with the entries on %s" % name))
+    for name in rows:
+        if name not in want:
+            problems.append((rows[name][0], "the ties table has a row for %s, and the story has no %s" % (name, name)))
+    new = len(want["NEW"])
+    said = [line for at, line in body if "tied to a criterion of the story" in line]
+    counts = [TIES_LINE.match(line) for line in said if TIES_LINE.match(line)]
+    if len(said) != 1 or len(counts) != 1 or (int(counts[0].group(1)), int(counts[0].group(2))) != (len(tied) - new, new):
+        problems.append((start, "the line 'N entries are tied to a criterion of the story. M are flagged NEW, because the "
+                         "story has nothing on them.' is not there once with the numbers of the entries: %d and %d"
+                         % (len(tied) - new, new)))
+
+
 def check(criteria, areas, vague, lines):
     sections, entries, problems = parse(lines, areas)
     flat = []
@@ -313,6 +353,7 @@ def check(criteria, areas, vague, lines):
         for entry in entries.get(name, []):
             problems.append((entry.line, "%s is under '%s', which is not an area" % (entry.id, name)))
     check_tables(sections, flat, problems)
+    check_ties(sections, flat, criteria, problems)
     problems.sort(key=lambda p: p[0])
     return entries, flat, problems
 

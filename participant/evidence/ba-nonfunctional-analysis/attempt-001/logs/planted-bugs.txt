@@ -1,11 +1,11 @@
 Planted bugs: does the test set of the quality-analysis check notice each one?
-nfr.py sha256 ddb6f6a18625109d7b07f836dbeee1d5502b0809841845b4f8468b9e4f03b70d.
-tests/test_nfr.py sha256 d727f93c8dd15b441ed6659eaa476864cf8e98b407175d045fc8fe28fdf5a159.
+nfr.py sha256 f2c149ec8308b5c3dfe4ae67237c7bebfb519aa5e75f35e32325a0a8adb868dc.
+tests/test_nfr.py sha256 a1288aa8d9c32eee89c370e45e3861ff8c53587c25615879c1596adb358f9cfe.
 Each bug is planted in a copy of the skill in a temporary folder. The real skill is not changed. Nothing is contacted.
 'by a stated fact' counts the failing tests that compare what the tool did with a fact written in the test,
 and that got as far as the comparison. A test that stopped with an error in the broken copy is not counted.
 
-  With no bug planted: every test passes (Ran 123 tests: OK)
+  With no bug planted: every test passes (Ran 137 tests: OK)
     1. an area with no heading is accepted: noticed by 3 test(s), 3 of them by a stated fact
     2. an area with a heading and no entry is accepted: noticed by 3 test(s), 3 of them by a stated fact
     3. a heading that is not an area is accepted: noticed by 2 test(s), 2 of them by a stated fact
@@ -15,8 +15,8 @@ and that got as far as the comparison. A test that stopped with an error in the 
     7. an entry under a closing section is accepted: noticed by 1 test(s), 1 of them by a stated fact
     8. a heading with an unknown kind is passed over in silence: noticed by 6 test(s), 6 of them by a stated fact
     9. a kind in small letters is read: noticed by 1 test(s), 1 of them by a stated fact
-   10. a requirement needs no See line: noticed by 74 test(s), 74 of them by a stated fact
-   11. a requirement needs no Do line: noticed by 74 test(s), 74 of them by a stated fact
+   10. a requirement needs no See line: noticed by 86 test(s), 86 of them by a stated fact
+   11. a requirement needs no Do line: noticed by 86 test(s), 86 of them by a stated fact
    12. a missing line is accepted: noticed by 8 test(s), 8 of them by a stated fact
    13. an empty line is accepted: noticed by 2 test(s), 2 of them by a stated fact
    14. a line the kind does not take is accepted: noticed by 2 test(s), 2 of them by a stated fact
@@ -37,12 +37,12 @@ and that got as far as the comparison. A test that stopped with an error in the 
    29. the same word said eight times is a reason: noticed by 1 test(s), 1 of them by a stated fact
    30. a reason of seven words is enough: noticed by 1 test(s), 1 of them by a stated fact
    31. a reason needs nine words: noticed by 1 test(s), 1 of them by a stated fact
-   32. a not-applicable needs no Reason line: noticed by 73 test(s), 73 of them by a stated fact
+   32. a not-applicable needs no Reason line: noticed by 85 test(s), 85 of them by a stated fact
    33. a number typed into the gap is accepted: noticed by 2 test(s), 2 of them by a stated fact
    34. a gap in a requirement is accepted: noticed by 1 test(s), 1 of them by a stated fact
    35. a gap in a requirement is looked for in its Requirement line only: noticed by 1 test(s), 1 of them by a stated fact
-   36. a gap needs no Question line: noticed by 73 test(s), 73 of them by a stated fact
-   37. a gap needs no Owner line: noticed by 74 test(s), 74 of them by a stated fact
+   36. a gap needs no Question line: noticed by 85 test(s), 85 of them by a stated fact
+   37. a gap needs no Owner line: noticed by 86 test(s), 86 of them by a stated fact
    38. a question need not ask: noticed by 2 test(s), 2 of them by a stated fact
    39. an owner may be a name: noticed by 3 test(s), 3 of them by a stated fact
    40. an owner may be written with capitals: noticed by 2 test(s), 2 of them by a stated fact
@@ -74,7 +74,7 @@ and that got as far as the comparison. A test that stopped with an error in the 
    66. a question too many in the table is accepted: noticed by 3 test(s), 3 of them by a stated fact
    67. the questions section may be missing: noticed by 1 test(s), 1 of them by a stated fact
    68. the count of what a tester verifies is the count of all: noticed by 2 test(s), 2 of them by a stated fact
-   69. problems give exit code 0: noticed by 54 test(s), 54 of them by a stated fact
+   69. problems give exit code 0: noticed by 63 test(s), 63 of them by a stated fact
    70. a pass is printed whatever was found: noticed by 1 test(s), 1 of them by a stated fact
    71. what the check cannot tell is said only on a pass: noticed by 1 test(s), 1 of them by a stated fact
    72. all problems are printed, however many: noticed by 1 test(s), 1 of them by a stated fact
@@ -111,8 +111,19 @@ and that got as far as the comparison. A test that stopped with an error in the 
   103. an entry number may start with 0: noticed by 1 test(s), 1 of them by a stated fact
   104. a criterion of three digits is accepted: noticed by 1 test(s), 1 of them by a stated fact
   105. two areas may share a name: noticed by 1 test(s), 1 of them by a stated fact
-  106. a fault in the tool ends in a Python error: noticed by 1 test(s), but only because the broken copy stops with an error
+  106. the ties section may be missing: noticed by 1 test(s), 1 of them by a stated fact
+  107. a criterion with no row in the ties table is accepted: noticed by 2 test(s), 2 of them by a stated fact
+  108. a ties row is not compared with the entries: noticed by 9 test(s), 9 of them by a stated fact
+  109. a ties row for a criterion the story lacks is accepted: noticed by 1 test(s), 1 of them by a stated fact
+  110. the same ties row twice is accepted: noticed by 1 test(s), 1 of them by a stated fact
+  111. a ties row that cannot be read is passed over: noticed by 1 test(s), 1 of them by a stated fact
+  112. the ties count line is not compared: noticed by 2 test(s), 2 of them by a stated fact
+  113. the ties count line may be there twice: noticed by 1 test(s), 1 of them by a stated fact
+  114. the ties count of NEW is not compared: noticed by 1 test(s), 1 of them by a stated fact
+  115. a not-applicable entry is counted among the ties: noticed by 105 test(s), 105 of them by a stated fact
+  116. an entry tied to two criteria is in the first row only: noticed by 3 test(s), 3 of them by a stated fact
+  117. a fault in the tool ends in a Python error: noticed by 1 test(s), but only because the broken copy stops with an error
 
-106 bugs planted. Noticed: 106. Not noticed, or not planted: 0.
+117 bugs planted. Noticed: 117. Not noticed, or not planted: 0.
 Noticed only because the broken copy stops with an error, so that no test reaches its comparison: 1.
-What this shows: for these 106 ways of breaking the program, a test fails. It does not show that no other way exists.
+What this shows: for these 117 ways of breaking the program, a test fails. It does not show that no other way exists.

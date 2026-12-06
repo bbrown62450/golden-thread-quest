@@ -14,7 +14,7 @@ The other three required files are in `participant/context/nfr/`:
 |---|---|
 | `story.md` | the made-up story, with its 8 numbered criteria |
 | `checklist.md` | the seven areas, the three kinds of entry, and the list of vague words |
-| `analysis.md` | the analysis: 31 entries, and two closing tables made from them |
+| `analysis.md` | the analysis: 31 entries, and three closing tables made from them |
 
 The check tool, its page and its tests are in `participant/skills/ba-nonfunctional-analysis/`.
 

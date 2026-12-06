@@ -103,6 +103,20 @@ test_the_tester_section_missing (tests.test_nfr.TheTables) ... ok
 test_the_tester_table_gives_the_wrong_kind (tests.test_nfr.TheTables) ... ok
 test_the_tester_table_names_another_person (tests.test_nfr.TheTables) ... ok
 test_the_tester_table_says_yes_where_the_entry_says_no (tests.test_nfr.TheTables) ... ok
+test_a_criterion_with_no_row (tests.test_nfr.TheTiesTable) ... ok
+test_a_not_applicable_entry_is_in_no_row (tests.test_nfr.TheTiesTable) ... ok
+test_a_row_for_a_criterion_the_story_does_not_have (tests.test_nfr.TheTiesTable) ... ok
+test_a_row_that_cannot_be_read (tests.test_nfr.TheTiesTable) ... ok
+test_a_row_that_leaves_an_entry_out (tests.test_nfr.TheTiesTable) ... ok
+test_a_row_that_names_another_entry (tests.test_nfr.TheTiesTable) ... ok
+test_an_entry_tied_to_two_criteria_is_in_both_rows (tests.test_nfr.TheTiesTable) ... ok
+test_entries_are_listed_in_the_order_of_the_analysis (tests.test_nfr.TheTiesTable) ... ok
+test_no_row_for_new (tests.test_nfr.TheTiesTable) ... ok
+test_none_where_an_entry_is_tied (tests.test_nfr.TheTiesTable) ... ok
+test_the_count_line_missing_or_twice (tests.test_nfr.TheTiesTable) ... ok
+test_the_count_line_with_other_numbers (tests.test_nfr.TheTiesTable) ... ok
+test_the_same_row_twice (tests.test_nfr.TheTiesTable) ... ok
+test_the_section_missing (tests.test_nfr.TheTiesTable) ... ok
 test_a_criterion_the_story_does_not_have (tests.test_nfr.Ties) ... ok
 test_neither_new_nor_a_criterion (tests.test_nfr.Ties) ... ok
 test_the_second_criterion_is_looked_up_too (tests.test_nfr.Ties) ... ok
@@ -125,6 +139,6 @@ test_code_in_a_line_is_allowed (tests.test_nfr.WhatDoesNotShowOnThePage) ... ok
 test_no_without_saying_who (tests.test_nfr.WhoVerifies) ... ok
 
 ----------------------------------------------------------------------
-Ran 123 tests in (time not kept)
+Ran 137 tests in (time not kept)
 
 OK

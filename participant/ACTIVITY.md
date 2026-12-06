@@ -740,3 +740,8 @@ Every change this application made to your files, newest last.
 - `2026-12-06T21:27:22Z` Review of ba-gwt-examples: approved by Claude (automated reviewer).
 - `2026-12-06T21:43:46Z` Review of ba-meeting-to-backlog: approved by Claude (automated reviewer).
 - `2026-12-06T21:55:57Z` Review of ba-nonfunctional-analysis: needs_changes by Claude (automated reviewer).
+- `2026-12-06T22:11:01Z` ba-nonfunctional-analysis: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-06T22:17:46Z` ba-nonfunctional-analysis: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-06T22:18:45Z` ba-nonfunctional-analysis: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-06T22:20:50Z` ba-nonfunctional-analysis: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-06T22:20:50Z` Submitted ba-nonfunctional-analysis for review as submission-20261206222049-8f1208.

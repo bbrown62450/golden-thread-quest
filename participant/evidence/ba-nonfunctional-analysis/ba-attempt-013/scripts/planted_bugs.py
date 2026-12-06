@@ -136,6 +136,17 @@ BUGS = [
     ("an entry number may start with 0", "-([1-9][0-9]?) · (.+)$", "-([0-9][0-9]?) · (.+)$"),
     ("a criterion of three digits is accepted", 'AC = re.compile(r"^AC-[0-9]{2}$")', 'AC = re.compile(r"^AC-[0-9]{2,3}$")'),
     ("two areas may share a name", " or match.group(2) in [a[1] for a in areas]:", ":"),
+    ("the ties section may be missing", "    if TIES not in sections:\n        problems.append(", "    if TIES not in sections:\n        (lambda *a: None)("),
+    ("a criterion with no row in the ties table is accepted", '            problems.append((start, "the ties table has no row for %s" % name))\n', "            pass\n"),
+    ("a ties row is not compared with the entries", '        elif rows[name][1] != (", ".join(want[name]) or "none"):\n', "        elif False:\n"),
+    ("a ties row for a criterion the story lacks is accepted", '            problems.append((rows[name][0], "the ties table has a row for %s, and the story has no %s" % (name, name)))\n', "            pass\n"),
+    ("the same ties row twice is accepted", '            problems.append((at, "the ties table has %s twice" % match.group(1)))\n', "            pass\n"),
+    ("a ties row that cannot be read is passed over", '            problems.append((at, "a row of the ties table cannot be read"))\n', "            pass\n"),
+    ("the ties count line is not compared", "(int(counts[0].group(1)), int(counts[0].group(2))) != (len(tied) - new, new):", "False:"),
+    ("the ties count line may be there twice", '    if len(said) != 1 or len(counts) != 1 or (int(counts[0].group(1)), int(counts[0].group(2))) != (len(tied) - new, new):', '    if len(counts) < 1 or (int(counts[0].group(1)), int(counts[0].group(2))) != (len(tied) - new, new):'),
+    ("the ties count of NEW is not compared", "!= (len(tied) - new, new):", "[:1] != (len(tied) - new,):"),
+    ("a not-applicable entry is counted among the ties", '    tied = [e for e in flat if e.kind != "NOT APPLICABLE" and e.fields.get("Tied to")]\n    want', '    tied = [e for e in flat if e.fields.get("Tied to") or e.kind == "NOT APPLICABLE"]\n    want'),
+    ("an entry tied to two criteria is in the first row only", 'if name in e.fields["Tied to"].split(", ")]', 'if name == e.fields["Tied to"].split(", ")[0]]'),
     ("a fault in the tool ends in a Python error", "        except Exception as fault:  # the last net: one line, never a Python error\n", "        except KeyError as fault:\n"),
 ]
 
