@@ -1018,11 +1018,12 @@ attempts:
   quest_id: context-daily-plan
   quest_version: 1
   content_hash: sha256:8bbd0eef33e952814899c1edb3fe87321ad77e65d3a31058b229be7a1567dc1f
-  state: submitted
+  state: verified
   started_at: '2026-12-03T16:36:06Z'
-  updated_at: '2026-12-03T19:06:28Z'
+  updated_at: '2026-12-06T20:35:37Z'
   evidence_path: participant/evidence/context-daily-plan/context-attempt-010
   submission_id: submission-20261203190628-9451a9
+  review_id: review-20261206203537-097b63
 - attempt_id: context-attempt-011
   quest_id: context-local-notes-boundary
   quest_version: 1
@@ -1068,4 +1069,4 @@ attempts:
   updated_at: '2026-12-06T00:51:19Z'
   evidence_path: participant/evidence/ba-meeting-to-backlog/ba-attempt-012
   submission_id: submission-20261206005119-e2c381
-updated_at: '2026-12-06T20:22:58Z'
+updated_at: '2026-12-06T20:35:37Z'
