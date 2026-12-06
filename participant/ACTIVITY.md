@@ -725,3 +725,8 @@ Every change this application made to your files, newest last.
 - `2026-12-06T00:49:49Z` ba-meeting-to-backlog: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-06T00:51:19Z` ba-meeting-to-backlog: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-06T00:51:19Z` Submitted ba-meeting-to-backlog for review as submission-20261206005119-e2c381.
+- `2026-12-06T12:46:39Z` Started ba-nonfunctional-analysis as attempt ba-attempt-013.
+- `2026-12-06T20:26:15Z` ba-nonfunctional-analysis: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-06T20:28:32Z` ba-nonfunctional-analysis: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-06T20:31:52Z` ba-nonfunctional-analysis: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-06T20:31:52Z` Submitted ba-nonfunctional-analysis for review as submission-20261206203152-dcdbc0.
