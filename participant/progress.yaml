@@ -998,11 +998,12 @@ attempts:
   quest_id: github-reconciliation-report
   quest_version: 1
   content_hash: sha256:30b850ba54eb8d6db4f7911edeff746d723e3ba7d125b70f4ebb5067b17e7f29
-  state: submitted
+  state: verified
   started_at: '2026-12-03T01:43:32Z'
-  updated_at: '2026-12-03T15:00:07Z'
+  updated_at: '2026-12-06T20:09:19Z'
   evidence_path: participant/evidence/github-reconciliation-report/github-attempt-018
   submission_id: submission-20261203150007-d899af
+  review_id: review-20261206200919-d8a1cb
 - attempt_id: context-attempt-009
   quest_id: context-cross-system-duplicates
   quest_version: 1
@@ -1066,4 +1067,4 @@ attempts:
   updated_at: '2026-12-06T00:51:19Z'
   evidence_path: participant/evidence/ba-meeting-to-backlog/ba-attempt-012
   submission_id: submission-20261206005119-e2c381
-updated_at: '2026-12-06T18:51:08Z'
+updated_at: '2026-12-06T20:09:19Z'
