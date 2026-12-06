@@ -988,29 +988,32 @@ attempts:
   quest_id: github-pr-acceptance-review
   quest_version: 1
   content_hash: sha256:cdec8f205f0af49629d673d8601321241966edab18a2e334aaaa1f7f76822ea1
-  state: submitted
+  state: verified
   started_at: '2026-12-02T20:01:38Z'
-  updated_at: '2026-12-03T00:43:24Z'
+  updated_at: '2026-12-06T18:51:08Z'
   evidence_path: participant/evidence/github-pr-acceptance-review/github-attempt-017
   submission_id: submission-20261203004324-3af86b
+  review_id: review-20261206185108-a481a4
 - attempt_id: github-attempt-018
   quest_id: github-reconciliation-report
   quest_version: 1
   content_hash: sha256:30b850ba54eb8d6db4f7911edeff746d723e3ba7d125b70f4ebb5067b17e7f29
-  state: submitted
+  state: verified
   started_at: '2026-12-03T01:43:32Z'
-  updated_at: '2026-12-03T15:00:07Z'
+  updated_at: '2026-12-06T20:09:19Z'
   evidence_path: participant/evidence/github-reconciliation-report/github-attempt-018
   submission_id: submission-20261203150007-d899af
+  review_id: review-20261206200919-d8a1cb
 - attempt_id: context-attempt-009
   quest_id: context-cross-system-duplicates
   quest_version: 1
   content_hash: sha256:b1bb149a9ae109b48888e21d214f50ec1ee40e069843d838e0370bb489e35d9d
-  state: submitted
+  state: verified
   started_at: '2026-12-03T15:30:48Z'
-  updated_at: '2026-12-03T16:34:01Z'
+  updated_at: '2026-12-06T20:22:58Z'
   evidence_path: participant/evidence/context-cross-system-duplicates/context-attempt-009
   submission_id: submission-20261203163401-a994ed
+  review_id: review-20261206202258-29f58b
 - attempt_id: context-attempt-010
   quest_id: context-daily-plan
   quest_version: 1
