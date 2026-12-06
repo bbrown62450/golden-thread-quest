@@ -1078,9 +1078,10 @@ attempts:
   quest_id: ba-nonfunctional-analysis
   quest_version: 1
   content_hash: sha256:47278c8184127c7f028a2f5f76d7cf21dbba5b2148f0a59711353ece27963f1b
-  state: submitted
+  state: needs_changes
   started_at: '2026-12-06T12:46:39Z'
-  updated_at: '2026-12-06T20:31:52Z'
+  updated_at: '2026-12-06T21:55:57Z'
   evidence_path: participant/evidence/ba-nonfunctional-analysis/ba-attempt-013
   submission_id: submission-20261206203152-dcdbc0
-updated_at: '2026-12-06T21:43:46Z'
+  review_id: review-20261206215557-d89d8e
+updated_at: '2026-12-06T21:55:57Z'
