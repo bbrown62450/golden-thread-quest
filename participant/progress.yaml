@@ -1058,11 +1058,12 @@ attempts:
   quest_id: ba-gwt-examples
   quest_version: 1
   content_hash: sha256:85ac00f7d3a3c74b11bc86d6b13aaf963da2cbb58d5bd2e03b056b21a1ac90c8
-  state: submitted
+  state: verified
   started_at: '2026-12-04T15:28:08Z'
-  updated_at: '2026-12-05T14:07:53Z'
+  updated_at: '2026-12-06T21:27:22Z'
   evidence_path: participant/evidence/ba-gwt-examples/ba-attempt-011
   submission_id: submission-20261205140753-fded66
+  review_id: review-20261206212722-50e5ee
 - attempt_id: ba-attempt-012
   quest_id: ba-meeting-to-backlog
   quest_version: 1
@@ -1081,4 +1082,4 @@ attempts:
   updated_at: '2026-12-06T20:31:52Z'
   evidence_path: participant/evidence/ba-nonfunctional-analysis/ba-attempt-013
   submission_id: submission-20261206203152-dcdbc0
-updated_at: '2026-12-06T21:14:25Z'
+updated_at: '2026-12-06T21:27:22Z'
