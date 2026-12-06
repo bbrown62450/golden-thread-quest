@@ -720,3 +720,8 @@ Every change this application made to your files, newest last.
 - `2026-12-05T14:06:22Z` ba-gwt-examples: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-05T14:07:53Z` ba-gwt-examples: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-05T14:07:53Z` Submitted ba-gwt-examples for review as submission-20261205140753-fded66.
+- `2026-12-05T14:10:21Z` Started ba-meeting-to-backlog as attempt ba-attempt-012.
+- `2026-12-06T00:39:08Z` ba-meeting-to-backlog: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-06T00:49:49Z` ba-meeting-to-backlog: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-06T00:51:19Z` ba-meeting-to-backlog: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-06T00:51:19Z` Submitted ba-meeting-to-backlog for review as submission-20261206005119-e2c381.
