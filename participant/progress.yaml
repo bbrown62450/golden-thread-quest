@@ -1084,4 +1084,13 @@ attempts:
   evidence_path: participant/evidence/ba-nonfunctional-analysis/ba-attempt-013
   submission_id: submission-20261206222049-8f1208
   review_id: review-20261206223917-a27fb7
-updated_at: '2026-12-06T22:39:17Z'
+- attempt_id: scrum-attempt-006
+  quest_id: scrum-release-notes
+  quest_version: 1
+  content_hash: sha256:5878524010ac800f8acaee497c49faded9dd92ddedac423a95d0c4a7059f2e95
+  state: submitted
+  started_at: '2026-12-06T23:12:54Z'
+  updated_at: '2026-12-07T15:26:36Z'
+  evidence_path: participant/evidence/scrum-release-notes/scrum-attempt-006
+  submission_id: submission-20261207152636-26a558
+updated_at: '2026-12-07T15:26:36Z'
