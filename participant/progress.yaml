@@ -1094,4 +1094,13 @@ attempts:
   evidence_path: participant/evidence/scrum-release-notes/scrum-attempt-006
   submission_id: submission-20261207152636-26a558
   review_id: review-20261207153622-6c1743
-updated_at: '2026-12-07T15:36:22Z'
+- attempt_id: scrum-attempt-007
+  quest_id: scrum-retro-follow-through
+  quest_version: 1
+  content_hash: sha256:1040487bc19c9a2653dbddd6a713b369bd6b2c729691723c9aa8535273e2e97c
+  state: submitted
+  started_at: '2026-12-07T15:42:54Z'
+  updated_at: '2026-12-07T19:25:21Z'
+  evidence_path: participant/evidence/scrum-retro-follow-through/scrum-attempt-007
+  submission_id: submission-20261207192521-4425f0
+updated_at: '2026-12-07T19:25:21Z'
