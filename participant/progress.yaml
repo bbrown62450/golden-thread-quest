@@ -1118,9 +1118,10 @@ attempts:
   quest_id: scrum-stakeholder-summary
   quest_version: 1
   content_hash: sha256:d76e0b642bfbc5aaf5fbc3953702cdf2aa53cce35d02ae84ee21ed87931f5459
-  state: submitted
+  state: verified
   started_at: '2026-12-08T00:55:04Z'
-  updated_at: '2026-12-08T15:37:37Z'
+  updated_at: '2026-12-08T15:49:12Z'
   evidence_path: participant/evidence/scrum-stakeholder-summary/scrum-attempt-009
   submission_id: submission-20261208153737-1afe39
-updated_at: '2026-12-08T15:37:37Z'
+  review_id: review-20261208154912-ac5953
+updated_at: '2026-12-08T15:49:12Z'
