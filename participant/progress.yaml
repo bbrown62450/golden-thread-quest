@@ -1124,4 +1124,13 @@ attempts:
   evidence_path: participant/evidence/scrum-stakeholder-summary/scrum-attempt-009
   submission_id: submission-20261208153737-1afe39
   review_id: review-20261208154912-ac5953
-updated_at: '2026-12-08T15:49:12Z'
+- attempt_id: playwright-attempt-012
+  quest_id: playwright-api-assisted-test
+  quest_version: 1
+  content_hash: sha256:811a1b17b71e46aed9d70ec283fb3281cb5461ff7a6744777103258d7ec4ecda
+  state: submitted
+  started_at: '2026-12-08T15:55:00Z'
+  updated_at: '2026-12-08T18:21:27Z'
+  evidence_path: participant/evidence/playwright-api-assisted-test/playwright-attempt-012
+  submission_id: submission-20261208182127-02c54c
+updated_at: '2026-12-08T18:21:27Z'
