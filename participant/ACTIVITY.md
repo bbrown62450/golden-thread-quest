@@ -758,3 +758,8 @@ Every change this application made to your files, newest last.
 - `2026-12-07T19:25:21Z` scrum-retro-follow-through: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-07T19:25:21Z` Submitted scrum-retro-follow-through for review as submission-20261207192521-4425f0.
 - `2026-12-07T19:36:49Z` Review of scrum-retro-follow-through: approved by Claude (automated reviewer).
+- `2026-12-07T19:55:49Z` Started scrum-review-agenda as attempt scrum-attempt-008.
+- `2026-12-08T00:21:10Z` scrum-review-agenda: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-08T00:32:34Z` scrum-review-agenda: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-08T00:33:37Z` scrum-review-agenda: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-08T00:33:37Z` Submitted scrum-review-agenda for review as submission-20261208003337-d240a3.
