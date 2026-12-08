@@ -1108,9 +1108,10 @@ attempts:
   quest_id: scrum-review-agenda
   quest_version: 1
   content_hash: sha256:e307e721615a1efb202b21b073cee33bfc0cd0832ffa6654fcd5a91df5afaa9e
-  state: submitted
+  state: verified
   started_at: '2026-12-07T19:55:49Z'
-  updated_at: '2026-12-08T00:33:37Z'
+  updated_at: '2026-12-08T00:43:43Z'
   evidence_path: participant/evidence/scrum-review-agenda/scrum-attempt-008
   submission_id: submission-20261208003337-d240a3
-updated_at: '2026-12-08T00:33:37Z'
+  review_id: review-20261208004343-05afa1
+updated_at: '2026-12-08T00:43:43Z'
