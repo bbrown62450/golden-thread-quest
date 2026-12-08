@@ -1128,9 +1128,10 @@ attempts:
   quest_id: playwright-api-assisted-test
   quest_version: 1
   content_hash: sha256:811a1b17b71e46aed9d70ec283fb3281cb5461ff7a6744777103258d7ec4ecda
-  state: submitted
+  state: verified
   started_at: '2026-12-08T15:55:00Z'
-  updated_at: '2026-12-08T18:21:27Z'
+  updated_at: '2026-12-08T18:27:44Z'
   evidence_path: participant/evidence/playwright-api-assisted-test/playwright-attempt-012
   submission_id: submission-20261208182127-02c54c
-updated_at: '2026-12-08T18:21:27Z'
+  review_id: review-20261208182744-d49995
+updated_at: '2026-12-08T18:27:44Z'
