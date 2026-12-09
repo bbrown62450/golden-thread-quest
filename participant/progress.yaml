@@ -1158,9 +1158,10 @@ attempts:
   quest_id: playwright-high-value-rubric
   quest_version: 1
   content_hash: sha256:b58bff0f92370c7cfb7465549de009feac24b9d16f6ac75ffee1facd3f6fd414
-  state: submitted
+  state: verified
   started_at: '2026-12-09T16:52:02Z'
-  updated_at: '2026-12-09T20:10:19Z'
+  updated_at: '2026-12-09T20:24:33Z'
   evidence_path: participant/evidence/playwright-high-value-rubric/playwright-attempt-015
   submission_id: submission-20261209201019-2e402e
-updated_at: '2026-12-09T20:10:19Z'
+  review_id: review-20261209202433-a5f4a9
+updated_at: '2026-12-09T20:24:33Z'
