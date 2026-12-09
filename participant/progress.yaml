@@ -1144,4 +1144,13 @@ attempts:
   evidence_path: participant/evidence/playwright-coverage-report/playwright-attempt-013
   submission_id: submission-20261209123302-3bd944
   review_id: review-20261209123703-13147d
-updated_at: '2026-12-09T12:37:03Z'
+- attempt_id: playwright-attempt-014
+  quest_id: playwright-defect-ticket
+  quest_version: 1
+  content_hash: sha256:56f02ea514b283fc75f92eb95dca4357229080f8cae59d24327e2d162e9de4ee
+  state: submitted
+  started_at: '2026-12-09T12:41:21Z'
+  updated_at: '2026-12-09T16:33:31Z'
+  evidence_path: participant/evidence/playwright-defect-ticket/playwright-attempt-014
+  submission_id: submission-20261209163331-9f5d42
+updated_at: '2026-12-09T16:33:31Z'
