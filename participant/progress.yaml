@@ -1164,4 +1164,13 @@ attempts:
   evidence_path: participant/evidence/playwright-high-value-rubric/playwright-attempt-015
   submission_id: submission-20261209201019-2e402e
   review_id: review-20261209202433-a5f4a9
-updated_at: '2026-12-09T20:24:33Z'
+- attempt_id: playwright-attempt-016
+  quest_id: playwright-html-report
+  quest_version: 1
+  content_hash: sha256:2f5a8b61f35f5eef9ce41f70140a611b2c57a5728e306f79703d3abb74996e87
+  state: submitted
+  started_at: '2026-12-09T20:38:53Z'
+  updated_at: '2026-12-09T22:51:26Z'
+  evidence_path: participant/evidence/playwright-html-report/playwright-attempt-016
+  submission_id: submission-20261209225126-e990e2
+updated_at: '2026-12-09T22:51:26Z'
