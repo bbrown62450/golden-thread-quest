@@ -1184,4 +1184,13 @@ attempts:
   evidence_path: participant/evidence/playwright-multi-tag-run/playwright-attempt-017
   submission_id: submission-20261210013445-eeb0d4
   review_id: review-20261210014517-6a51ee
-updated_at: '2026-12-10T01:45:17Z'
+- attempt_id: playwright-attempt-018
+  quest_id: playwright-page-model
+  quest_version: 1
+  content_hash: sha256:3da6a870d684227d881ed6148b4a12ab413149f627a1cc6bf36f5cf22553a380
+  state: submitted
+  started_at: '2026-12-10T12:21:46Z'
+  updated_at: '2026-12-10T12:58:41Z'
+  evidence_path: participant/evidence/playwright-page-model/playwright-attempt-018
+  submission_id: submission-20261210125841-4dfd12
+updated_at: '2026-12-10T12:58:41Z'
