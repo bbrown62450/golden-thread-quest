@@ -1198,10 +1198,10 @@ attempts:
   quest_id: playwright-project-setup
   quest_version: 1
   content_hash: sha256:8c291b6df4a3cc56c115077ddb1a8f8014ac9637dcca056d46aa24d1a70821fc
-  state: submitted
+  state: verified
   started_at: '2026-12-10T13:00:49Z'
-  updated_at: '2026-12-10T15:54:11Z'
+  updated_at: '2026-12-10T15:57:57Z'
   evidence_path: participant/evidence/playwright-project-setup/playwright-attempt-019
   submission_id: submission-20261210155411-bdaa7e
-  review_id: review-20261210153432-56e080
-updated_at: '2026-12-10T15:54:11Z'
+  review_id: review-20261210155757-faa08f
+updated_at: '2026-12-10T15:57:57Z'
