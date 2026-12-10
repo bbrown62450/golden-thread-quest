@@ -817,3 +817,4 @@ Every change this application made to your files, newest last.
 - `2026-12-10T15:24:34Z` playwright-project-setup: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-10T15:25:40Z` playwright-project-setup: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-10T15:25:40Z` Submitted playwright-project-setup for review as submission-20261210152540-db615b.
+- `2026-12-10T15:34:32Z` Review of playwright-project-setup: needs_changes by Claude (automated reviewer).
