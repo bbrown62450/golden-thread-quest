@@ -14,11 +14,14 @@
 // fenced blocks marked bash under the heading "Quick start", in the order they appear. If
 // the document is wrong, this run fails.
 //
-// The fresh folder is made in the system's temporary folder, outside the repository. It
-// receives only the files Git keeps in this project folder, or would keep at the next
-// hand-in: no installed packages, no reports, no .env. Two of the commands download: the
-// install from the public npm registry, and Playwright's browser if this computer does not
-// already have that build.
+// The fresh folder is made in the system's temporary folder, outside the repository. Step 0
+// of the document is a real `git clone`. The document leaves two blanks in it, the
+// repository's address and the folder the clone makes; this tool fills them with this
+// repository on this computer. A clone holds only what is committed, so any file of this
+// project that has changed since the last commit is then copied over the clone, and the
+// record lists each one. Nothing else is carried across: no installed packages, no reports,
+// no .env. Two of the later commands download: the install from the public npm registry, and
+// Playwright's browser.
 //
 // The record is written only when the quick start ends in a passing smoke test and the text
 // names neither this computer nor its user.
@@ -46,14 +49,16 @@ const lines: string[] = [];
 const say = (text = "") => lines.push(text);
 const progress = (text: string) => console.error(`[clean-run] ${text}`);
 
-// ---- What the newcomer would receive -----------------------------------------------------
-function gitList(args: string[]) {
-  const out = execFileSync("git", ["-c", "core.quotepath=off", "ls-files", ...args, "--", "."], { cwd: project, encoding: "utf8" });
-  return out.split("\n").filter(Boolean);
-}
-const tracked = gitList([]);
-const waiting = gitList(["--others", "--exclude-standard"]);
-const files = [...tracked, ...waiting].filter((path) => existsSync(join(project, path))).sort();
+// ---- What has changed here since the last commit ------------------------------------------
+// A clone cannot contain these, so they are copied over it and named in the record.
+const projectInRepo = relative(repoRoot, project).split("\\").join("/");
+const commit = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: repoRoot, encoding: "utf8" }).trim();
+const branch = execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: repoRoot, encoding: "utf8" }).trim();
+const changed = execFileSync("git", ["-c", "core.quotepath=off", "status", "--porcelain", "--untracked-files=all", "--", "."], { cwd: project, encoding: "utf8" })
+  .split("\n")
+  .filter(Boolean)
+  .map((line) => ({ mark: line.slice(0, 2), path: line.slice(3).replace(/^.* -> /, "").slice(projectInRepo.length + 1) }))
+  .sort((a, b) => a.path.localeCompare(b.path));
 
 // ---- The commands, read from the document ------------------------------------------------
 const readme = readFileSync(join(project, "README.md"), "utf8");
@@ -67,9 +72,20 @@ if (commands.length === 0) {
   console.error("clean-run: the Quick start section has no fenced bash commands.");
   process.exit(1);
 }
+// Step 0 cannot be run as written: it has two blanks only the reader can fill.
+const ADDRESS_BLANK = "<the repository's address>";
+const FOLDER_BLANK = "<the folder it made>";
+const stepZero = [...section.matchAll(/^```text\n([\s\S]*?)\n```$/gm)].map((found) => found[1].trim().split("\n")).find((block) => block[0].startsWith("git clone "));
+if (!stepZero || stepZero.length !== 2 || stepZero[0] !== `git clone ${ADDRESS_BLANK}` || !stepZero[1].startsWith(`cd ${FOLDER_BLANK}/`)) {
+  console.error(`clean-run: the Quick start section has no step 0 of the form "git clone ${ADDRESS_BLANK}" then "cd ${FOLDER_BLANK}/...".`);
+  process.exit(1);
+}
 
 if (plan) {
-  console.log(`Files the fresh folder would receive: ${files.length} (${tracked.length} kept by Git, ${waiting.length} waiting for the next hand-in)`);
+  console.log(`Step 0, read from README.md with its two blanks:`);
+  stepZero.forEach((line) => console.log(`  0. ${line}`));
+  console.log(`Files changed here since the last commit, which would be copied over the clone: ${changed.length}`);
+  changed.forEach((one) => console.log(`     ${one.mark} ${one.path}`));
   console.log(`Commands read from README.md, section "Quick start": ${commands.length}`);
   commands.forEach((command, index) => console.log(`  ${index + 1}. ${command}`));
   console.log("Plan only: nothing was run.");
@@ -77,15 +93,11 @@ if (plan) {
 }
 
 // ---- The fresh folder --------------------------------------------------------------------
-// The project sits a few folders down, so that a setting that climbs three folders up (as
-// the settings file does when there is no .env) still lands inside the throwaway folder.
 const root = realpathSync(mkdtempSync(join(tmpdir(), "clean-checkout-")));
-const fresh = join(root, "work", "team", "repo", "playwright-project");
-mkdirSync(fresh, { recursive: true });
-for (const path of files) {
-  mkdirSync(dirname(join(fresh, path)), { recursive: true });
-  cpSync(join(project, path), join(fresh, path));
-}
+const work = join(root, "work");
+mkdirSync(work);
+const cloneName = repoRoot.split(/[\\/]/).pop()!;
+const fresh = join(work, stepZero[1].slice(3).replace(FOLDER_BLANK, cloneName));
 
 // Nothing from this session may steer the run: the newcomer has none of these set.
 const env: NodeJS.ProcessEnv = { ...process.env, NO_UPDATE_NOTIFIER: "1", npm_config_update_notifier: "false" };
@@ -104,6 +116,7 @@ env.PLAYWRIGHT_BROWSERS_PATH = coldBrowsers;
 
 const PRIVATE: [string, string][] = [
   [root, "<fresh>"],
+  [repoRoot, "<this repository, on this computer>"],
   [realpathSync(tmpdir()), "<tmp>"],
   [tmpdir(), "<tmp>"],
   [homedir(), "~"],
@@ -146,19 +159,52 @@ try {
   say();
   say(`Computer: ${platform()} ${release()} ${arch()}`);
   say(`Node: ${process.version}   npm: ${run("npm --version", {}, root).output.split("\n").pop()}`);
-  say(`Fresh folder: <fresh>/work/team/repo/playwright-project  (in the system's temporary folder, outside the repository)`);
-  say(`Files copied into it: ${files.length} (${tracked.length} kept by Git, ${waiting.length} waiting for the next hand-in)`);
-  const before = readdirSync(fresh);
-  say(`Before the first command it has: node_modules ${before.includes("node_modules") ? "YES" : "no"}, .env ${before.includes(".env") ? "YES" : "no"}, test-results ${before.includes("test-results") ? "YES" : "no"}`);
-  say(`Commands read from README.md, section "Quick start": ${commands.length}`);
+  say(`Git: ${run("git --version", {}, root).output}`);
+  say("Fresh folder: <fresh>/work, an empty folder in the system's temporary folder, outside the repository");
+  say(`Commands read from README.md, section "Quick start": step 0, then ${commands.length} more`);
   say("Set aside for the whole run, to stand in for a computer that has never done this:");
   say("  npm's saved packages  -> an empty folder, <fresh>/never-used/npm-cache");
   say("  downloaded browsers   -> an empty folder, <fresh>/never-used/browsers");
   say(`  Both empty before the first command: ${readdirSync(coldNpm).length === 0 && readdirSync(coldBrowsers).length === 0 ? "yes" : "NO"}`);
   say();
 
+  // ---- Step 0: a real clone ------------------------------------------------------------
+  say("STEP 0. Get the project");
+  say(`  As written:  ${stepZero[0]}`);
+  say(`               ${stepZero[1]}`);
+  say(`  The two blanks, filled in for this run: the address is this repository on this computer,`);
+  say(`  and the folder the clone made is ${cloneName}.`);
+  say();
+  progress("step 0: git clone");
+  const cloneCommand = stepZero[0].replace(ADDRESS_BLANK, JSON.stringify(repoRoot));
+  say(`  $ ${tidy(cloneCommand)}`);
+  const cloned = run(cloneCommand, {}, work);
+  show(cloned);
+  say(`  $ ${stepZero[1].replace(FOLDER_BLANK, cloneName)}`);
+  const arrived = cloned.code === 0 && existsSync(join(fresh, "package.json"));
+  say(`    ${arrived ? "(now in the project folder: it holds package.json)" : "FAILED: that folder is not there, or has no package.json"}`);
+  if (!arrived) throw new Error("step 0 did not produce the project folder");
+  const clonedAt = run("git rev-parse --short HEAD", {}, fresh).output;
+  say();
+  say(`  The clone is at commit ${clonedAt}, the last commit here (${commit === clonedAt ? "same" : "DIFFERENT"}).`);
+  say(`  A clone holds only what is committed. Files of this project changed since that commit,`);
+  say(`  copied over the clone so that the run tests the document as it now is: ${changed.length}`);
+  for (const one of changed) {
+    const from = join(project, one.path);
+    if (existsSync(from)) {
+      mkdirSync(dirname(join(fresh, one.path)), { recursive: true });
+      cpSync(from, join(fresh, one.path));
+    } else {
+      rmSync(join(fresh, one.path), { force: true });
+    }
+    say(`    ${one.mark.trim() === "??" ? "new    " : existsSync(from) ? "changed" : "removed"}  ${one.path}`);
+  }
+  const before = readdirSync(fresh);
+  say(`  Before step 1 the project folder has: node_modules ${before.includes("node_modules") ? "YES" : "no"}, .env ${before.includes(".env") ? "YES" : "no"}, test-results ${before.includes("test-results") ? "YES" : "no"}`);
+  say();
+
   // ---- Part A: the quick start, exactly as written ---------------------------------------
-  say("PART A. The quick start, as written");
+  say("PART A. Steps 1 to 6, as written");
   let reached = 0;
   let last: Result | undefined;
   for (const [index, command] of commands.entries()) {
@@ -176,7 +222,7 @@ try {
   }
   const passed = reached === commands.length && /\b1 passed\b/.test(last?.output ?? "");
   say();
-  say(`  Steps that ended with exit code 0: ${reached} of ${commands.length}.`);
+  say(`  Steps 1 to ${commands.length} that ended with exit code 0: ${reached} of ${commands.length}.`);
   say(`  Browser folders downloaded during the run: ${readdirSync(coldBrowsers).filter((name) => !name.startsWith(".")).sort().join(", ") || "(none)"}`);
   say(`  Smoke test: ${passed ? "PASSED (the last step printed \"1 passed\")" : "did NOT pass"}.`);
 
@@ -185,15 +231,21 @@ try {
     say();
     say("PART B. What the run left behind, as Git sees it in the fresh folder");
     progress("asking Git about what the run left behind");
-    run("git init -q", {}, fresh);
-    const status = run("git -c core.quotepath=off status --porcelain --ignored --untracked-files=normal", {}, fresh);
-    const ignored = status.output.split("\n").filter((line) => line.startsWith("!! ")).map((line) => line.slice(3));
-    const wouldKeep = run("git -c core.quotepath=off ls-files --others --exclude-standard", {}, fresh).output.split("\n").filter(Boolean);
-    const extra = wouldKeep.filter((path) => !files.includes(path));
+    // The fresh folder is a real clone, so Git is asked there. The files copied over the
+    // clone show up as changed or new, as they do here; anything else is something a run made.
+    const copied = new Set(changed.map((one) => one.path));
+    // Read raw, not through the tidying that the other commands get: the first two characters
+    // of each line are Git's marks, and the first may be a space.
+    const status = spawnSync("git", ["-c", "core.quotepath=off", "status", "--porcelain", "--ignored", "--untracked-files=all", "--", "."], { cwd: fresh, env, encoding: "utf8" })
+      .stdout.split("\n")
+      .filter(Boolean);
+    const inProject = (line: string) => line.slice(3).slice(projectInRepo.length + 1);
+    const ignored = [...new Set(status.filter((line) => line.startsWith("!! ")).map((line) => inProject(line).split("/")[0] + (inProject(line).includes("/") ? "/" : "")))].sort();
+    const notIgnored = status.filter((line) => !line.startsWith("!! ")).map(inProject);
+    const extra = notIgnored.filter((path) => !copied.has(path));
     say(`  Ignored by Git: ${ignored.length ? ignored.join(", ") : "(nothing)"}`);
-    say(`  Files Git would keep: ${wouldKeep.length}. Files copied in: ${files.length}.`);
-    say(`  Files Git would keep that were not copied in (things the run created): ${extra.length}${extra.length ? ` -> ${extra.join(", ")}` : ""}`);
-    rmSync(join(fresh, ".git"), { recursive: true, force: true });
+    say(`  Changed or new files Git sees there: ${notIgnored.length}. Files copied over the clone: ${changed.length}.`);
+    say(`  Of those Git sees, not among the copied ones (things the run created that Git would keep): ${extra.length}${extra.length ? ` -> ${extra.join(", ")}` : ""}`);
 
     // ---- Part C: broken on purpose -------------------------------------------------------
     say();
@@ -268,7 +320,7 @@ try {
     complete = again.code === 0 && /\b1 passed\b/.test(again.output) && readFileSync(envPath, "utf8") === goodEnv;
   }
   say();
-  say(complete ? "RESULT: the quick start reached a passing smoke test, and it passes again after the trials." : "RESULT: not complete.");
+  say(complete ? "RESULT: from a real clone, the quick start reached a passing smoke test, and it passes again after the trials." : "RESULT: not complete.");
 } finally {
   serverToStop?.kill();
   if (keep) progress(`kept: ${root}`);
@@ -279,7 +331,7 @@ try {
 const text = lines.join("\n") + "\n";
 process.stdout.write(text);
 
-const names = [hostname(), hostname().split(".")[0], userInfo().username, homedir(), tmpdir()].filter((one) => one && one.length > 2);
+const names = [hostname(), hostname().split(".")[0], userInfo().username, homedir(), tmpdir(), branch].filter((one) => one && one.length > 2);
 if (names.some((one) => text.includes(one))) {
   console.error("clean-run: the output names this computer or its user, so nothing was written.");
   process.exit(1);

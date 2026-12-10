@@ -28,14 +28,14 @@ Project folder: participant/tests/playwright
   ok    environment file for one machine: .env.local  <- rule ".env.*" (participant/tests/playwright/.gitignore line 35)
 
 2. No leftover is among the files Git keeps
-   Files Git already keeps in the project folder: 97
-   Files not yet kept that the next hand-in would add: 10
-  ok    107 files looked at, 0 are leftovers
+   Files Git already keeps in the project folder: 107
+   Files not yet kept that the next hand-in would add: 1
+  ok    108 files looked at, 0 are leftovers
 
 3. No logins in the project's files
    Scanner: the repository's own tools/secret_scan.py, over every file counted in part 2
-   Files handed to the scanner: 107. Files it read as text: 107.
-  ok    0 findings in 107 files
+   Files handed to the scanner: 108. Files it read as text: 108.
+  ok    0 findings in 108 files
 
 4. The checks can say no
   ok    not ignored, as it must not be: README.md

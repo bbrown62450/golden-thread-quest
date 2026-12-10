@@ -4,6 +4,7 @@
 // It reads only. It starts no application and no browser, installs nothing and changes no
 // file. The exit code is 0 when nothing is in the way, 1 otherwise.
 
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { connect } from "node:net";
@@ -49,6 +50,12 @@ console.log();
 // 1. Node
 if (atLeast(process.version, [22, 18, 0])) ok(`Node ${process.version} (22.18.0 or newer is needed)`);
 else stop(`Node ${process.version} is too old. 22.18.0 or newer is needed.`, "install a newer Node 22 from nodejs.org, then start again at step 1.");
+
+// Git fetched this folder in step 0. Nothing after that step needs it, so a missing Git is
+// worth saying but is not in the way of a test run.
+const git = spawnSync("git", ["--version"], { encoding: "utf8" });
+if (git.status === 0) ok(`${git.stdout.trim().replace(/^git version/, "Git")} (needed to fetch the project, not to run the tests)`);
+else note("Git was not found. The tests run without it; you need it to fetch updates and hand work in.");
 
 // 2. Packages, and that they are the pinned version
 const pinned = JSON.parse(readFileSync(join(project, "package.json"), "utf8")).devDependencies["@playwright/test"];

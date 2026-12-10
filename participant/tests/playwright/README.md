@@ -13,11 +13,17 @@ ten minutes, most of it waiting for two downloads.
 |---|---|---|---|
 | Node.js | 22.18.0 or newer (written with 22.23.5) | `node --version` | Older versions cannot run the `.mts` and `.ts` tools here |
 | npm | 10 or newer (written with 10.9.9) | `npm --version` | Comes with Node |
+| Git | 2 or newer (written with 2.50.1) | `git --version` | To fetch the project in step 0 |
 | An internet connection | | | Only for steps 2 and 3, which download |
 | About 500 MB of free disk | | | Mostly the browser |
 
-That is the whole list. You do **not** need Python, a database, an account anywhere, or a browser
-of your own: step 3 downloads the one the tests use.
+That is the whole list for the quick start below. For those steps you do **not** need Python, a
+database, an account anywhere, or a browser of your own: step 3 downloads the one the tests use.
+
+One thing outside the quick start needs more. The check that is run before work is handed in,
+`tools/project-setup-check.ts`, uses the repository's own secret scanner, which is a Python
+program. It needs the repository's Python set up as the repository's own guide describes, at
+`.venv` in the top folder. A newcomer does not need it to get the tests running.
 
 Two more things are installed for you by the steps below, at fixed versions:
 
@@ -31,7 +37,19 @@ Written and tried on macOS 26.6 (Apple silicon). Not tried on Windows or Linux; 
 
 ## Quick start
 
-Run these in order, from this folder.
+Run these in order. Step 0 is typed wherever you keep your projects; the rest are typed in the
+folder step 0 ends in.
+
+**0. Get the project**, and move into this folder. Your team gives you the repository's address.
+Put it, and the name of the folder the first command makes, where the two blanks are.
+
+```text
+git clone <the repository's address>
+cd <the folder it made>/participant/tests/playwright
+```
+
+You should see "Cloning into" and the folder's name. After the second command, `ls` shows this
+`README.md` and a `package.json`.
 
 **1. Check Node is new enough.** You need 22.18 or newer.
 
@@ -129,7 +147,8 @@ If a test ever needs one, the rule is the same as for the address:
 
 Before handing work in, `node tools/project-setup-check.ts --dry` scans every file Git would keep
 in this folder for anything shaped like a login, and checks that reports, traces and `.env` files
-are ignored.
+are ignored. That check is not part of the quick start. It needs Git and the repository's Python,
+as "What you need first" says.
 
 ## When the first run fails
 
@@ -141,16 +160,18 @@ If the check is clean and the test still fails, find the message below.
 
 | What you see | What it means | What to do |
 |---|---|---|
-| `npm error` and "can only install with an existing package-lock.json" | You are not in this folder | `cd` into the folder that holds `package.json`, then step 2 again |
+| "command not found: node" (or `npm`, or `git`) | It is not installed, or this terminal window has not loaded it | Open a new terminal window and try step 1 again. If it is still not found, install it: see "What you need first" |
+| `npm error` and "can only install with an existing package-lock.json" | You are not in this folder | The second command of step 0 again, then step 2 |
 | `npm error` mentioning the network or the registry | The download in step 2 could not reach npm | Check the connection, or your company's proxy settings, then step 2 again |
 | "Executable doesn't exist" and "npx playwright install" | The browser is not downloaded, or is for another Playwright version | Step 3 again |
 | "is already used, make sure that nothing is running on the port" | Something is already running at the address in `BASE_URL` | Stop it, or change the port in `BASE_URL`, or empty `APP_START` to test what is running |
 | "Timed out waiting" and "config.webServer" | The command in `APP_START` did not bring the application up in time | Run that command yourself in this folder and read what it prints |
-| "Process from config.webServer was not able to start", and the lines under it mention `serve-fixture` | There is no `.env`, or `BASE_URL` is empty, so the settings fell back to another application that needs more than this folder | Step 4 again |
+| "Process from config.webServer was not able to start", and the lines under it mention `serve-fixture` or `gtq` | There is no `.env`, or `BASE_URL` is empty, so the settings fell back to another application, which could not start | Step 4 again |
+| A wait of many seconds, a line "[WebServer] built ... page(s)", then the smoke test fails at the heading | The same cause. Here the other application did start, and the test opened the wrong one | Step 4 again |
 | "Process from config.webServer was not able to start", and the lines under it do not mention `serve-fixture` | The command in `APP_START` failed. The lines starting `[WebServer]` are what it printed | Correct `APP_START` in `.env`. The example has the working command |
 | "BASE_URL must be a full address" | A typing slip in `.env` | Write it like `http://127.0.0.1:4793` |
 | "net::ERR_CONNECTION_REFUSED" | `APP_START` is empty and nothing is running at `BASE_URL` | Start the application, or set `APP_START` |
-| The test ran and an `expect` failed | The setup works. The page is not what the test expects | Open the trace, below |
+| The test ran and an `expect` failed, with no "[WebServer] built" line | The setup works. The page is not what the test expects | Open the trace, below |
 
 A failed test leaves a trace: a recording of what the browser did. The failure message ends with
 the command to open it, which looks like this:

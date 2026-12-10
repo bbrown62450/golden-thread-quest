@@ -818,3 +818,8 @@ Every change this application made to your files, newest last.
 - `2026-12-10T15:25:40Z` playwright-project-setup: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-10T15:25:40Z` Submitted playwright-project-setup for review as submission-20261210152540-db615b.
 - `2026-12-10T15:34:32Z` Review of playwright-project-setup: needs_changes by Claude (automated reviewer).
+- `2026-12-10T15:50:20Z` playwright-project-setup: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-10T15:51:27Z` playwright-project-setup: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-10T15:53:00Z` playwright-project-setup: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-10T15:54:11Z` playwright-project-setup: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-10T15:54:11Z` Submitted playwright-project-setup for review as submission-20261210155411-bdaa7e.

@@ -19,7 +19,11 @@ runs on the newcomer's own computer and has no logins.
 | `participant/tests/playwright/tools/project-setup-check.ts` | The check that produced `logs/ignore-check.txt` |
 | `participant/tests/playwright/tools/clean-run.mts` | The tool that produced `logs/clean-run.txt` |
 | `participant/tests/playwright/tools/setup-check.mts` | The "check my setup" command |
-| `logs/clean-run.txt`, `logs/ignore-check.txt` | The two records |
+| `participant/tests/playwright/tools/settings-compare.mts` | The tool that produced `logs/settings-compare.txt` |
+| `participant/tests/playwright/tools/evidence-copy-check.mts` | The tool that produced `logs/copy-check.txt` |
+| `logs/clean-run.txt`, `logs/ignore-check.txt` | The two main records |
+| `logs/settings-compare.txt` | The changed settings file compared with the earlier one |
+| `logs/package-lock.json.txt`, `logs/copy-check.txt` | A copy of the lock file, and the record that copies match |
 
 The application's numbered attempt folder holds a copy of this folder, `attempt-001`.
 
@@ -59,20 +63,23 @@ From `participant/tests/playwright/README.md`:
 
     | Node.js | 22.18.0 or newer (written with 22.23.5) | `node --version` | Older versions cannot run the `.mts` and `.ts` tools here |
     | npm | 10 or newer (written with 10.9.9) | `npm --version` | Comes with Node |
+    | Git | 2 or newer (written with 2.50.1) | `git --version` | To fetch the project in step 0 |
     | Playwright (`@playwright/test`) | exactly 1.63.0, pinned in `package.json` and `package-lock.json` | step 2 |
 
-The list covers what the six steps need. It does not mention Git, which a newcomer needs to
-fetch the folder in the first place. See part 6.
+The list covers the quick start, step 0 included. The check run before work is handed in needs
+more, and the document now says so. See part 8.
 
 **Criterion 2: following the document on a clean checkout reaches a passing smoke test.**
 From `logs/clean-run.txt`:
 
       Both empty before the first command: yes
-      Steps that ended with exit code 0: 6 of 6.
+        Cloning into 'golden-thread-quest'...
+      The clone is at commit a07cdb9, the last commit here (same).
+      Steps 1 to 6 that ended with exit code 0: 6 of 6.
       Smoke test: PASSED (the last step printed "1 passed").
 
 The tool has no list of steps of its own. It reads the commands out of the README's quick start
-and runs exactly those, in a new folder outside the repository.
+and runs exactly those. Step 0 is a real `git clone` into a new folder outside the repository.
 
 **Criterion 3: the target URL comes from configuration, not from test code.**
 From `participant/tests/playwright/smoke.spec.ts`:
@@ -88,7 +95,7 @@ The assistant also searched all 15 test files in the folder for an address. None
 **Criterion 4: credentials come from the environment and appear nowhere in the repository.**
 From `logs/ignore-check.txt`:
 
-      ok    0 findings in 107 files
+      ok    0 findings in 108 files
       ok    the scanner finds a made-up login planted in a throwaway file (then deleted)
 
 From `participant/tests/playwright/README.md`:
@@ -106,7 +113,7 @@ From `logs/ignore-check.txt`:
 From `logs/clean-run.txt`, after real runs in the new folder, some of them failing and leaving traces:
 
       Ignored by Git: .env, node_modules/, test-results/
-      Files Git would keep that were not copied in (things the run created): 0
+      Of those Git sees, not among the copied ones (things the run created that Git would keep): 0
 
 **Criterion 6: dependency versions are pinned.**
 From `participant/tests/playwright/package.json`:
@@ -117,7 +124,14 @@ The version has no "or newer" mark. `package-lock.json` records three packages, 
 with a fingerprint. The document's step 2 is `npm ci`, which installs only what the lock file
 says. From `logs/clean-run.txt`:
 
-        added 3 packages, and audited 4 packages in 434ms
+        added 3 packages, and audited 4 packages in 422ms
+
+From `logs/copy-check.txt`, which reads the lock file itself:
+
+       The copy here: logs/package-lock.json.txt   03e4af47ea524fc9   same
+       @playwright/test  version 1.63.0  integrity recorded
+       playwright  version 1.63.0  integrity recorded
+       playwright-core  version 1.63.0  integrity recorded
 
 **Criterion 7: the document says what to do when the first run fails.**
 From `participant/tests/playwright/README.md`:
@@ -191,14 +205,12 @@ of building Playwright setups on my own.
 **Not tested**
 
 - One computer, one operating system: macOS on Apple silicon. Not Windows, not Linux.
-- The computer that followed the document already had Node and npm. Installing those is not
-  in the six steps and was not tested. Git is not in the prerequisites list.
-- "Clean checkout" here is a copy of the files Git keeps or would keep at the next hand-in,
-  made into a new folder. It is not a `git clone`: nine of the files copied were not yet
-  committed.
-- A company network, a proxy, or no network. Three rows of the failure table were never seen
-  for real: a network failure, a start-up timeout, and a failed `expect`. Nor was a Node that
-  is too old.
+- The computer that followed the document already had Node, npm and Git. Installing those is
+  not in the steps and was not tested.
+- The clean checkout is a clone of this repository on the same computer, with three changed
+  files copied over it. It is not a clone from the address a newcomer would be given.
+- A company network, a proxy, or no network. Two rows of the failure table were never seen for
+  real: a network failure and a start-up timeout. Nor was a Node that is too old.
 - No earlier test has been run through the changed settings file. They were listed.
 - This folder also holds earlier tests that need more than this folder. A newcomer who runs
   every test at once, instead of the smoke test, would see most of them fail.
@@ -216,8 +228,7 @@ of building Playwright setups on my own.
 - That I ran the commands, and that the two predictions were made before the first run.
 - The failing first runs of the ignore check, 9 failures and then 10. They were trials that
   wrote nothing. So was the first clean run, the one that downloaded nothing.
-- `logs/clean-run.txt` says 106 files were copied. The comparison tool was added afterwards,
-  which is why `logs/ignore-check.txt` says 107.
+- That my terminal could not find Node before the repeated run. It happened outside any record.
 
 **Sensitive values**
 
@@ -232,6 +243,9 @@ tool replaces the new folder's path with `<fresh>` and refuses to write if a nam
 - One row of the failure table gave one cause for a message that has two.
 - A warning in the record was blamed on the wrong setting. The first fix did nothing.
 - Part 3 quoted a count of 106 that a later change made out of date.
+- Git was known to be missing from the prerequisites and was written up as a limit, not fixed.
+  The review asked for the fix.
+- The clean-run tool misread one line from Git and reported the README as a stray file.
 
 ## 7. Reflection
 
@@ -240,3 +254,36 @@ tool replaces the new folder's path with `<fresh>` and refuses to write if a nam
 Asked what I would tell a newcomer who had just reached "1 passed", I said: "start writing
 some tests!" That is where they would get stuck. The document takes them to one passing test
 and stops. It does not say how to write the next one.
+
+## 8. After the review
+
+The first review asked for changes. Each finding is answered here by its number.
+
+**finding-1: prerequisites.** Git is now in the prerequisites table, with a version. The quick
+start has a step 0 that fetches the project and moves into its folder. The sentence about Python
+now covers the quick start only, and a new paragraph says the hand-in check needs the
+repository's own Python.
+
+The review did not ask for the clean run to be repeated. The assistant recommended it, so that
+step 0 would be followed and not just written, and I ran it. The run now starts with a real
+`git clone` into an empty folder. Three files had changed since the last commit; the record
+names each, and they were copied over the clone.
+
+**finding-2: the lock file.** `package-lock.json` was in the first hand-in, at
+`participant/tests/playwright/package-lock.json`. A copy is now in this folder as
+`logs/package-lock.json.txt`, and `logs/copy-check.txt` records that the two are the same.
+
+**finding-3: the folder name.** `logs/copy-check.txt` lists a fingerprint for every file in
+`attempt-001` and in the application's numbered folder, and records that they match.
+
+**What repeating the run found**
+
+- Before it could start, my terminal could not find Node. The document's failure table had no
+  row for that. It has one now.
+- With no settings file in a real clone, another application starts, and after about 18
+  seconds the smoke test fails at a heading. The first run, in a bare folder, could not show
+  this. The table has a row for it now.
+- The assistant's tool misread one line from Git and reported the README as a stray file.
+  Corrected; the record says 0.
+
+One tool, `tools/evidence-copy-check.mts`, was added after the clean run. No step uses it.
