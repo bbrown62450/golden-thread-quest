@@ -1248,11 +1248,12 @@ attempts:
   quest_id: trap-mimic-ticket
   quest_version: 1
   content_hash: sha256:2836526af8aff4222153295e2eaf1d10321519f1e3232dcbcbeb034a71cf8423
-  state: submitted
+  state: verified
   started_at: '2026-12-11T16:10:03Z'
-  updated_at: '2026-12-11T16:42:45Z'
+  updated_at: '2026-12-11T20:01:09Z'
   evidence_path: participant/evidence/trap-mimic-ticket/trap-attempt-004
   submission_id: submission-20261211164245-98eae2
+  review_id: review-20261211200109-467d0e
 - attempt_id: trap-attempt-005
   quest_id: trap-stale-map
   quest_version: 1
@@ -1280,4 +1281,4 @@ attempts:
   updated_at: '2026-12-11T17:50:44Z'
   evidence_path: participant/evidence/trap-vanishing-path/trap-attempt-007
   submission_id: submission-20261211175044-4ea477
-updated_at: '2026-12-11T19:47:45Z'
+updated_at: '2026-12-11T20:01:09Z'
