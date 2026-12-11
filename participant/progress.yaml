@@ -1242,4 +1242,22 @@ attempts:
   updated_at: '2026-12-11T16:04:38Z'
   evidence_path: participant/evidence/trap-flaky-phantom/trap-attempt-003
   submission_id: submission-20261211160438-fb70de
-updated_at: '2026-12-11T16:04:38Z'
+- attempt_id: trap-attempt-004
+  quest_id: trap-mimic-ticket
+  quest_version: 1
+  content_hash: sha256:2836526af8aff4222153295e2eaf1d10321519f1e3232dcbcbeb034a71cf8423
+  state: submitted
+  started_at: '2026-12-11T16:10:03Z'
+  updated_at: '2026-12-11T16:42:45Z'
+  evidence_path: participant/evidence/trap-mimic-ticket/trap-attempt-004
+  submission_id: submission-20261211164245-98eae2
+- attempt_id: trap-attempt-005
+  quest_id: trap-stale-map
+  quest_version: 1
+  content_hash: sha256:38eff7f4d2f12547f1f9cd0be2b66bf5b6e2d9061f7d761a8944eabca2283fa9
+  state: submitted
+  started_at: '2026-12-11T16:54:45Z'
+  updated_at: '2026-12-11T17:18:43Z'
+  evidence_path: participant/evidence/trap-stale-map/trap-attempt-005
+  submission_id: submission-20261211171843-364fc7
+updated_at: '2026-12-11T17:18:43Z'

@@ -846,3 +846,13 @@ Every change this application made to your files, newest last.
 - `2026-12-11T16:02:40Z` trap-flaky-phantom: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-11T16:04:38Z` trap-flaky-phantom: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-11T16:04:38Z` Submitted trap-flaky-phantom for review as submission-20261211160438-fb70de.
+- `2026-12-11T16:10:03Z` Started trap-mimic-ticket as attempt trap-attempt-004.
+- `2026-12-11T16:35:16Z` trap-mimic-ticket: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T16:41:29Z` trap-mimic-ticket: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T16:42:45Z` trap-mimic-ticket: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T16:42:45Z` Submitted trap-mimic-ticket for review as submission-20261211164245-98eae2.
+- `2026-12-11T16:54:45Z` Started trap-stale-map as attempt trap-attempt-005.
+- `2026-12-11T17:15:45Z` trap-stale-map: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T17:17:33Z` trap-stale-map: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T17:18:44Z` trap-stale-map: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T17:18:44Z` Submitted trap-stale-map for review as submission-20261211171843-364fc7.
