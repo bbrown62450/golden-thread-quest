@@ -1238,11 +1238,12 @@ attempts:
   quest_id: trap-flaky-phantom
   quest_version: 1
   content_hash: sha256:941ad2553b62dde71d0e4e88c692328334f2a553743b4068f70ad5a3163ef7c0
-  state: submitted
+  state: verified
   started_at: '2026-12-11T14:58:16Z'
-  updated_at: '2026-12-11T16:04:38Z'
+  updated_at: '2026-12-11T19:47:45Z'
   evidence_path: participant/evidence/trap-flaky-phantom/trap-attempt-003
   submission_id: submission-20261211160438-fb70de
+  review_id: review-20261211194745-429134
 - attempt_id: trap-attempt-004
   quest_id: trap-mimic-ticket
   quest_version: 1
@@ -1279,4 +1280,4 @@ attempts:
   updated_at: '2026-12-11T17:50:44Z'
   evidence_path: participant/evidence/trap-vanishing-path/trap-attempt-007
   submission_id: submission-20261211175044-4ea477
-updated_at: '2026-12-11T19:34:01Z'
+updated_at: '2026-12-11T19:47:45Z'
