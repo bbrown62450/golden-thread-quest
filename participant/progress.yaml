@@ -1260,4 +1260,13 @@ attempts:
   updated_at: '2026-12-11T17:18:43Z'
   evidence_path: participant/evidence/trap-stale-map/trap-attempt-005
   submission_id: submission-20261211171843-364fc7
-updated_at: '2026-12-11T17:18:43Z'
+- attempt_id: trap-attempt-006
+  quest_id: trap-three-system-hydra
+  quest_version: 1
+  content_hash: sha256:453dae6efee997bced1c787181de6646ba7eb91d44aa327a7e40c6c674218324
+  state: submitted
+  started_at: '2026-12-11T17:21:55Z'
+  updated_at: '2026-12-11T17:33:26Z'
+  evidence_path: participant/evidence/trap-three-system-hydra/trap-attempt-006
+  submission_id: submission-20261211173326-4f6843
+updated_at: '2026-12-11T17:33:26Z'

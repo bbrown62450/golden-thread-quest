@@ -856,3 +856,8 @@ Every change this application made to your files, newest last.
 - `2026-12-11T17:17:33Z` trap-stale-map: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-11T17:18:44Z` trap-stale-map: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-11T17:18:44Z` Submitted trap-stale-map for review as submission-20261211171843-364fc7.
+- `2026-12-11T17:21:55Z` Started trap-three-system-hydra as attempt trap-attempt-006.
+- `2026-12-11T17:31:03Z` trap-three-system-hydra: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T17:32:16Z` trap-three-system-hydra: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T17:33:26Z` trap-three-system-hydra: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T17:33:26Z` Submitted trap-three-system-hydra for review as submission-20261211173326-4f6843.
