@@ -841,3 +841,8 @@ Every change this application made to your files, newest last.
 - `2026-12-11T13:27:29Z` trap-false-victory: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
 - `2026-12-11T13:29:21Z` trap-false-victory: locally_validated → submitted (Ask a reviewer to decide.)
 - `2026-12-11T13:29:21Z` Submitted trap-false-victory for review as submission-20261211132921-9f5c22.
+- `2026-12-11T14:58:16Z` Started trap-flaky-phantom as attempt trap-attempt-003.
+- `2026-12-11T16:01:00Z` trap-flaky-phantom: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T16:02:40Z` trap-flaky-phantom: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T16:04:38Z` trap-flaky-phantom: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T16:04:38Z` Submitted trap-flaky-phantom for review as submission-20261211160438-fb70de.
