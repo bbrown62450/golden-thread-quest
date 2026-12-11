@@ -1278,9 +1278,10 @@ attempts:
   quest_id: trap-vanishing-path
   quest_version: 1
   content_hash: sha256:aafd92afec01e1aadb3012b448d67043622b4f5c160926af18d8c7c80b927c26
-  state: submitted
+  state: verified
   started_at: '2026-12-11T17:44:45Z'
-  updated_at: '2026-12-11T17:50:44Z'
+  updated_at: '2026-12-11T20:38:50Z'
   evidence_path: participant/evidence/trap-vanishing-path/trap-attempt-007
   submission_id: submission-20261211175044-4ea477
-updated_at: '2026-12-11T20:26:27Z'
+  review_id: review-20261211203850-7fd3ac
+updated_at: '2026-12-11T20:38:50Z'
