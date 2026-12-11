@@ -1269,4 +1269,13 @@ attempts:
   updated_at: '2026-12-11T17:33:26Z'
   evidence_path: participant/evidence/trap-three-system-hydra/trap-attempt-006
   submission_id: submission-20261211173326-4f6843
-updated_at: '2026-12-11T17:33:26Z'
+- attempt_id: trap-attempt-007
+  quest_id: trap-vanishing-path
+  quest_version: 1
+  content_hash: sha256:aafd92afec01e1aadb3012b448d67043622b4f5c160926af18d8c7c80b927c26
+  state: submitted
+  started_at: '2026-12-11T17:44:45Z'
+  updated_at: '2026-12-11T17:50:44Z'
+  evidence_path: participant/evidence/trap-vanishing-path/trap-attempt-007
+  submission_id: submission-20261211175044-4ea477
+updated_at: '2026-12-11T17:50:44Z'
