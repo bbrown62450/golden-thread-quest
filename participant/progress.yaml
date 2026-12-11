@@ -1228,11 +1228,12 @@ attempts:
   quest_id: trap-false-victory
   quest_version: 1
   content_hash: sha256:690439a0ed922b3b98073c68de297416760f460fcfa8187b9518f32393ee4c9c
-  state: submitted
+  state: verified
   started_at: '2026-12-10T21:40:52Z'
-  updated_at: '2026-12-11T13:29:21Z'
+  updated_at: '2026-12-11T19:34:01Z'
   evidence_path: participant/evidence/trap-false-victory/trap-attempt-002
   submission_id: submission-20261211132921-9f5c22
+  review_id: review-20261211193400-2722ef
 - attempt_id: trap-attempt-003
   quest_id: trap-flaky-phantom
   quest_version: 1
@@ -1278,4 +1279,4 @@ attempts:
   updated_at: '2026-12-11T17:50:44Z'
   evidence_path: participant/evidence/trap-vanishing-path/trap-attempt-007
   submission_id: submission-20261211175044-4ea477
-updated_at: '2026-12-11T17:50:44Z'
+updated_at: '2026-12-11T19:34:01Z'
